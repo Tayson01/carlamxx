@@ -1,0 +1,5 @@
+# Optional: copy to wrangler.toml only if you deploy to Cloudflare Pages with Wrangler CLI.
+name = "carla-maria-s-hause"
+pages_build_output_dir = "dist/client"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]

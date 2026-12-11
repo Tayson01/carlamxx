@@ -1,0 +1,7 @@
+# Netlify: static, prerendered site only (dist/client). Server features (live availability,
+# /sitemap.xml, /llms.txt, /api/firecrawl) need Cloudflare – see README.
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+[build.environment]
+  NODE_VERSION = "22"

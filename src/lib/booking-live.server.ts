@@ -1,6 +1,6 @@
 import { BOOKING_HOTEL_URL } from "./site";
 import { parseRoomTable } from "./booking-parse";
-import { firecrawlTarget } from "./firecrawl-core";
+import { firecrawlTarget, serverEnv } from "./firecrawl-core";
 
 /** No prices on purpose: they change constantly, so Booking.com stays the only place showing them. */
 export type LiveOption = { policy: string; cancellation: string; payment: string; meals: string };
@@ -19,7 +19,7 @@ export async function fetchLiveRooms(q: LiveQuery): Promise<LiveRooms> {
   const key = JSON.stringify({ ...q, fresh: undefined });
   const hit = cache.get(key);
   if (!q.fresh && hit && Date.now() - hit.at < TTL) return hit.v;
-  const lk = process.env["LOVABLE_API_KEY"], fk = process.env["FIRECRAWL_API_KEY"];
+  const lk = serverEnv("LOVABLE_API_KEY"), fk = serverEnv("FIRECRAWL_API_KEY");
   const target = firecrawlTarget({ firecrawlKey: fk, lovableKey: lk });
   if (!target) return { rooms: [], available: false, fetchedAt: null, error: "not_configured" };
   const lang = q.lang === "de" ? "de" : q.lang === "ro" ? "ro" : "en-gb";

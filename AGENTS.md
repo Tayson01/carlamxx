@@ -66,3 +66,5 @@ use the editor.
 - Availability rooms: live Firecrawl markdown parsed in booking-parse.ts (LLM fallback); quick read, then fresh.
 
 - Surroundings pair consent maps/sourced distances with finite HomeMotion reveals; never invent times.
+- Deploy targets: `npm run build` emits a Cloudflare Worker (dist/server) + static dist/client; `build:pages` (scripts/build-pages.mjs) wraps it as Pages advanced mode (_worker.js). vercel.json/netlify.toml publish static dist/client only. Why: one build, every host, no host-specific code.
+- Server secrets are read via serverEnv() (src/lib/firecrawl-core.ts), which prefers the Cloudflare binding on globalThis.__env__ over process.env, because process.env alone is not reliably populated on Workers/Pages.

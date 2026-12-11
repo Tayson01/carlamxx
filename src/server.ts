@@ -49,6 +49,7 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    exposeWorkerEnv(env);
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
@@ -62,3 +63,13 @@ export default {
     }
   },
 };
+
+// On Cloudflare Workers/Pages, secrets (e.g. FIRECRAWL_API_KEY) arrive on the `env` binding;
+// copy string values into process.env so server code reads them the same way on every host.
+function exposeWorkerEnv(arg: unknown) {
+  if (typeof process === "undefined") return;
+  // nitro's cloudflare preset stores the Worker env on globalThis.__env__
+  const env: unknown = Reflect.get(globalThis, "__env__") ?? arg;
+  if (typeof env !== "object" || env === null) return;
+  for (const [k, v] of Object.entries(env)) if (typeof v === "string") process.env[k] = v; // the Worker binding wins
+}

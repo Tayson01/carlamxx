@@ -41,17 +41,29 @@ Codul comun este în `src/lib/firecrawl-core.ts` (doar `fetch`, compatibil Cloud
 - `functions/api/firecrawl/[action].ts` — Cloudflare Pages Functions;
 - `src/routes/api/firecrawl.$action.ts` — aceleași adrese pe hostingul Lovable.
 
-### Configurare în Cloudflare Pages
+### Configurare în Cloudflare Pages (recomandat: site complet)
 
 1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** și alege acest repository.
-2. Build command: `npm run build`. Folderul `functions/` rămâne în rădăcina proiectului; Cloudflare îl detectează automat.
-3. După creare: proiectul → **Settings** → **Variables and Secrets** → **Add**:
-   - Type: **Secret**
-   - Name: `FIRECRAWL_API_KEY`
-   - Value: cheia ta de pe https://www.firecrawl.dev/app/api-keys (începe cu `fc-`)
-   - Adaug-o pentru **Production** și, dacă vrei, și pentru **Preview**.
-4. **Deployments** → **Retry deployment** (variabilele noi se aplică doar la un deploy nou).
-5. Test: `curl -X POST https://<proiect>.pages.dev/api/firecrawl/scrape -H "Content-Type: application/json" -d '{"url":"https://example.com"}'` trebuie să întoarcă `"success": true`.
+2. Setări build:
+   - Build command: `npm run build:pages`
+   - Build output directory: `dist/client`
+   - Variabilă de mediu `NODE_VERSION` = `22`
+3. **Settings → Runtime → Compatibility flags**: adaugă `nodejs_compat` (Production și Preview); Compatibility date: `2025-09-01` sau mai nouă.
+4. **Settings → Variables and Secrets → Add**: Type **Secret**, Name `FIRECRAWL_API_KEY`, Value = cheia ta de pe https://www.firecrawl.dev/app/api-keys (începe cu `fc-`). Adaug-o la Production (și la Preview dacă vrei).
+5. **Deployments → Retry deployment** (variabilele noi se aplică doar la un deploy nou).
+6. Test: `curl -X POST https://<proiect>.pages.dev/api/firecrawl/scrape -H "Content-Type: application/json" -d '{"url":"https://example.com"}'` → `"success": true`.
+
+`build:pages` pune serverul aplicației în `dist/client/_worker.js`, deci merg toate paginile, disponibilitatea live, `/sitemap.xml`, `/llms.txt` și `/api/firecrawl/*`. În acest mod Cloudflare ignoră folderul `functions/` (aceleași adrese sunt servite de aplicație).
+
+Variantă doar statică pe Pages: build command `npm run build`, output `dist/client`. Atunci paginile prerandate și `functions/api/firecrawl` funcționează, dar disponibilitatea live, `/sitemap.xml` și `/llms.txt` nu.
+
+### Cloudflare Workers
+
+`npm run build` și apoi `npx wrangler deploy --config dist/server/wrangler.json`. Cheia: `npx wrangler secret put FIRECRAWL_API_KEY --config dist/server/wrangler.json`.
+
+### Vercel și Netlify
+
+`vercel.json` și `netlify.toml` publică varianta statică (`dist/client`): toate paginile prerandate merg, dar funcțiile de server (disponibilitate live, sitemap, llms.txt, Firecrawl) nu rulează acolo. Pentru site complet folosește Cloudflare.
 
 Local cu Wrangler: pune `FIRECRAWL_API_KEY=fc-...` într-un fișier `.dev.vars` (nu îl adăuga în Git) și rulează `npx wrangler pages dev <folder-static>`.
 

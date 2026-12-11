@@ -106,3 +106,11 @@ export async function handleFirecrawlHttp(request: Request, action: string, keys
 function json(body: unknown, status: number): Response {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 }
+
+/** Reads a server secret: the Cloudflare Worker binding (globalThis.__env__) first, then process.env. */
+export function serverEnv(name: string): string | undefined {
+  const bound = Reflect.get(globalThis, "__env__");
+  const v: unknown = typeof bound === "object" && bound !== null ? Reflect.get(bound, name) : undefined;
+  if (typeof v === "string" && v) return v;
+  return typeof process !== "undefined" ? process.env[name] : undefined;
+}
