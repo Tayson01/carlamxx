@@ -2027,3 +2027,35 @@
   .dx-zones { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -.2rem; padding-inline: .2rem; }
   .dx-zones button { flex: none; }
 }
+
+/* Surroundings — cinematic map postcard (consent placeholder stays a button press away) */
+.nearby-map { border-color: color-mix(in oklab, var(--gold) 30%, var(--border)); }
+.nearby-map .map-frame > div { justify-content: flex-end; align-items: flex-start; text-align: left; padding: 2.25rem 2.25rem 2rem; color: var(--forest-foreground); }
+.nearby-map .map-frame > div > div:first-child img { opacity: 1; filter: saturate(1.05) contrast(1.02); }
+.nearby-map .map-frame > div > div:nth-child(2) { background: linear-gradient(180deg, color-mix(in oklab, var(--forest) 5%, transparent) 25%, color-mix(in oklab, var(--forest) 70%, transparent) 62%, color-mix(in oklab, var(--forest) 94%, transparent)); }
+.nearby-map .map-frame > div > svg { background: var(--gold); color: var(--forest); box-shadow: 0 0 0 .45rem color-mix(in oklab, var(--gold) 22%, transparent); }
+.nearby-map .map-frame > div > p:first-of-type { max-width: 26rem; font-size: 2.6rem; color: var(--forest-foreground); }
+.nearby-map .map-frame > div > p:nth-of-type(2) { max-width: 24rem; color: color-mix(in oklab, var(--forest-foreground) 75%, transparent); }
+.nearby-map .map-frame > div > div:last-child { justify-content: flex-start; }
+.nearby-map .map-frame button { background: var(--gold); border-color: var(--gold); color: var(--forest); }
+.nearby-map .map-frame a { background: transparent; color: var(--forest-foreground); border-color: color-mix(in oklab, var(--forest-foreground) 45%, transparent); }
+.nearby-map::before, .nearby-map::after { content: ""; position: absolute; z-index: 2; width: 2.2rem; height: 2.2rem; pointer-events: none; border-color: var(--gold); border-style: solid; opacity: .85; }
+.nearby-map::before { top: 1rem; left: 1rem; border-width: 1px 0 0 1px; }
+.nearby-map::after { top: 1rem; right: 1rem; border-width: 1px 1px 0 0; }
+.nearby-map:has(iframe)::before, .nearby-map:has(iframe)::after { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .nearby-map .map-frame a:hover { border-color: var(--gold); color: var(--gold); }
+  .nearby-map:hover .map-frame > div > div:first-child img { transform: scale(1.04); }
+  .nearby-map .map-frame > div > div:first-child img { transition: transform 1.4s var(--motion-ease); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nearby-map .map-frame > div > svg { animation: nearby-pin-arrive .9s .35s var(--motion-ease) backwards, dx-beacon 2.8s 1.4s ease-out infinite; }
+}
+@keyframes dx-beacon { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--gold) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 1.1rem transparent; } }
+@media (max-width: 767px) {
+  .nearby-map .map-frame { height: 26rem; }
+  .nearby-map .map-frame > div { padding: 1.4rem; }
+  .nearby-map .map-frame > div > p:first-of-type { font-size: 1.95rem; }
+  .nearby-map::before, .nearby-map::after { width: 1.5rem; height: 1.5rem; top: .75rem; }
+  .nearby-map::before { left: .75rem; } .nearby-map::after { right: .75rem; }
+}
