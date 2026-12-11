@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { COPY } from "@/lib/content";
 import { PATHS, type Lang } from "@/lib/i18n";
 import { IMG } from "@/lib/images";
+import { GALLERY, photo } from "@/lib/gallery";
 import { OWNER, PROPERTY, FULL_ADDRESS } from "@/lib/site";
 import { PageIntro, PageLayout } from "@/components/haus/Layout";
 import { Amenities, BookingBand, ContactDetails, HouseRules, MapEmbed } from "@/components/haus/blocks";
@@ -14,35 +15,35 @@ export function RoomsPage({ lang }: { lang: Lang }) {
   const p = c.pages.rooms;
   return (
     <PageLayout lang={lang} page="rooms">
-      <PageIntro lang={lang} title={p.title} intro={p.intro} crumb={c.nav.rooms} />
-      <section className="editorial-section container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <div className="reveal-media aspect-[4/3] overflow-hidden rounded-lg"><Photo img={IMG.room} alt={c.rooms.images[0]!.alt} eager /></div>
+      <PageIntro lang={lang} title={p.title} intro={p.intro} crumb={c.nav.rooms} img={photo("rooms-05")} facts={[[String(PROPERTY.rooms), c.introFacts.rooms], [String(GALLERY.filter((g) => g.cat === "rooms").length), c.introFacts.photos], [PROPERTY.checkInFrom, c.introFacts.checkIn]]} />
+      <section className="editorial-section container-page ph-split grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div className="reveal-media ph-frame aspect-[4/3]"><span className="ph-tag">01 · {c.nav.rooms}</span><Photo img={IMG.room} alt={c.rooms.images[0]!.alt} eager /></div>
         <div>
-          <h2 className="reveal text-4xl sm:text-5xl">{p.roomsTitle}</h2>
+          <p className="ph-eyebrow">01</p><h2 className="reveal ph-h2">{p.roomsTitle}</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{p.roomsText}</p><p className="mt-6 flex items-start gap-3 border-t pt-5 text-sm font-medium"><Bath className="size-5 shrink-0 text-accent" />{c.boutique.bathNote}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <BookingLink lang={lang}>{c.cta.availability}</BookingLink><Link to={PATHS.gallery[lang]} search={{k:"rooms"}} className="editorial-link">{c.nav.gallery}<ArrowRight className="size-4" /></Link>
           </div>
         </div>
       </section>
-      <section className="editorial-section border-y bg-secondary/40">
+      <section className="editorial-section ph-band">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="lg:order-2 grid grid-cols-2 gap-4">
-            <div className="reveal lift aspect-[3/4] overflow-hidden rounded-lg"><Photo img={IMG.kitchen} alt={c.rooms.images[2]!.alt} sizes="(min-width:1024px) 25vw, 50vw" /></div>
-            <div className="reveal lift aspect-[3/4] overflow-hidden rounded-lg"><Photo img={IMG.living} alt={c.rooms.images[1]!.alt} sizes="(min-width:1024px) 25vw, 50vw" /></div>
+            <div className="reveal lift ph-frame aspect-[3/4]"><Photo img={IMG.kitchen} alt={c.rooms.images[2]!.alt} sizes="(min-width:1024px) 25vw, 50vw" /></div>
+            <div className="reveal lift ph-frame aspect-[3/4] lg:mt-16"><Photo img={IMG.living} alt={c.rooms.images[1]!.alt} sizes="(min-width:1024px) 25vw, 50vw" /></div>
           </div>
           <div>
-            <h2 className="reveal text-4xl sm:text-5xl">{p.sharedTitle}</h2>
+            <p className="ph-eyebrow">02</p><h2 className="reveal ph-h2">{p.sharedTitle}</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{p.sharedText}</p>
             <h3 className="eyebrow mt-10">{p.ideal}</h3>
-            <ul className="mt-4 space-y-2">
-              {p.idealItems.map((i) => <li key={i} className="border-l-2 border-accent pl-4 leading-relaxed">{i}</li>)}
+            <ul className="ph-ideal mt-4">
+              {p.idealItems.map((i, n) => <li key={i}><span>{String(n + 1).padStart(2, "0")}</span>{i}</li>)}
             </ul>
           </div>
         </div>
       </section>
       <section className="editorial-section container-page">
-        <h2 className="reveal text-4xl sm:text-5xl">{c.amenities.title}</h2>
+        <p className="ph-eyebrow">03</p><h2 className="reveal ph-h2">{c.amenities.title}</h2>
         <div className="mt-10"><Amenities lang={lang} /></div>
       </section>
       <BookingBand lang={lang} />
@@ -55,15 +56,15 @@ export function LocationPage({ lang }: { lang: Lang }) {
   const p = c.pages.location;
   return (
     <PageLayout lang={lang} page="location">
-      <PageIntro lang={lang} title={p.title} intro={p.intro} crumb={c.nav.location} />
-      <section className="editorial-section container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <div className="reveal-media aspect-[4/3] overflow-hidden rounded-lg"><Photo img={IMG.region} alt={c.location.imgAlt} eager /></div>
+      <PageIntro lang={lang} title={p.title} intro={p.intro} crumb={c.nav.location} img={photo("garden-03")} facts={[[nearest(c.pages.distances.items), c.introFacts.nearest], [String(c.pages.distances.items.length), c.introFacts.places]]} />
+      <section className="editorial-section container-page ph-split grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div className="reveal-media ph-frame aspect-[4/3]"><span className="ph-tag">Gammertingen · Lauchert</span><Photo img={IMG.region} alt={c.location.imgAlt} eager /></div>
         <div>
-          <h2 className="reveal text-4xl sm:text-5xl">{p.areaTitle}</h2>
+          <p className="ph-eyebrow">01</p><h2 className="reveal ph-h2">{p.areaTitle}</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{p.areaText}</p>
-          <ul className="mt-8 space-y-5">
+          <ul className="ph-highlights mt-8">
             {c.location.highlights.map((h) => (
-              <li key={h.title} className="border-l-2 border-accent pl-4">
+              <li key={h.title}>
                 <h3 className="text-2xl">{h.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{h.text}</p>
               </li>
@@ -71,23 +72,23 @@ export function LocationPage({ lang }: { lang: Lang }) {
           </ul>
         </div>
       </section>
-      <section className="editorial-section border-y bg-secondary/40">
+      <section className="editorial-section ph-band">
         <div className="container-page grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="reveal text-4xl sm:text-5xl">{p.getting}</h2>
+            <p className="ph-eyebrow">02</p><h2 className="reveal ph-h2">{p.getting}</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{p.gettingText}</p>
             <h3 className="eyebrow mt-10">{c.pages.distances.title}</h3>
-            <dl className="mt-4 divide-y rounded-lg border bg-card">
+            <dl className="ph-dist mt-4">
               {c.pages.distances.items.map(([k, v]) => (
-                <div key={k} className="flex items-baseline justify-between gap-4 px-5 py-3">
-                  <dt className="text-sm">{k}</dt>
-                  <dd className="text-sm font-medium tabular-nums text-muted-foreground">{v}</dd>
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
                 </div>
               ))}
             </dl>
             <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{c.stayGuide.nearbyNote}</p><div className="mt-8"><p className="mb-3 text-xs font-medium">{c.boutique.official}</p><div className="flex flex-wrap gap-5 text-xs underline underline-offset-4"><a href="https://www.gammertingen.de/" target="_blank" rel="noopener noreferrer">Gammertingen</a><a href="https://www.laucherttal.de/" target="_blank" rel="noopener noreferrer">Laucherttal</a><a href="https://www.schwaebischealb.de/" target="_blank" rel="noopener noreferrer">Schwäbische Alb</a></div></div><div className="mt-10"><ContactDetails lang={lang} /></div>
           </div>
-          <MapEmbed lang={lang} />
+          <div className="ph-map lg:sticky lg:top-28 lg:self-start"><MapEmbed lang={lang} /></div>
         </div>
       </section>
       <BookingBand lang={lang} />
@@ -99,7 +100,7 @@ export function FaqPage({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   return (
     <PageLayout lang={lang} page="faq">
-      <PageIntro lang={lang} title={c.pages.faq.title} intro={c.pages.faq.intro} crumb={c.nav.faq} />
+      <PageIntro lang={lang} title={c.pages.faq.title} intro={c.pages.faq.intro} crumb={c.nav.faq} img={photo("lounge-13")} facts={[[String(c.faq.items.length), c.introFacts.questions], [String(Object.keys(c.faq.cats).length - 1), c.introFacts.topics]]} />
       <FaqCenter lang={lang} />
       <BookingBand lang={lang} />
     </PageLayout>
@@ -110,18 +111,24 @@ export function ContactPage({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   return (
     <PageLayout lang={lang} page="contact">
-      <PageIntro lang={lang} title={c.pages.contact.title} intro={c.pages.contact.intro} crumb={c.nav.contact} />
-      <section className="container-page grid gap-12 py-20 lg:grid-cols-2">
-        <ContactDetails lang={lang} />
-        <MapEmbed lang={lang} />
+      <PageIntro lang={lang} title={c.pages.contact.title} intro={c.pages.contact.intro} crumb={c.nav.contact} img={photo("house-01")} facts={[[PROPERTY.checkInFrom, c.introFacts.checkIn], [PROPERTY.checkOutUntil, c.introFacts.checkOut]]} />
+      <section className="container-page ph-contact grid gap-6 py-16 sm:py-20 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-8">
+        <div className="ph-card"><p className="ph-eyebrow">01 · {c.nav.contact}</p><ContactDetails lang={lang} /></div>
+        <div className="ph-map"><MapEmbed lang={lang} /></div>
       </section>
       <section className="container-page pb-20">
-        <h2 className="text-4xl">{c.booking.title}</h2>
+        <p className="ph-eyebrow">02</p><h2 className="ph-h2">{c.booking.title}</h2>
         <div className="mt-8"><HouseRules lang={lang} /></div>
         <p className="mt-4 text-sm text-muted-foreground">{c.booking.note}</p>
       </section>
     </PageLayout>
   );
+}
+
+/** Closest place from the sourced distance list, as written there (e.g. "250 m"). */
+const meters = (v: string) => { const x = /([\d.,]+)\s*(km|m)/.exec(v); const n = Number((x?.[1] ?? "0").replace(",", ".")); return x?.[2] === "km" ? n * 1000 : n; };
+function nearest(items: readonly (readonly [string, string])[]): string {
+  return items.map(([, v]) => v).toSorted((a, b) => meters(a) - meters(b))[0] ?? "";
 }
 
 function Field({ label, value, pending }: { label: string; value: string | null; pending: string }) {

@@ -158,11 +158,11 @@ export function PageLayout({ lang, page, children, overlayHeader }: { lang: Lang
   );
 }
 
-/** Calm title band that opens every inner page, with breadcrumb. */
-export function PageIntro({ lang, title, intro, crumb }: { lang: Lang; title: string; intro: string; crumb: string }) {
-  return (
+/** Inner-page opener: a forest photo hero when `img` is given (facts computed by the page), otherwise a calm light band. */
+export function PageIntro({ lang, title, intro, crumb, img, facts }: { lang: Lang; title: string; intro: string; crumb: string; img?: { sm: string; lg: string }; facts?: [string, string][] }) {
+  const words = title.split(" ");
+  if (!img) return (
     <section className="relative overflow-hidden border-b bg-secondary/50 text-foreground">
-      <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full bg-accent/10 blur-3xl" />
       <div className="container-page relative py-16 sm:py-24">
         <nav aria-label="Breadcrumb" className="text-xs tracking-wide text-muted-foreground">
           <Link to={PATHS.home[lang]} className="hover:text-foreground">{COPY[lang].nav.home}</Link>
@@ -172,6 +172,27 @@ export function PageIntro({ lang, title, intro, crumb }: { lang: Lang; title: st
         <h1 className="animate-rise mt-6 max-w-4xl text-5xl leading-[1.02] sm:text-7xl">{title}</h1>
         <p className="animate-rise mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground [animation-delay:150ms]">{intro}</p>
       </div>
+    </section>
+  );
+  return (
+    <section className="gx-hero ph-hero">
+      <img src={img.lg} srcSet={`${img.sm} 640w, ${img.lg} 1280w`} sizes="100vw" alt="" aria-hidden className="gx-hero-bg photo-depth" data-speed="0.12" fetchPriority="high" />
+      <div className="gx-hero-shade" aria-hidden />
+      <div className="container-page gx-hero-inner">
+        <nav aria-label="Breadcrumb" className="gx-crumb">
+          <Link to={PATHS.home[lang]}>{COPY[lang].nav.home}</Link><span aria-hidden>/</span><span aria-current="page">{crumb}</span>
+        </nav>
+        <h1 className="gx-title">{words.map((w, i) => <span key={i} className="gx-w" style={{ "--w": i }}>{w} </span>)}</h1>
+        <div className="ph-side">
+          <p className="gx-intro">{intro}</p>
+          {facts && facts.length > 0 && (
+            <dl className="gx-stats ph-stats">
+              {facts.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
+            </dl>
+          )}
+        </div>
+      </div>
+      <span className="ph-scroll" aria-hidden><span /></span>
     </section>
   );
 }
