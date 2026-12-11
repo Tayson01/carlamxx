@@ -65,4 +65,4 @@ use the editor.
 - Availability page (/verfuegbarkeit, /en/availability, /ro/disponibilitate) is noindex and outside PATHS; booked nights come only from Booking.com iCal feeds in BOOKING_ICAL_URLS (server fn), never invented; a night is booked only when every feed blocks it.
 - Availability rooms: live Firecrawl markdown parsed in booking-parse.ts (LLM fallback); quick read, then fresh.
 
-- Surroundings pair consent-gated MapEmbed with sourced distances; never invent travel times.
+- Surroundings pair consent maps/sourced distances with finite HomeMotion reveals; never invent times.

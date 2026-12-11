@@ -43,7 +43,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       entry.target.classList.add("is-in");
       marks.unobserve(entry.target);
     }), { threshold: .3 });
-    element.querySelectorAll(".about-title, .about-lead, .booking-stage, .stay-guide-stage").forEach(target => marks.observe(target));
+    element.querySelectorAll(".about-title, .about-lead, .booking-stage, .stay-guide-stage, .nearby-story, .nearby-board, .nearby-heading").forEach(target => marks.observe(target));
     const mutations = new MutationObserver(observeContent);
     mutations.observe(element, { childList: true, subtree: true });
     const depth = [...element.querySelectorAll<HTMLElement>(".photo-depth")];
@@ -77,7 +77,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const pointerLight = (event: PointerEvent) => {
       if (!finePointer.matches || preference.matches || !(event.target instanceof Element)) return;
-      const target = event.target.closest<HTMLElement>(".hospitality-hero, .amen-card, .stay-editorial article, .editorial-photo, .booking-card, .booking-step, .booking-rule, .booking-visual, .sg-panel");
+      const target = event.target.closest<HTMLElement>(".hospitality-hero, .amen-card, .stay-editorial article, .editorial-photo, .booking-card, .booking-step, .booking-rule, .booking-visual, .sg-panel, .nearby-board");
       if (!target) return;
       const bounds = target.getBoundingClientRect();
       const x = event.clientX - bounds.left;

@@ -245,6 +245,7 @@ export function NearbyPlaces({ lang }: { lang: Lang }) {
   const all = c.pages.distances.items.map(([name, distance]) => ({ name, ...parseDistance(distance) }));
   const near = all.filter(d => d.unit === "m");
   const far = all.filter(d => d.unit !== "m");
+  const longest = Math.max(1, ...far.map(d => d.n));
   const words = c.boutique.region.split(" ");
   return (
     <section id="umgebung" className="nearby-stage editorial-section container-page">
@@ -266,12 +267,13 @@ export function NearbyPlaces({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="nearby-board reveal">
+          <span aria-hidden className="nearby-board-sheen" />
           <div className="nearby-board-title"><MapPin aria-hidden className="size-5" /><h3>{c.pages.distances.title}</h3><span aria-hidden>Schwäbische Alb</span></div>
           <dl className="nearby-near">
-            {near.map(d => <div key={d.name} className="nearby-tile"><dd>{d.value}<small>{d.unit}</small></dd><dt>{d.name}</dt></div>)}
+            {near.map((d, i) => <div key={d.name} className="nearby-tile" style={{ "--nearby-i": i }}><dd>{d.value}<small>{d.unit}</small></dd><dt>{d.name}</dt></div>)}
           </dl>
           <dl className="nearby-directory">
-            {far.map((d, i) => <div key={d.name} className="nearby-row"><span aria-hidden className="nearby-index">{String(i + 1).padStart(2, "0")}</span><dt>{d.name}</dt><dd>{d.value}<small>{d.unit}</small></dd></div>)}
+            {far.map((d, i) => <div key={d.name} className="nearby-row" style={{ "--nearby-i": i, "--nearby-distance": d.n / longest }}><span aria-hidden className="nearby-index">{String(i + 1).padStart(2, "0")}</span><dt>{d.name}</dt><dd>{d.value}<small>{d.unit}</small></dd><span aria-hidden className="nearby-route-line"><span /></span></div>)}
           </dl>
           <p className="nearby-note">{c.stayGuide.nearbyNote}</p>
         </div>

@@ -1834,6 +1834,53 @@
   .nearby-official a { font-size: .73rem; gap: .3rem; }
 }
 
+/* Nearby motion: finite arrivals, drawn distance rules and a pointer-lit edge. */
+.nearby-heading h2 em { position: relative; display: inline-block; }
+.nearby-heading h2 em::after { content: ""; display: block; height: 1px; margin-top: .35rem; background: var(--accent); transform-origin: left; }
+.nearby-map { position: relative; box-shadow: var(--shadow-soft); transition: border-color .45s, box-shadow .6s var(--motion-ease); }
+.nearby-map-top > span:last-child { display: flex; align-items: center; gap: .45rem; }
+.nearby-map-top > span:last-child::before { content: ""; width: .35rem; height: .35rem; background: var(--accent); border-radius: 50%; }
+.nearby-map .map-frame > div > div:first-child { overflow: hidden; }
+.nearby-map .map-frame > div > svg { box-shadow: 0 0 0 .45rem color-mix(in oklab, var(--primary) 9%, transparent); }
+.nearby-stay-strip { padding: .85rem 0; border-bottom: 1px solid var(--border); }
+.nearby-stay-photo img { transition: transform .8s var(--motion-ease); }
+.nearby-location-icon svg { transition: transform .35s var(--motion-ease); }
+.nearby-board { position: relative; isolation: isolate; overflow: hidden; border: 1px solid color-mix(in oklab, var(--gold) 26%, var(--forest)); }
+.nearby-board::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(145deg, color-mix(in oklab, var(--forest-foreground) 8%, transparent), transparent 55%); }
+.nearby-board-sheen { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); pointer-events: none; transform-origin: left; }
+.nearby-row { position: relative; padding-bottom: .85rem; transition: background .35s, border-color .35s; }
+.nearby-row dt, .nearby-row dd { transition: transform .4s var(--motion-ease), color .35s; }
+.nearby-route-line { position: absolute; bottom: -1px; left: 0; width: 100%; height: 1px; pointer-events: none; }
+.nearby-route-line > span { display: block; width: calc(var(--nearby-distance) * 100%); height: 100%; background: color-mix(in oklab, var(--gold) 50%, transparent); transform-origin: left; }
+.nearby-tile dd { transition: color .35s, transform .4s var(--motion-ease); }
+.nearby-official a svg { transition: transform .35s var(--motion-ease); }
+@keyframes nearby-arrive { from { opacity: .2; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes nearby-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes nearby-cover { from { transform: scale(1.07); } to { transform: scale(1); } }
+@keyframes nearby-pin-arrive { from { transform: translateY(-8px) scale(.9); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nearby-heading.is-in h2 em::after { animation: nearby-draw 1.2s .3s var(--motion-ease) backwards; }
+  .nearby-story.is-in .nearby-map .map-frame > div > div:first-child img { animation: nearby-cover 5s var(--motion-ease) backwards; }
+  .nearby-story.is-in .nearby-map .map-frame > div > svg { animation: nearby-pin-arrive .9s .35s var(--motion-ease) backwards; }
+  .nearby-story.is-in .nearby-stay-strip { animation: nearby-arrive .8s .4s var(--motion-ease) backwards; }
+  .nearby-board.is-in .nearby-board-sheen { animation: nearby-draw 1.5s .2s var(--motion-ease) backwards; }
+  .nearby-board.is-in .nearby-tile { animation: nearby-arrive .75s calc(.15s + var(--nearby-i) * .1s) var(--motion-ease) backwards; }
+  .nearby-board.is-in .nearby-row { animation: nearby-arrive .75s calc(.3s + var(--nearby-i) * .08s) var(--motion-ease) backwards; }
+  .nearby-board.is-in .nearby-route-line > span { animation: nearby-draw 1.2s calc(.5s + var(--nearby-i) * .08s) var(--motion-ease) backwards; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nearby-board::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; border: 1px solid transparent; background: linear-gradient(180deg, transparent, var(--gold), transparent) 0 var(--pointer-y, -1000px) / 1px 140px no-repeat; opacity: .75; }
+  .nearby-row:hover { background: color-mix(in oklab, var(--forest-foreground) 5%, transparent); }
+  .nearby-row:hover dt { transform: translateX(.25rem); }
+  .nearby-row:hover dd, .nearby-tile:hover dd { color: var(--gold); transform: translateY(-2px); }
+  .nearby-map:hover { border-color: var(--accent); }
+  .nearby-stay-strip:hover .nearby-stay-photo img { transform: scale(1.07); }
+  .nearby-location-icon:hover svg, .nearby-official a:hover svg { transform: translate(2px, -2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nearby-stage *, .nearby-stage *::before, .nearby-stage *::after { animation: none !important; transition: none !important; }
+}
+
 /* Booking stay pass: split heading, step timeline, dark ticket (arrival → departure route, rules) with a perforated photo stub. */
 .pass-head { display: grid; gap: 1.75rem; align-items: end; }
 .pass-head-side { max-width: 34rem; }
