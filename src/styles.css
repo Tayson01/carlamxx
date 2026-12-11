@@ -2121,3 +2121,16 @@
   .nearby-hero::before { background: linear-gradient(100deg, color-mix(in oklab, var(--forest) 92%, transparent) 0%, color-mix(in oklab, var(--forest) 74%, transparent) 50%, color-mix(in oklab, var(--forest) 62%, transparent) 100%), linear-gradient(0deg, color-mix(in oklab, var(--forest) 55%, transparent), transparent 60%); }
   .nearby-hero .nearby-heading > p { text-shadow: 0 1px 12px color-mix(in oklab, var(--forest) 70%, transparent); }
 }
+
+/* Surroundings — phone opening: one clean photo card with a floating label above the light heading */
+@media (max-width: 767px) {
+  .nearby-hero { display: flex; flex-direction: column; }
+  .nearby-hero-photo { display: block; position: relative; height: 15rem; margin-bottom: 1.6rem; overflow: hidden; border-radius: 1.5rem; box-shadow: var(--shadow-soft); }
+  .nearby-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .nearby-hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, color-mix(in oklab, var(--forest) 55%, transparent)); }
+  .nearby-hero-photo::before { content: "Schwäbische Alb"; position: absolute; z-index: 1; left: 1rem; bottom: 1rem; padding: .45rem .8rem; border-radius: 999px; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--forest); background: var(--gold); }
+  .nearby-heading h2 em { position: relative; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .nearby-hero-photo img { animation: nearby-cover 6s var(--motion-ease) backwards; }
+}

@@ -369,7 +369,7 @@ export function NearbyPlaces({ lang }: { lang: Lang }) {
   return (
     <section id="umgebung" className="nearby-stage editorial-section container-page">
       <div className="nearby-hero">
-      <div aria-hidden className="nearby-hero-photo photo-depth" data-speed="0.06"><Photo img={photo("garden-03")} alt="" sizes="(min-width: 768px) 100vw, 1px" /></div>
+      <div aria-hidden className="nearby-hero-photo photo-depth" data-speed="0.06"><Photo img={photo("garden-03")} alt="" sizes="100vw" /></div>
       <div className="nearby-heading reveal">
         <div>
           <p className="eyebrow">{c.location.label}</p>
