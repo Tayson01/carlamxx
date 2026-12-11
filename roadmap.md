@@ -32,3 +32,5 @@ Open, waiting on the owner:
 - [x] „Înainte de sosire”: redesign editorial cinematografic, cu index de capitole, fotografie în arcadă și panou ivorie
 - [x] „Înainte de sosire”: calibrare premium pentru telefon — titlu pe două rânduri, fotografie și text proporționate, fără depășire laterală
 - [x] „Înainte de sosire”: refacere completă, curată și premium, după respingerea variantei cinematografice
+
+- [x] „Împrejurimi”: prezentare editorială aerisită, fotografie clară și distanțe compacte pe telefon.

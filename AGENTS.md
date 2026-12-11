@@ -64,3 +64,5 @@ use the editor.
 - BookingBand is a "stay pass" (pass-* classes: step timeline, dark ticket, photo stub); rule icons and allowed/not-allowed badges map by rule index (RULE_ICONS, RULE_OK), so keep rule order identical across languages and update RULE_OK when a rule changes.
 - Availability page (/verfuegbarkeit, /en/availability, /ro/disponibilitate) is noindex and outside PATHS; booked nights come only from Booking.com iCal feeds in BOOKING_ICAL_URLS (server fn), never invented; a night is booked only when every feed blocks it.
 - Availability rooms: live Firecrawl markdown parsed in booking-parse.ts (LLM fallback); quick read, then fresh.
+
+- Surroundings use an open photo/distance directory; preserve facts to avoid false travel claims.
