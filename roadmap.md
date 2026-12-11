@@ -29,4 +29,5 @@ Open, waiting on the owner:
 - [x] A doua rundă, și mai puternică, pe aceeași zonă „Despre noi” (margine aurie animată, cadrane de ceas, card-cheie)
 - [x] Secțiunea „Mai mult decât o cameră”: încă o rundă de efecte spectaculoase
 - [x] „Mai mult decât o cameră”: variantă pe tot ecranul, derulată ca un film
-- [ ] „Ihr Aufenthalt”: aspect nou — așteaptă alegerea stilului de la proprietar
+- [x] „Înainte de sosire”: redesign editorial cinematografic, cu index de capitole, fotografie în arcadă și panou ivorie
+- [x] „Înainte de sosire”: calibrare premium pentru telefon — titlu pe două rânduri, fotografie și text proporționate, fără depășire laterală
