@@ -39,3 +39,5 @@ Open, waiting on the owner:
 - [x] „Împrejurimi”: hartă cu acord și ghid de distanțe în stil SpeedLine, adaptat pensiunii.
 
 - [x] „Împrejurimi”: animații finite în cascadă, linii de distanță și accente interactive discrete.
+
+- [x] Revino la designul anterior al formularului de căutare, la cererea utilizatorului.
