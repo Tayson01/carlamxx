@@ -1,5 +1,6 @@
 import { BOOKING_HOTEL_URL } from "./site";
 import { parseRoomTable } from "./booking-parse";
+import { firecrawlTarget } from "./firecrawl-core";
 
 /** No prices on purpose: they change constantly, so Booking.com stays the only place showing them. */
 export type LiveOption = { policy: string; cancellation: string; payment: string; meals: string };
@@ -19,12 +20,13 @@ export async function fetchLiveRooms(q: LiveQuery): Promise<LiveRooms> {
   const hit = cache.get(key);
   if (!q.fresh && hit && Date.now() - hit.at < TTL) return hit.v;
   const lk = process.env["LOVABLE_API_KEY"], fk = process.env["FIRECRAWL_API_KEY"];
-  if (!lk || !fk) return { rooms: [], available: false, fetchedAt: null, error: "not_configured" };
+  const target = firecrawlTarget({ firecrawlKey: fk, lovableKey: lk });
+  if (!target) return { rooms: [], available: false, fetchedAt: null, error: "not_configured" };
   const lang = q.lang === "de" ? "de" : q.lang === "ro" ? "ro" : "en-gb";
   const page = BOOKING_HOTEL_URL.replace(/\.html$/, `.${lang}.html`);
   const url = `${page}?${new URLSearchParams({ checkin: q.checkin, checkout: q.checkout, group_adults: String(q.adults), group_children: "0", no_rooms: String(q.rooms), selected_currency: "EUR" })}`;
-  const headers = { "Content-Type": "application/json", Authorization: `Bearer ${lk}`, "X-Connection-Api-Key": fk };
-  const GW = "https://connector-gateway.lovable.dev/firecrawl/v2/scrape";
+  const headers = target.headers;
+  const GW = `${target.base}/scrape`; // direct fc- key or Lovable gateway, picked by firecrawlTarget
   // Fast path: plain markdown + own parser (~1-9 s). Quick reads accept a page Firecrawl read in the last 10 min.
   const md = await fetch(GW, { method: "POST", headers, body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: false, maxAge: q.fresh ? 0 : 600000, location: { country: "DE", languages: [lang] } }) });
   if (md.ok) {

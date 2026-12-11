@@ -34,10 +34,12 @@ import { Route as RoCamereRouteImport } from './routes/ro.camere'
 import { Route as RoConfidentialitateRouteImport } from './routes/ro.confidentialitate'
 import { Route as RoContactRouteImport } from './routes/ro.contact'
 import { Route as RoDisponibilitateRouteImport } from './routes/ro.disponibilitate'
+import { Route as RoFirecrawlRouteImport } from './routes/ro.firecrawl'
 import { Route as RoGalerieRouteImport } from './routes/ro.galerie'
 import { Route as RoInformatiiLegaleRouteImport } from './routes/ro.informatii-legale'
 import { Route as RoIntrebariRouteImport } from './routes/ro.intrebari'
 import { Route as RoLocatieRouteImport } from './routes/ro.locatie'
+import { Route as ApiFirecrawlActionRouteImport } from './routes/api/firecrawl.$action'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -164,6 +166,11 @@ const RoDisponibilitateRoute = RoDisponibilitateRouteImport.update({
   path: '/ro/disponibilitate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoFirecrawlRoute = RoFirecrawlRouteImport.update({
+  id: '/ro/firecrawl',
+  path: '/ro/firecrawl',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoGalerieRoute = RoGalerieRouteImport.update({
   id: '/ro/galerie',
   path: '/ro/galerie',
@@ -182,6 +189,11 @@ const RoIntrebariRoute = RoIntrebariRouteImport.update({
 const RoLocatieRoute = RoLocatieRouteImport.update({
   id: '/ro/locatie',
   path: '/ro/locatie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFirecrawlActionRoute = ApiFirecrawlActionRouteImport.update({
+  id: '/api/firecrawl/$action',
+  path: '/api/firecrawl/$action',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -209,12 +221,14 @@ export interface FileRoutesByFullPath {
   '/ro/confidentialitate': typeof RoConfidentialitateRoute
   '/ro/contact': typeof RoContactRoute
   '/ro/disponibilitate': typeof RoDisponibilitateRoute
+  '/ro/firecrawl': typeof RoFirecrawlRoute
   '/ro/galerie': typeof RoGalerieRoute
   '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
   '/ro/intrebari': typeof RoIntrebariRoute
   '/ro/locatie': typeof RoLocatieRoute
   '/en/': typeof EnIndexRoute
   '/ro/': typeof RoIndexRoute
+  '/api/firecrawl/$action': typeof ApiFirecrawlActionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -240,12 +254,14 @@ export interface FileRoutesByTo {
   '/ro/confidentialitate': typeof RoConfidentialitateRoute
   '/ro/contact': typeof RoContactRoute
   '/ro/disponibilitate': typeof RoDisponibilitateRoute
+  '/ro/firecrawl': typeof RoFirecrawlRoute
   '/ro/galerie': typeof RoGalerieRoute
   '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
   '/ro/intrebari': typeof RoIntrebariRoute
   '/ro/locatie': typeof RoLocatieRoute
   '/en': typeof EnIndexRoute
   '/ro': typeof RoIndexRoute
+  '/api/firecrawl/$action': typeof ApiFirecrawlActionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -272,12 +288,14 @@ export interface FileRoutesById {
   '/ro/confidentialitate': typeof RoConfidentialitateRoute
   '/ro/contact': typeof RoContactRoute
   '/ro/disponibilitate': typeof RoDisponibilitateRoute
+  '/ro/firecrawl': typeof RoFirecrawlRoute
   '/ro/galerie': typeof RoGalerieRoute
   '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
   '/ro/intrebari': typeof RoIntrebariRoute
   '/ro/locatie': typeof RoLocatieRoute
   '/en/': typeof EnIndexRoute
   '/ro/': typeof RoIndexRoute
+  '/api/firecrawl/$action': typeof ApiFirecrawlActionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -305,12 +323,14 @@ export interface FileRouteTypes {
     | '/ro/confidentialitate'
     | '/ro/contact'
     | '/ro/disponibilitate'
+    | '/ro/firecrawl'
     | '/ro/galerie'
     | '/ro/informatii-legale'
     | '/ro/intrebari'
     | '/ro/locatie'
     | '/en/'
     | '/ro/'
+    | '/api/firecrawl/$action'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -336,12 +356,14 @@ export interface FileRouteTypes {
     | '/ro/confidentialitate'
     | '/ro/contact'
     | '/ro/disponibilitate'
+    | '/ro/firecrawl'
     | '/ro/galerie'
     | '/ro/informatii-legale'
     | '/ro/intrebari'
     | '/ro/locatie'
     | '/en'
     | '/ro'
+    | '/api/firecrawl/$action'
   id:
     | '__root__'
     | '/'
@@ -367,12 +389,14 @@ export interface FileRouteTypes {
     | '/ro/confidentialitate'
     | '/ro/contact'
     | '/ro/disponibilitate'
+    | '/ro/firecrawl'
     | '/ro/galerie'
     | '/ro/informatii-legale'
     | '/ro/intrebari'
     | '/ro/locatie'
     | '/en/'
     | '/ro/'
+    | '/api/firecrawl/$action'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -399,12 +423,14 @@ export interface RootRouteChildren {
   RoConfidentialitateRoute: typeof RoConfidentialitateRoute
   RoContactRoute: typeof RoContactRoute
   RoDisponibilitateRoute: typeof RoDisponibilitateRoute
+  RoFirecrawlRoute: typeof RoFirecrawlRoute
   RoGalerieRoute: typeof RoGalerieRoute
   RoInformatiiLegaleRoute: typeof RoInformatiiLegaleRoute
   RoIntrebariRoute: typeof RoIntrebariRoute
   RoLocatieRoute: typeof RoLocatieRoute
   EnIndexRoute: typeof EnIndexRoute
   RoIndexRoute: typeof RoIndexRoute
+  ApiFirecrawlActionRoute: typeof ApiFirecrawlActionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -584,6 +610,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoDisponibilitateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ro/firecrawl': {
+      id: '/ro/firecrawl'
+      path: '/ro/firecrawl'
+      fullPath: '/ro/firecrawl'
+      preLoaderRoute: typeof RoFirecrawlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ro/galerie': {
       id: '/ro/galerie'
       path: '/ro/galerie'
@@ -610,6 +643,13 @@ declare module '@tanstack/react-router' {
       path: '/ro/locatie'
       fullPath: '/ro/locatie'
       preLoaderRoute: typeof RoLocatieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/firecrawl/$action': {
+      id: '/api/firecrawl/$action'
+      path: '/api/firecrawl/$action'
+      fullPath: '/api/firecrawl/$action'
+      preLoaderRoute: typeof ApiFirecrawlActionRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -639,12 +679,14 @@ const rootRouteChildren: RootRouteChildren = {
   RoConfidentialitateRoute: RoConfidentialitateRoute,
   RoContactRoute: RoContactRoute,
   RoDisponibilitateRoute: RoDisponibilitateRoute,
+  RoFirecrawlRoute: RoFirecrawlRoute,
   RoGalerieRoute: RoGalerieRoute,
   RoInformatiiLegaleRoute: RoInformatiiLegaleRoute,
   RoIntrebariRoute: RoIntrebariRoute,
   RoLocatieRoute: RoLocatieRoute,
   EnIndexRoute: EnIndexRoute,
   RoIndexRoute: RoIndexRoute,
+  ApiFirecrawlActionRoute: ApiFirecrawlActionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
