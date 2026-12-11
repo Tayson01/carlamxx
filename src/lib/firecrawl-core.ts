@@ -71,7 +71,7 @@ export async function runFirecrawl(action: string, input: unknown, keys: Firecra
   if (!target) return { status: 503, body: { success: false, error: "FIRECRAWL_API_KEY nu este configurată pe server." } };
   let res: Response;
   try {
-    res = await fetch(target.base + req.path, { method: req.method, headers: target.headers, body: req.body === undefined ? undefined : JSON.stringify(req.body) });
+    res = await fetch(target.base + req.path, { method: req.method, headers: target.headers, ...(req.body === undefined ? {} : { body: JSON.stringify(req.body) }) });
   } catch (e) {
     console.error("Firecrawl network error", e);
     return { status: 502, body: { success: false, error: "Firecrawl nu a putut fi contactat." } };

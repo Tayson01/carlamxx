@@ -19,7 +19,8 @@ async function call(action: string, init: RequestInit): Promise<Resp> {
   const res = await fetch(`/api/firecrawl/${action}`, { ...init, headers: { "Content-Type": "application/json" } });
   const j = rec(await res.json().catch(() => null));
   if (typeof j["success"] !== "boolean") return { success: false, error: `Răspuns neașteptat (${res.status}).` };
-  return { success: j["success"], data: j["data"], error: txt(j["error"]) || undefined };
+  const error = txt(j["error"]);
+  return error ? { success: j["success"], data: j["data"], error } : { success: j["success"], data: j["data"] };
 }
 
 export function FirecrawlTools() {
