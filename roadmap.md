@@ -41,3 +41,4 @@ Open, waiting on the owner:
 - [x] „Împrejurimi”: animații finite în cascadă, linii de distanță și accente interactive discrete.
 
 - [x] Revino la designul anterior al formularului de căutare, la cererea utilizatorului.
+- [x] Direcționează butoanele de disponibilitate către pagina internă potrivită limbii, păstrând rezervarea finală și mesajele pe Booking.com.

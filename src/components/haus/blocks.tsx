@@ -3,7 +3,7 @@ import { ArrowUpRight, Baby, Bed, BedSingle, CalendarDays, Check, Info, KeyRound
 import { COPY } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { BOOKING_REVIEW, BOOKING_URL, FULL_ADDRESS, MAP_EMBED_URL, MAPS_URL, OWNER, PROPERTY } from "@/lib/site";
-import { BookingLink, btn, Photo, SectionHead } from "./ui";
+import { AvailabilityLink, BookingLink, btn, Photo, SectionHead } from "./ui";
 import { photo } from "@/lib/gallery";
 
 export const ICONS: Record<string, LucideIcon> = { wifi: Wifi, kitchen: Utensils, sofa: Sofa, garden: Trees, grill: Flame, bed: Bed, nosmoke: CigaretteOff, parking: Car, laundry: Shirt, plane: Plane };
@@ -205,7 +205,7 @@ export function BookingBand({ lang }: { lang: Lang }) {
                   <span className="booking-score-caption">{COPY[lang].boutique.reviews}</span>
                 </div>
               </div>
-              <div className="pass-actions"><BookingLink lang={lang} variant="light">{cta.availability}<ArrowUpRight className="size-4" /></BookingLink><BookingLink lang={lang} variant="ghost-light">{cta.bookingCom}</BookingLink></div>
+              <div className="pass-actions"><AvailabilityLink lang={lang} variant="light">{cta.availability}<ArrowUpRight className="size-4" /></AvailabilityLink><BookingLink lang={lang} variant="ghost-light">{cta.bookingCom}</BookingLink></div>
               <div aria-hidden className="pass-barcode" />
             </div>
           </div>

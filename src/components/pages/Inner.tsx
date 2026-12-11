@@ -10,7 +10,7 @@ import { BookingBand, ICONS, ContactDetails, HouseRules, MapEmbed } from "@/comp
 import { FaqCenter } from "@/components/pages/FaqCenter";
 import { ArrowLeft, ArrowRight, Bath } from "lucide-react";
 import { useArrowKeys } from "@/components/pages/interaction";
-import { BookingLink, btn, Photo } from "@/components/haus/ui";
+import { AvailabilityLink, btn, Photo } from "@/components/haus/ui";
 
 const ROOM_PHOTOS = GALLERY.filter((g) => g.cat === "rooms");
 const BATH_SHOTS = ["bath-14", "bath-04", "bath-19"];
@@ -75,7 +75,7 @@ export function RoomsPage({ lang }: { lang: Lang }) {
             <ul className="rx-points">
               {IN_ROOM.map((k) => { const a = byIcon(k); const Icon = ICONS[k] ?? Bath; return a && <li key={k}><span className="rx-ico"><Icon strokeWidth={1.5} aria-hidden /></span><div><b>{a.title}</b><p>{a.text}</p></div></li>; })}
             </ul>
-            <div className="rx-cta"><BookingLink lang={lang}>{c.cta.availability}</BookingLink><Link to={PATHS.gallery[lang]} search={{ k: "rooms" }} className="editorial-link">{c.nav.gallery}<ArrowRight className="size-4" /></Link></div>
+            <div className="rx-cta"><AvailabilityLink lang={lang}>{c.cta.availability}</AvailabilityLink><Link to={PATHS.gallery[lang]} search={{ k: "rooms" }} className="editorial-link">{c.nav.gallery}<ArrowRight className="size-4" /></Link></div>
           </div>
         </div>
         <dl className="rx-facts">

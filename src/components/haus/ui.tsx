@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { KeyRound } from "lucide-react";
 import { BOOKING_URL } from "@/lib/site";
 import { COPY } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { AVAIL_PATH } from "@/lib/availability-route";
 
 type Variant = "primary" | "outline" | "light" | "ghost-light";
 const variants: Record<Variant, string> = {
@@ -28,6 +30,11 @@ export function BookingLink({ lang, children, variant = "primary", size = "md", 
       <span className="sr-only"> {COPY[lang].cta.newTab}</span>
     </a>
   );
+}
+
+/** Availability stays on the site; only the final booking opens Booking.com. */
+export function AvailabilityLink({ lang, children, variant = "primary", size = "md", className }: { lang: Lang; children: ReactNode; variant?: Variant; size?: "md" | "sm"; className?: string }) {
+  return <Link to={AVAIL_PATH[lang]} className={cn(btn(variant, size), className)} data-booking-link data-availability-link>{children}<BookingLogo /></Link>;
 }
 
 export function SectionHead({ label, title, children, center, light }: { label: string; title: string; children?: ReactNode; center?: boolean | undefined; light?: boolean }) {

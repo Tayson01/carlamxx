@@ -4,7 +4,7 @@ import { ArrowRight, CalendarCheck, Clock, LayoutGrid, MessageCircle, Moon, Plus
 import { COPY } from "@/lib/content";
 import { PATHS, type Lang } from "@/lib/i18n";
 import { PROPERTY } from "@/lib/site";
-import { BookingLink } from "@/components/haus/ui";
+import { AvailabilityLink, BookingLink } from "@/components/haus/ui";
 import { CAT_OF, ICON, STEP, type Cat } from "./FaqExplorer";
 
 const LOCALE: Record<Lang, string> = { de: "de-DE", en: "en-GB", ro: "ro-RO" };
@@ -101,7 +101,7 @@ export function FaqCenter({ lang }: { lang: Lang }) {
                       <span className="min-w-0"><span className="faq-x-meta"><em>{String(it.i + 1).padStart(2, "0")}</em>{f.cats[it.cat]}</span><span className="mt-0.5 block font-semibold leading-snug">{it.q}</span></span>
                       <span aria-hidden className="faq-x-plus">+</span>
                     </button>
-                    <div className="faq-x-body"><div className="overflow-hidden"><p className="mt-4 border-t pt-4 text-sm leading-relaxed text-muted-foreground">{it.a}</p>{it.cat === "booking" && <div className="mt-4"><BookingLink lang={lang} size="sm">{c.cta.availability}</BookingLink></div>}</div></div>
+                    <div className="faq-x-body"><div className="overflow-hidden"><p className="mt-4 border-t pt-4 text-sm leading-relaxed text-muted-foreground">{it.a}</p>{it.cat === "booking" && <div className="mt-4"><AvailabilityLink lang={lang} size="sm">{c.cta.availability}</AvailabilityLink></div>}</div></div>
                   </div>
                 ); })}</div>)}
               </div>
