@@ -183,7 +183,7 @@ export function AvailabilityPage({ lang, search }: { lang: Lang; search: AvailSe
       </section>
 
       {sheet && createPortal(
-        <div className="avail-sheet-wrap" onClick={e => { if (e.target === e.currentTarget) setSheet(false); }}>
+        <div className="avail-sheet-wrap" role="presentation" onClick={e => { if (e.target === e.currentTarget) setSheet(false); }} onKeyDown={e => { if (e.key === "Escape") setSheet(false); }}>
           <div className="avail-sheet" role="dialog" aria-modal="true" aria-labelledby="avail-sheet-title">
             <div className="avail-sheet-grip" aria-hidden />
             <header className="avail-sheet-head">

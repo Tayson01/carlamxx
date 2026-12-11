@@ -6,7 +6,7 @@ import { photo } from "@/lib/gallery";
 import { MobileJump, SmartDock } from "./HomeMobile";
 import { PageLayout } from "@/components/haus/Layout";
 import { Amenities, BookingBand, ContactShowcase } from "@/components/haus/blocks";
-import { BookingLink, btn, Photo, SectionHead } from "@/components/haus/ui";
+import { BookingLink, btn, Photo } from "@/components/haus/ui";
 import { StayGuide, NearbyPlaces } from "./StayExperience";
 import { StayExperience } from "./StayExperience";
 import { FaqExplorer } from "./FaqExplorer";

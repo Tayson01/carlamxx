@@ -5,9 +5,13 @@ export function bookedNights(ics: string): Set<string> {
     const s = /DTSTART[^:\n]*:(\d{8})/.exec(ev)?.[1];
     const e = /DTEND[^:\n]*:(\d{8})/.exec(ev)?.[1];
     if (!s) continue;
-    const d = new Date(Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)));
-    const end = e ? new Date(Date.UTC(+e.slice(0, 4), +e.slice(4, 6) - 1, +e.slice(6, 8))) : new Date(d.getTime() + 864e5);
-    for (let i = 0; d < end && i < 800; i++) { out.add(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
+    const start = Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
+    const end = e ? Date.UTC(+e.slice(0, 4), +e.slice(4, 6) - 1, +e.slice(6, 8)) : start + 864e5;
+    for (let i = 0; i < 800; i++) {
+      const t = start + i * 864e5;
+      if (t >= end) break;
+      out.add(new Date(t).toISOString().slice(0, 10));
+    }
   }
   return out;
 }
@@ -16,5 +20,5 @@ export function bookedNights(ics: string): Set<string> {
 export function fullyBooked(feeds: Set<string>[]): string[] {
   const [first, ...rest] = feeds;
   if (!first) return [];
-  return [...first].filter(d => rest.every(f => f.has(d))).sort();
+  return [...first].filter(d => rest.every(f => f.has(d))).toSorted();
 }

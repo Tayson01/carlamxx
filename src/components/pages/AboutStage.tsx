@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, MapPin, Star } from "lucide-react";
 import { COPY } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { BOOKING_REVIEW, PROPERTY } from "@/lib/site";
 import { photo } from "@/lib/gallery";
+import { glowAt, useArrowKeys } from "./interaction";
 import { BookingLink, Photo } from "@/components/haus/ui";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,8 @@ export function AboutStage({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const n = shots.length;
   const go = (d: number) => setActive(a => (a + d + n) % n);
+  const fanRef = useRef<HTMLDivElement>(null);
+  useArrowKeys(fanRef, go);
   const touchX = useRef<number | null>(null);
   // Presentation only: the bento comes alive once it scrolls into view (score counts up, dials and lines draw in).
   const colRef = useRef<HTMLDivElement>(null);
@@ -50,17 +53,7 @@ export function AboutStage({ lang }: { lang: Lang }) {
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, []);
-  const glow = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
-    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-glow]");
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    el.style.setProperty("--mx", `${x}px`);
-    el.style.setProperty("--my", `${y}px`);
-    el.style.setProperty("--rx", `${(y / r.height - 0.5) * -9}deg`);
-    el.style.setProperty("--ry", `${(x / r.width - 0.5) * 9}deg`);
-  };
+
   const lead = c.about.text[0] ?? "";
   const names: Record<string, string> = { de: "Deutsch", en: "English", hu: "Magyar", it: "Italiano", ro: "Română" };
 
@@ -75,8 +68,7 @@ export function AboutStage({ lang }: { lang: Lang }) {
 
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:gap-5">
           <div className="contact-card reveal flex flex-col justify-center p-3 sm:p-4">
-            <div className="about-fan" role="group" aria-label={b.house}
-              onKeyDown={e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}
+            <div className="about-fan" role="group" aria-label={b.house} ref={fanRef}
               onTouchStart={e => { touchX.current = e.touches[0]?.clientX ?? null; }}
               onTouchEnd={e => { const x = e.changedTouches[0]?.clientX; if (touchX.current !== null && x !== undefined && Math.abs(x - touchX.current) > 40) go(x < touchX.current ? 1 : -1); touchX.current = null; }}>
               <span className="about-pill" aria-hidden><Star className="size-3.5 fill-current" />{score}</span>
@@ -102,7 +94,7 @@ export function AboutStage({ lang }: { lang: Lang }) {
             <div className="about-progress" aria-hidden><span style={{ width: `${((active + 1) / n) * 100}%` }} /></div>
           </div>
 
-          <div ref={colRef} data-live={live} onPointerMove={glow} className="about-bento grid content-start gap-4 lg:gap-5">
+          <div ref={colRef} data-live={live} onPointerMove={glowAt} className="about-bento grid content-start gap-4 lg:gap-5">
             <div className="about-sig reveal p-6 sm:p-8" data-glow>
               <span className="about-sig-glow" aria-hidden />
               <span className="about-sig-spot" aria-hidden />
@@ -178,13 +170,14 @@ export function AboutStage({ lang }: { lang: Lang }) {
   );
 }
 
+const angle = (t: string) => { const [h = "0", m = "0"] = t.split(":"); return (Number(h) % 12) * 30 + Number(m) * 0.5; };
+
 /** Decorative 12-hour dial: the hand points at `from`, the gold arc runs until `until`. */
 function Dial({ from, until }: { from: string; until?: string }) {
-  const angle = (t: string) => { const [h = "0", m = "0"] = t.split(":"); return (Number(h) % 12) * 30 + Number(m) * 0.5; };
   const a = angle(from);
   const span = until ? (angle(until) - a + 360) % 360 : 0;
   return (
-    <span className="about-dial" aria-hidden style={{ "--a": `${a}deg` } as CSSProperties}>
+    <span className="about-dial" aria-hidden style={{ "--a": `${a}deg` }}>
       <svg viewBox="0 0 100 100">
         <circle className="about-dial-face" cx="50" cy="50" r="46" />
         <circle className="about-dial-ticks" cx="50" cy="50" r="38" pathLength="120" />

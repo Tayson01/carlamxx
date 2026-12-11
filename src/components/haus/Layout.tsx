@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel } from "@/components/ui/dropdown-menu";
 import { HomeMotion } from "@/components/pages/HomeMotion";
 
+const BUILD_YEAR = new Date().getFullYear();
+
 const NAV = ["rooms", "gallery", "location", "faq", "contact"] as const;
 
 function Wordmark({ lang, light }: { lang: Lang; light?: boolean | undefined }) {
@@ -137,7 +139,7 @@ export function Footer({ lang }: { lang: Lang }) {
       </div>
       <div className="border-t border-primary-foreground/10">
         <div className="container-page flex flex-wrap items-center justify-between gap-4 py-6 text-xs opacity-70">
-          <p>© {new Date().getFullYear()} {PROPERTY.name}. {c.footer.rights}</p>
+          <p>© {BUILD_YEAR} {PROPERTY.name}. {c.footer.rights}</p>
           <p className="hidden sm:block">{c.hero.eyebrow}</p>
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} className="footer-top" aria-label={c.footer.top}><span aria-hidden>↑</span></button>
         </div>

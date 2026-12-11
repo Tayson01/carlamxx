@@ -28,8 +28,8 @@ export async function fetchLiveRooms(q: LiveQuery): Promise<LiveRooms> {
   // Fast path: plain markdown + own parser (~1-9 s). Quick reads accept a page Firecrawl read in the last 10 min.
   const md = await fetch(GW, { method: "POST", headers, body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: false, maxAge: q.fresh ? 0 : 600000, location: { country: "DE", languages: [lang] } }) });
   if (md.ok) {
-    const j = (await md.json()) as { data?: { markdown?: string } };
-    const rooms = parseRoomTable(j.data?.markdown ?? "");
+    const j: unknown = await md.json();
+    const rooms = parseRoomTable(str(pick(pick(j, "data"), "markdown")));
     if (rooms.length) { const v: LiveRooms = { rooms, available: true, fetchedAt: new Date().toISOString(), error: null }; cache.set(key, { at: Date.now(), v }); return v; }
   } else console.error("Live rooms markdown failed", md.status, await md.text());
   // Slow fallback: LLM extraction
@@ -39,9 +39,19 @@ export async function fetchLiveRooms(q: LiveQuery): Promise<LiveRooms> {
     body: JSON.stringify({ url, waitFor: 0, location: { country: "DE", languages: [lang] }, formats: [{ type: "json", schema: SCHEMA, prompt: "List every room type row in the availability table for these dates, exactly as shown, in page language, in table order. For each: name; max adults (number of person icons); room size in m2 as number (0 if not shown); bed description; facility badges; roomsLeft = the number in the scarcity text like 'Only 2 left' / 'Au mai rămas 2' / 'Nur noch 2' (0 if no such text); notice = any highlighted hint such as how many units to select for the group (empty if none); and every rate option (policy name e.g. Economic/Flexible, cancellation text, payment text e.g. pay online, meals text e.g. breakfast included, empty when absent). Do not include prices. If the property shows no availability, set available false and rooms empty." }] }),
   });
   if (!r.ok) { console.error("Live rooms failed", r.status, await r.text()); return { rooms: [], available: false, fetchedAt: null, error: "unavailable" }; }
-  const j = (await r.json()) as { data?: { json?: { available?: boolean; rooms?: LiveRoom[] } } };
-  const rooms = (j.data?.json?.rooms ?? []).filter(x => x && x.name).map(x => ({ name: String(x.name), maxAdults: Number(x.maxAdults) || 0, sizeM2: Number(x.sizeM2) || 0, beds: String(x.beds ?? ""), facilities: (x.facilities ?? []).map(String), roomsLeft: Math.max(0, Math.round(Number(x.roomsLeft) || 0)), notice: String(x.notice ?? ""), options: (x.options ?? []).filter(o => o && o.policy).map(o => ({ policy: String(o.policy ?? ""), cancellation: String(o.cancellation ?? ""), payment: String(o.payment ?? ""), meals: String(o.meals ?? "") })) }));
+  const j: unknown = await r.json();
+  const rooms: LiveRoom[] = arr(pick(pick(pick(j, "data"), "json"), "rooms")).filter((x) => str(pick(x, "name"))).map((x) => ({ name: str(pick(x, "name")), maxAdults: Number(pick(x, "maxAdults")) || 0, sizeM2: Number(pick(x, "sizeM2")) || 0, beds: str(pick(x, "beds")), facilities: arr(pick(x, "facilities")).map(str), roomsLeft: Math.max(0, Math.round(Number(pick(x, "roomsLeft")) || 0)), notice: str(pick(x, "notice")), options: arr(pick(x, "options")).filter((o) => str(pick(o, "policy"))).map((o) => ({ policy: str(pick(o, "policy")), cancellation: str(pick(o, "cancellation")), payment: str(pick(o, "payment")), meals: str(pick(o, "meals")) })) }));
   const v: LiveRooms = { rooms, available: rooms.length > 0, fetchedAt: new Date().toISOString(), error: null };
   if (rooms.length) cache.set(key, { at: Date.now(), v }); // never cache an empty read: may be a transient extraction miss
   return v;
+}
+
+function pick(v: unknown, k: string): unknown {
+  return typeof v === "object" && v !== null && k in v ? Reflect.get(v, k) : undefined;
+}
+function arr(v: unknown): unknown[] {
+  return Array.isArray(v) ? v : [];
+}
+function str(v: unknown): string {
+  return typeof v === "string" ? v : typeof v === "number" ? String(v) : "";
 }

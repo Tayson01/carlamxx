@@ -11,7 +11,9 @@ import { cn } from "@/lib/utils";
 
 export const gallerySearch = (s: Record<string, unknown>): { k?: string } => (typeof s["k"] === "string" ? { k: s["k"] } : {});
 
-const isCat = (v: unknown): v is GalleryCat => GALLERY_CATS.includes(v as GalleryCat);
+const isCat = (v: unknown): v is GalleryCat => GALLERY_CATS.some((c) => c === v);
+
+const count = (k: GalleryCat) => GALLERY.filter((p) => p.cat === k).length;
 
 export function GalleryPage({ lang }: { lang: Lang }) {
   const c = COPY[lang];
@@ -32,7 +34,6 @@ export function GalleryPage({ lang }: { lang: Lang }) {
   };
 
   const list = useMemo(() => (cat ? GALLERY.filter((p) => p.cat === cat) : GALLERY), [cat]);
-  const count = (k: GalleryCat) => GALLERY.filter((p) => p.cat === k).length;
 
   return (
     <PageLayout lang={lang} page="gallery">
@@ -112,7 +113,7 @@ function Lightbox({ lang, list, index, onIndex, onClose }: { lang: Lang; list: G
 
   useEffect(() => {
     if (!portal) return;
-    const prevFocus = document.activeElement as HTMLElement | null;
+    const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -157,6 +158,7 @@ function Lightbox({ lang, list, index, onIndex, onClose }: { lang: Lang; list: G
       </div>
       <div
         className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2 sm:px-16"
+        role="presentation"
         onPointerDown={(e) => { startX.current = e.clientX; }}
         onPointerUp={(e) => {
           if (startX.current === null) return;

@@ -13,7 +13,7 @@ export const PATHS = {
   privacy: { de: "/datenschutz", en: "/en/privacy", ro: "/ro/confidentialitate" },
 } as const satisfies Record<PageKey, Record<Lang, string>>;
 
-export const PAGE_KEYS = Object.keys(PATHS) as PageKey[];
+export const PAGE_KEYS = Object.keys(PATHS).filter((k): k is PageKey => k in PATHS);
 /** Legal pages stay out of the sitemap and carry noindex until the owner's data is filled in. */
 export const INDEXED_PAGES: PageKey[] = ["home", "rooms", "gallery", "location", "faq", "contact"];
 

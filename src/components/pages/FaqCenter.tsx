@@ -22,7 +22,7 @@ export function FaqCenter({ lang }: { lang: Lang }) {
   /* "/" focuses the search, Escape clears it while the field has the focus. */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
+      const t = e.target instanceof HTMLElement ? e.target : null;
       const typing = t?.tagName === "INPUT" || t?.tagName === "TEXTAREA";
       if (e.key === "/" && !typing) { e.preventDefault(); box.current?.focus(); }
       if (e.key === "Escape" && typing && t === box.current) { setQ(""); setShown(STEP); }
@@ -33,7 +33,7 @@ export function FaqCenter({ lang }: { lang: Lang }) {
 
   const needle = norm(q, lang);
   const searched = useMemo(() => f.items
-    .map((it, i) => ({ ...it, i, cat: CAT_OF[i] ?? "house" as Cat }))
+    .map((it, i) => ({ ...it, i, cat: CAT_OF[i] ?? "house" }))
     .filter(it => !needle || norm(`${it.q} ${it.a} ${f.cats[it.cat]}`, lang).includes(needle)), [f, needle, lang]);
   const items = searched.filter(it => cat === "all" || it.cat === cat);
   const all = items.length; const visible = items.slice(0, shown);

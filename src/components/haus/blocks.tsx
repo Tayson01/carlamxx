@@ -63,7 +63,7 @@ export function MapEmbed({ lang }: { lang: Lang }) {
   return (
     <div className="map-frame relative isolate aspect-[4/3] overflow-hidden rounded-lg border bg-sand">
       {on ? (
-        <iframe title={`${c.mapTitle}: ${PROPERTY.name}`} src={MAP_EMBED_URL} className="h-full w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <iframe title={`${c.mapTitle}: ${PROPERTY.name}`} src={MAP_EMBED_URL} className="h-full w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" />
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center"><div aria-hidden className="absolute inset-0 -z-10"><Photo img={photo("house-01")} alt="" sizes="50vw" className="opacity-30 blur-[2px]" /></div><div aria-hidden className="absolute inset-0 -z-10 bg-background/70" />
           <MapPin className="size-8 text-primary" strokeWidth={1.4} aria-hidden />

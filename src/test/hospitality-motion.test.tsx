@@ -15,15 +15,18 @@ function setup(reduced: boolean) {
     matches: reduced, media: query, onchange: null,
     addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
   }));
-  const animate = vi.fn((_frames: Keyframe[] | PropertyIndexedKeyframes, _options?: number | KeyframeAnimationOptions) => ({ cancel: vi.fn(), onfinish: null }));
-  vi.stubGlobal("Animation", class {});
+  const animate = vi.fn<(frames: Keyframe[] | PropertyIndexedKeyframes, options?: number | KeyframeAnimationOptions) => { cancel: () => void; onfinish: null }>(() => ({ cancel: vi.fn(), onfinish: null }));
+  vi.stubGlobal("Animation", function Animation() { /* stub */ });
   Object.defineProperty(Element.prototype, "animate", { configurable: true, writable: true, value: animate });
   return animate;
 }
 function enter(target: Element) {
   const callback = callbacks[0];
   if (!callback) throw new Error("Missing intersection observer");
-  act(() => callback([{ target, isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver));
+  const rect = target.getBoundingClientRect();
+  const entry: IntersectionObserverEntry = { target, isIntersecting: true, boundingClientRect: rect, intersectionRect: rect, rootBounds: null, intersectionRatio: 1, time: 0 };
+  const observer: IntersectionObserver = { root: null, rootMargin: "", thresholds: [], scrollMargin: "", observe: vi.fn(), unobserve: vi.fn(), disconnect: vi.fn(), takeRecords: () => [] };
+  act(() => callback([entry], observer));
 }
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe("Hospitality motion", () => {

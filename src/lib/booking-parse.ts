@@ -39,7 +39,7 @@ export function parseRoomTable(md: string): LiveRoom[] {
     const room = rooms[rooms.length - 1];
     if (!room || !opt.length) continue;
     const heads = opt.map((o, k) => (o.startsWith("###") ? k : -1)).filter(k => k >= 0);
-    const after = (n: number) => (heads[n] !== undefined ? opt.slice(heads[n]! + 1, heads[n + 1] ?? opt.length) : []);
+    const after = (n: number) => (heads[n] !== undefined ? opt.slice(heads[n] + 1, heads[n + 1] ?? opt.length) : []);
     room.options.push({ policy: opt[0]!, meals: after(0).join(" "), cancellation: after(1).join(" "), payment: after(2).filter(x => x.length < 40)[0] ?? "" });
   }
   return rooms.filter(r => r.name);
