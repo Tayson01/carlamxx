@@ -239,13 +239,54 @@ const parseDistance = (text: string) => {
   return { value: m?.[1] ?? text, unit: m?.[2] ?? "", n: Number((m?.[1] ?? "0").replace(",", ".")) };
 };
 
+/** Distance explorer: user-selected place, one honest axis (compressed sqrt scale), no directions or travel times. */
+function DistanceExplorer({ lang }: { lang: Lang }) {
+  const c = COPY[lang];
+  const places = c.pages.distances.items
+    .map(([name, distance]) => { const d = parseDistance(distance); return { name, ...d, km: d.unit === "m" ? d.n / 1000 : d.n }; })
+    .toSorted((a, b) => a.km - b.km);
+  const max = Math.max(1, ...places.map(p => p.km));
+  const pos = (km: number) => Math.sqrt(km / max);
+  const [active, setActive] = useState(0);
+  const cur = places[active] ?? places[0];
+  if (!cur) return null;
+  const ticks = [1, 10, max];
+  return (
+    <div className="nearby-board reveal">
+      <span aria-hidden className="nearby-board-sheen" />
+      <div className="nearby-board-title"><MapPin aria-hidden className="size-5" /><h3>{c.pages.distances.title}</h3><span aria-hidden>Schwäbische Alb</span></div>
+      <div className="dx-readout" aria-live="polite">
+        <p key={active} className="dx-value"><span>{cur.value}</span><small>{cur.unit}</small></p>
+        <div className="dx-label"><p>{cur.name}</p><span>{c.stayGuide.fromHouse}</span></div>
+      </div>
+      <div className="dx-scale" role="img" aria-label={c.stayGuide.scaleLabel} style={{ "--dx-pos": pos(cur.km) }}>
+        <span className="dx-track" />
+        <span className="dx-fill" />
+        <span className="dx-home"><MapPin aria-hidden className="size-3.5" /></span>
+        {places.map((p, i) => <span key={p.name} className="dx-dot" data-on={i === active || undefined} style={{ "--dx-at": pos(p.km) }} />)}
+        <span className="dx-runner" />
+        {ticks.map(t => <span key={t} className="dx-tick" style={{ "--dx-at": pos(t) }}>{t} km</span>)}
+      </div>
+      <ul className="dx-list">
+        {places.map((p, i) => (
+          <li key={p.name} style={{ "--nearby-i": i }}>
+            <button type="button" className="dx-row" aria-pressed={i === active} onClick={() => setActive(i)}>
+              <span aria-hidden className="nearby-index">{String(i + 1).padStart(2, "0")}</span>
+              <span className="dx-name">{p.name}</span>
+              <span className="dx-dist">{p.value}<small>{p.unit}</small></span>
+              <span aria-hidden className="dx-bar"><span style={{ "--dx-at": pos(p.km) }} /></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="nearby-note">{c.stayGuide.nearbyNote}</p>
+    </div>
+  );
+}
+
 /** Surroundings: consent-gated map beside a hospitality distance guide; no invented travel times. */
 export function NearbyPlaces({ lang }: { lang: Lang }) {
   const c = COPY[lang];
-  const all = c.pages.distances.items.map(([name, distance]) => ({ name, ...parseDistance(distance) }));
-  const near = all.filter(d => d.unit === "m");
-  const far = all.filter(d => d.unit !== "m");
-  const longest = Math.max(1, ...far.map(d => d.n));
   const words = c.boutique.region.split(" ");
   return (
     <section id="umgebung" className="nearby-stage editorial-section container-page">
@@ -266,17 +307,7 @@ export function NearbyPlaces({ lang }: { lang: Lang }) {
             <Link to={PATHS.location[lang]} className={`${btn("outline", "sm")} nearby-location-icon`} aria-label={c.location.more} title={c.location.more}><ArrowUpRight aria-hidden className="size-4" /></Link>
           </div>
         </div>
-        <div className="nearby-board reveal">
-          <span aria-hidden className="nearby-board-sheen" />
-          <div className="nearby-board-title"><MapPin aria-hidden className="size-5" /><h3>{c.pages.distances.title}</h3><span aria-hidden>Schwäbische Alb</span></div>
-          <dl className="nearby-near">
-            {near.map((d, i) => <div key={d.name} className="nearby-tile" style={{ "--nearby-i": i }}><dd>{d.value}<small>{d.unit}</small></dd><dt>{d.name}</dt></div>)}
-          </dl>
-          <dl className="nearby-directory">
-            {far.map((d, i) => <div key={d.name} className="nearby-row" style={{ "--nearby-i": i, "--nearby-distance": d.n / longest }}><span aria-hidden className="nearby-index">{String(i + 1).padStart(2, "0")}</span><dt>{d.name}</dt><dd>{d.value}<small>{d.unit}</small></dd><span aria-hidden className="nearby-route-line"><span /></span></div>)}
-          </dl>
-          <p className="nearby-note">{c.stayGuide.nearbyNote}</p>
-        </div>
+        <DistanceExplorer lang={lang} />
       </div>
       <div className="nearby-official reveal">
         <p><Compass aria-hidden className="size-4" />{c.boutique.official}</p>

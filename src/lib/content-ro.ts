@@ -105,7 +105,7 @@ export const ro: Copy = {
       { title: "Găsește camera potrivită", text: "Compară opțiunile disponibile, prețurile și condițiile de anulare direct pe Booking.com." },
       { title: "Anunță sosirea", text: "Trimite ora estimată a sosirii prin mesajele Booking.com." },
     ],
-    nearbyNote: "Distanțe preluate din Booking.com. Metoda de măsurare nu este confirmată; nu sunt trasee rutiere sau timpi de mers garantați.", activities: "Drumeții · Ciclism · Schi", photoNote: "Spații reale. Un sejur pe care abia îl aștepți.", prev: "Subiectul anterior", next: "Subiectul următor",
+    fromHouse: "de la pensiune", scaleLabel: "Distanța față de pensiune, pe o scară comprimată", nearbyNote: "Distanțe preluate din Booking.com. Metoda de măsurare nu este confirmată; nu sunt trasee rutiere sau timpi de mers garantați.", activities: "Drumeții · Ciclism · Schi", photoNote: "Spații reale. Un sejur pe care abia îl aștepți.", prev: "Subiectul anterior", next: "Subiectul următor",
   },
   facts: [{ value: String(P.rooms), label: "camere renovate" }, { value: "9,1", label: "nota cuplurilor · Booking.com" }, { value: "Wi-Fi", label: "gratuit · 23 Mbps" }, { value: P.checkInFrom, label: "sosire de la" }],
   about: { label: "Despre noi", title: "O pensiune în care te simți binevenit", text: ["Carla Maria S Hause oferă cazare în Gammertingen, în frumoasa vale Lauchert din Jura Șvabă.", "Fie că vii pentru un weekend în natură, o vizită în familie sau o călătorie de serviciu, găsești camere renovate, o bucătărie comună bine echipată, un lounge comun și o grădină cu terasă pentru seri relaxate."] },

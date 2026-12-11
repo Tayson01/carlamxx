@@ -1789,18 +1789,7 @@
 .nearby-board-title > svg { color: var(--gold); }
 .nearby-board-title h3 { font-size: 1.9rem; letter-spacing: 0; }
 .nearby-board-title > span { margin-left: auto; color: color-mix(in oklab, var(--forest-foreground) 65%, transparent); font-size: .62rem; }
-.nearby-near { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1.4rem; border-bottom: 1px solid color-mix(in oklab, var(--forest-foreground) 18%, transparent); }
-.nearby-tile { min-width: 0; padding-inline: .7rem; border-left: 1px solid color-mix(in oklab, var(--forest-foreground) 18%, transparent); }
-.nearby-tile:first-child { padding-left: 0; border: 0; }
-.nearby-tile:last-child { padding-right: 0; }
-.nearby-tile dd { font-family: var(--font-display); font-size: 2.75rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
-.nearby-tile small, .nearby-row small { margin-left: .2rem; color: var(--gold); font-family: var(--font-sans); font-size: .7rem; }
-.nearby-tile dt { margin-top: .6rem; font-size: .68rem; line-height: 1.5; overflow-wrap: anywhere; color: color-mix(in oklab, var(--forest-foreground) 80%, transparent); }
-.nearby-directory { margin-top: .45rem; }
-.nearby-row { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr) auto; gap: .6rem; align-items: center; min-height: 3.4rem; padding-block: .65rem; border-bottom: 1px solid color-mix(in oklab, var(--forest-foreground) 13%, transparent); }
 .nearby-index { font-size: .6rem; color: var(--gold); font-variant-numeric: tabular-nums; }
-.nearby-row dt { font-size: .78rem; line-height: 1.5; }
-.nearby-row dd { white-space: nowrap; font-family: var(--font-display); font-size: 1.85rem; line-height: 1; }
 .nearby-note { margin-top: 1rem; color: color-mix(in oklab, var(--forest-foreground) 68%, transparent); font-size: .65rem; line-height: 1.75; }
 .nearby-official { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.75rem; padding-block: 1.25rem; border-top: 1px solid var(--border); }
 .nearby-official > p { display: flex; align-items: center; gap: .6rem; color: var(--muted-foreground); font-size: .78rem; }
@@ -1813,7 +1802,6 @@
   .nearby-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
   .nearby-heading h2 { font-size: 3.25rem; }
   .nearby-board { padding: 1.25rem; }
-  .nearby-tile dd { font-size: 2.4rem; }
   .nearby-location-icon { display: none; }
 }
 @media (max-width: 767px) {
@@ -1828,7 +1816,6 @@
   .nearby-stay-photo { width: 4.5rem; height: 4.5rem; }
   .nearby-property { font-size: 1.5rem; }
   .nearby-board { padding: 1.3rem; }
-  .nearby-tile dd { font-size: 2.7rem; }
   .nearby-official { margin-top: 1.5rem; gap: .65rem; }
   .nearby-official > div { width: 100%; justify-content: space-between; gap: .4rem .75rem; }
   .nearby-official a { font-size: .73rem; gap: .3rem; }
@@ -1848,11 +1835,6 @@
 .nearby-board { position: relative; isolation: isolate; overflow: hidden; border: 1px solid color-mix(in oklab, var(--gold) 26%, var(--forest)); }
 .nearby-board::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(145deg, color-mix(in oklab, var(--forest-foreground) 8%, transparent), transparent 55%); }
 .nearby-board-sheen { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); pointer-events: none; transform-origin: left; }
-.nearby-row { position: relative; padding-bottom: .85rem; transition: background .35s, border-color .35s; }
-.nearby-row dt, .nearby-row dd { transition: transform .4s var(--motion-ease), color .35s; }
-.nearby-route-line { position: absolute; bottom: -1px; left: 0; width: 100%; height: 1px; pointer-events: none; }
-.nearby-route-line > span { display: block; width: calc(var(--nearby-distance) * 100%); height: 100%; background: color-mix(in oklab, var(--gold) 50%, transparent); transform-origin: left; }
-.nearby-tile dd { transition: color .35s, transform .4s var(--motion-ease); }
 .nearby-official a svg { transition: transform .35s var(--motion-ease); }
 @keyframes nearby-arrive { from { opacity: .2; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes nearby-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -1864,18 +1846,62 @@
   .nearby-story.is-in .nearby-map .map-frame > div > svg { animation: nearby-pin-arrive .9s .35s var(--motion-ease) backwards; }
   .nearby-story.is-in .nearby-stay-strip { animation: nearby-arrive .8s .4s var(--motion-ease) backwards; }
   .nearby-board.is-in .nearby-board-sheen { animation: nearby-draw 1.5s .2s var(--motion-ease) backwards; }
-  .nearby-board.is-in .nearby-tile { animation: nearby-arrive .75s calc(.15s + var(--nearby-i) * .1s) var(--motion-ease) backwards; }
-  .nearby-board.is-in .nearby-row { animation: nearby-arrive .75s calc(.3s + var(--nearby-i) * .08s) var(--motion-ease) backwards; }
-  .nearby-board.is-in .nearby-route-line > span { animation: nearby-draw 1.2s calc(.5s + var(--nearby-i) * .08s) var(--motion-ease) backwards; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .nearby-board::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; border: 1px solid transparent; background: linear-gradient(180deg, transparent, var(--gold), transparent) 0 var(--pointer-y, -1000px) / 1px 140px no-repeat; opacity: .75; }
-  .nearby-row:hover { background: color-mix(in oklab, var(--forest-foreground) 5%, transparent); }
-  .nearby-row:hover dt { transform: translateX(.25rem); }
-  .nearby-row:hover dd, .nearby-tile:hover dd { color: var(--gold); transform: translateY(-2px); }
   .nearby-map:hover { border-color: var(--accent); }
   .nearby-stay-strip:hover .nearby-stay-photo img { transform: scale(1.07); }
   .nearby-location-icon:hover svg, .nearby-official a:hover svg { transform: translate(2px, -2px); }
+}
+/* Distance explorer: readout, compressed scale with travelling marker, selectable rows. */
+.dx-readout { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 1.25rem; padding-top: 1.6rem; }
+.dx-value { display: flex; align-items: baseline; font-family: var(--font-display); font-size: 5.5rem; line-height: .85; font-variant-numeric: lining-nums tabular-nums; color: var(--forest-foreground); }
+.dx-value small { margin-left: .35rem; font-family: var(--font-sans); font-size: .9rem; color: var(--gold); }
+.dx-label { min-width: 0; padding-bottom: .35rem; }
+.dx-label p { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; overflow-wrap: anywhere; }
+.dx-label span { display: block; margin-top: .3rem; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: color-mix(in oklab, var(--forest-foreground) 60%, transparent); }
+.dx-scale { --dx-inset: 1.1rem; position: relative; height: 4.25rem; margin: 1.5rem 0 .5rem; }
+.dx-track, .dx-fill { position: absolute; left: var(--dx-inset); top: 1.4rem; height: 2px; border-radius: 2px; }
+.dx-track { right: .35rem; background: color-mix(in oklab, var(--forest-foreground) 16%, transparent); }
+.dx-fill { width: calc((100% - var(--dx-inset) - .35rem) * var(--dx-pos)); background: linear-gradient(90deg, color-mix(in oklab, var(--gold) 35%, transparent), var(--gold)); transition: width .8s var(--motion-ease); }
+.dx-home { position: absolute; left: 0; top: 1.4rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; translate: -.4rem -50%; border-radius: 50%; background: var(--gold); color: var(--forest); box-shadow: 0 0 0 .3rem color-mix(in oklab, var(--gold) 18%, transparent); }
+.dx-dot, .dx-runner, .dx-tick { position: absolute; left: calc(var(--dx-inset) + (100% - var(--dx-inset) - .35rem) * var(--dx-at)); }
+.dx-dot { top: 1.4rem; width: .45rem; height: .45rem; translate: -50% -50%; margin-top: 1px; border-radius: 50%; background: color-mix(in oklab, var(--forest-foreground) 45%, transparent); transition: background .35s, scale .35s; }
+.dx-dot[data-on] { background: var(--gold); scale: 1.3; }
+.dx-runner { --dx-at: var(--dx-pos); top: 1.4rem; width: 1.15rem; height: 1.15rem; translate: -50% -50%; margin-top: 1px; border-radius: 50%; border: 2px solid var(--gold); background: var(--forest); box-shadow: 0 0 0 .4rem color-mix(in oklab, var(--gold) 16%, transparent), 0 0 1.4rem color-mix(in oklab, var(--gold) 45%, transparent); transition: left .8s var(--motion-ease); }
+.dx-tick { bottom: 0; translate: -50% 0; font-size: .58rem; white-space: nowrap; color: color-mix(in oklab, var(--forest-foreground) 50%, transparent); }
+.dx-tick::before { content: ""; position: absolute; left: 50%; bottom: 1.15rem; width: 1px; height: .45rem; background: color-mix(in oklab, var(--forest-foreground) 30%, transparent); }
+.dx-tick:last-child { translate: -85% 0; }
+.dx-list { border-top: 1px solid color-mix(in oklab, var(--forest-foreground) 16%, transparent); }
+.dx-row { position: relative; display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; gap: .6rem; align-items: center; width: 100%; min-height: 3rem; padding: .55rem .5rem; text-align: left; color: inherit; border-bottom: 1px solid color-mix(in oklab, var(--forest-foreground) 11%, transparent); transition: background .35s; cursor: pointer; }
+.dx-row:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: .35rem; }
+.dx-name { font-size: .8rem; line-height: 1.4; transition: transform .4s var(--motion-ease), color .35s; }
+.dx-dist { white-space: nowrap; font-family: var(--font-display); font-size: 1.55rem; line-height: 1; transition: color .35s; }
+.dx-dist small { margin-left: .2rem; color: var(--gold); font-family: var(--font-sans); font-size: .66rem; }
+.dx-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; }
+.dx-bar > span { display: block; width: calc(var(--dx-at) * 100%); height: 100%; background: color-mix(in oklab, var(--gold) 45%, transparent); transform-origin: left; transition: background .35s; }
+.dx-row[aria-pressed="true"] { background: color-mix(in oklab, var(--gold) 11%, transparent); }
+.dx-row[aria-pressed="true"] .dx-name { color: var(--gold); transform: translateX(.3rem); }
+.dx-row[aria-pressed="true"] .dx-bar > span { background: var(--gold); }
+@keyframes dx-num { from { opacity: 0; transform: translateY(.6rem); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes dx-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--gold) 45%, transparent); } 100% { box-shadow: 0 0 0 .9rem transparent; } }
+@media (prefers-reduced-motion: no-preference) {
+  .dx-value { animation: dx-num .6s var(--motion-ease); }
+  .dx-home { animation: dx-pulse 2.4s var(--motion-ease) 3; }
+  .nearby-board.is-in .dx-list li { animation: nearby-arrive .75s calc(.3s + var(--nearby-i) * .07s) var(--motion-ease) backwards; }
+  .nearby-board.is-in .dx-bar > span { animation: nearby-draw 1.2s calc(.5s + var(--nearby-i) * .07s) var(--motion-ease) backwards; }
+  .nearby-board.is-in .dx-fill { animation: nearby-draw 1.4s .4s var(--motion-ease) backwards; transform-origin: left; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dx-row:hover { background: color-mix(in oklab, var(--forest-foreground) 6%, transparent); }
+  .dx-row:hover .dx-dist { color: var(--gold); }
+}
+@media (max-width: 767px) {
+  .dx-readout { grid-template-columns: minmax(0, 1fr); gap: .6rem; padding-top: 1.25rem; }
+  .dx-value { font-size: 4.5rem; }
+  .dx-label p { font-size: 1.4rem; }
+  .dx-row { min-height: 2.9rem; padding-inline: .35rem; }
+  .dx-dist { font-size: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nearby-stage *, .nearby-stage *::before, .nearby-stage *::after { animation: none !important; transition: none !important; }
@@ -1950,4 +1976,10 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .pass-step:hover .pass-step-dot { transform: translateY(-4px) rotate(-8deg); background: var(--accent); }
   .pass-rule:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--sand) 50%, transparent); background: color-mix(in oklab, var(--primary-foreground) 10%, transparent); }
+}
+
+/* Surroundings heading: editorial split on wide screens. */
+@media (min-width: 1024px) {
+  .nearby-heading { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 4rem; align-items: end; max-width: none; text-align: left; }
+  .nearby-heading > p { margin: 0; padding-left: 1.5rem; border-left: 1px solid var(--accent); }
 }

@@ -116,7 +116,7 @@ export const en: Copy = {
       { title: "Find your room", text: "Compare available options, prices and cancellation conditions directly on Booking.com." },
       { title: "Arrange your arrival", text: "Share your expected arrival time with us through Booking.com messages." },
     ],
-    nearbyNote: "Distances from Booking.com. The measurement method is unconfirmed; these are not guaranteed road distances or walking times.",
+    fromHouse: "from the guesthouse", scaleLabel: "Distance from the guesthouse on a compressed scale", nearbyNote: "Distances from Booking.com. The measurement method is unconfirmed; these are not guaranteed road distances or walking times.",
     activities: "Hiking · Cycling · Skiing",
     photoNote: "Real spaces. Something to look forward to.", prev: "Previous topic", next: "Next topic",
   },
