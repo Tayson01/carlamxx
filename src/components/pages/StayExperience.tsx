@@ -113,7 +113,7 @@ const GUIDE_ICONS = { bath: Bath, parking: Car, plane: Plane, family: Users, foo
 const isGuideKey = (k: string): k is keyof typeof GUIDE_ICONS => k in GUIDE_ICONS;
 const GUIDE_PHOTOS: Record<keyof typeof GUIDE_ICONS, string> = { bath: "bath-04", parking: "house-01", plane: "garden-07", family: "rooms-14", food: "kitchen-01", receipt: "lounge-13" };
 
-/** Guest guide: a cinematic editorial index with an arched photo stage; selection is click/keys/swipe only. */
+/** Guest guide: a quiet editorial card with user-selected topics; all chapters stay in the prerendered HTML. */
 export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode }) {
   const c = COPY[lang];
   const g = c.stayGuide;
@@ -143,31 +143,27 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
   const [titleA, titleB] = g.title.split("\n");
   return (
     <section id="reiseinfo" className="stay-guide-stage editorial-section relative isolate overflow-hidden">
-      <div aria-hidden className="stay-guide-ambient"><span /><span /><span /></div>
+      <div aria-hidden className="stay-guide-ambient" />
       <div className="stay-guide-heading container-page">
         <div className="reveal">
           <p className="stay-guide-eyebrow"><span aria-hidden />{g.label}</p>
-          <h2 className="stay-guide-title mt-6">{titleA}{titleB && <><br /><em>{titleB}</em></>}</h2>
+          <h2 className="stay-guide-title mt-5">{titleA}{titleB && <><br /><em>{titleB}</em></>}</h2>
         </div>
         <div className="stay-guide-intro reveal">
-          <span className="stay-guide-intro-index" aria-hidden>01 — 0{n}</span>
           <p>{g.intro}</p>
-          <span className="stay-guide-intro-brand">Carla Maria S Hause · Gammertingen</span>
+          <span className="stay-guide-intro-index" aria-hidden>01 — 0{n}</span>
         </div>
       </div>
 
       <div className="stay-guide-shell container-page reveal">
-        <span aria-hidden className="stay-guide-foil" />
-        <div ref={railRef} className="stay-guide-list" role="tablist" tabIndex={-1} aria-orientation="vertical" aria-label={g.label} onKeyDown={onKey}>
+        <div ref={railRef} className="stay-guide-list" role="tablist" tabIndex={-1} aria-label={g.label} onKeyDown={onKey}>
           {cards.map((card, i) => {
             const Icon = isGuideKey(card.icon) ? GUIDE_ICONS[card.icon] : Check;
             return (
               <button key={card.icon} type="button" role="tab" id={`guide-tab-${i}`} aria-selected={i === active} aria-controls={`guide-panel-${i}`} tabIndex={i === active ? 0 : -1}
                 className="stay-guide-card" data-active={i === active ? "true" : "false"} onClick={() => select(i)}>
-                <span className="stay-guide-card-number">0{i + 1}</span>
-                <span className="stay-guide-card-icon"><Icon strokeWidth={1.35} /></span>
+                <span className="stay-guide-card-icon"><Icon strokeWidth={1.5} /></span>
                 <span className="stay-guide-card-title">{card.title}</span>
-                <ArrowUpRight aria-hidden className="stay-guide-card-arrow" />
               </button>
             );
           })}
@@ -176,36 +172,24 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
         <div className="stay-guide-visual"
           onTouchStart={e => { touchX.current = e.touches[0]?.clientX ?? null; }}
           onTouchEnd={e => { const x = e.changedTouches[0]?.clientX; if (touchX.current !== null && x !== undefined && Math.abs(x - touchX.current) > 40) select(active + (x < touchX.current ? 1 : -1)); touchX.current = null; }}>
-          <div className="stay-guide-visual-photo photo-depth" data-speed="0.45">
+          <div className="stay-guide-visual-photo">
             {cards.map((card, i) => (
               <div key={card.icon} className="stay-guide-layer" data-on={i === active ? "true" : "false"} aria-hidden={i !== active}>
-                <Photo img={photo(isGuideKey(card.icon) ? GUIDE_PHOTOS[card.icon] : "house-01")} alt={card.title} sizes="(min-width: 1024px) 42vw, 100vw" />
+                <Photo img={photo(isGuideKey(card.icon) ? GUIDE_PHOTOS[card.icon] : "house-01")} alt={card.title} sizes="(min-width: 1024px) 50vw, 100vw" />
               </div>
             ))}
           </div>
           <div aria-hidden className="stay-guide-visual-shade" />
-          <div aria-hidden className="stay-guide-scan" />
           <div className="stay-guide-visual-top">
-            <span>Carla Maria S Hause</span>
+            <span>{g.label}</span>
             <span className="stay-guide-counter"><b key={active}>0{active + 1}</b><i>/</i>0{n}</span>
           </div>
-          <div className="stay-guide-seal" aria-hidden="true">
-            <svg viewBox="0 0 100 100">
-              <defs><path id="stay-guide-seal-path" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0" /></defs>
-              <text><textPath href="#stay-guide-seal-path">CARLA MARIA S HAUSE · GAMMERTINGEN · </textPath></text>
-            </svg>
-            <Compass strokeWidth={1.1} />
-          </div>
-          <div className="stay-guide-visual-copy">
-            <span className="stay-guide-visual-chapter" aria-hidden>0{active + 1}</span>
-            <p>{g.photoNote}</p>
-            <div className="stay-guide-progress" aria-hidden>{cards.map((card, i) => <span key={card.icon} data-done={i <= active ? "true" : "false"} />)}</div>
-          </div>
+          <div className="stay-guide-progress" aria-hidden>{cards.map((card, i) => <span key={card.icon} data-done={i <= active ? "true" : "false"} />)}</div>
         </div>
 
         <div className="stay-guide-panels">
           <div className="stay-guide-panels-top">
-            <span className="stay-guide-kicker">Booking.com · 0{active + 1}/0{n}</span>
+            <span className="stay-guide-kicker">{g.label} · 0{active + 1}/0{n}</span>
             <div className="flex gap-2">
               <button type="button" className="stay-guide-arrow" aria-label={g.prev} onClick={() => select(active - 1)}><ArrowLeft className="size-4" /></button>
               <button type="button" className="stay-guide-arrow" aria-label={g.next} onClick={() => select(active + 1)}><ArrowRight className="size-4" /></button>
@@ -216,8 +200,7 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
               const Icon = isGuideKey(card.icon) ? GUIDE_ICONS[card.icon] : Check;
               return (
                 <div key={card.icon} role="tabpanel" id={`guide-panel-${i}`} aria-labelledby={`guide-tab-${i}`} className="stay-guide-panel" data-on={i === active ? "true" : "false"}>
-                  <span aria-hidden className="stay-guide-ghost">0{i + 1}</span>
-                  <span aria-hidden className="stay-guide-panel-icon"><Icon strokeWidth={1.25} /></span>
+                  <span aria-hidden className="stay-guide-panel-icon"><Icon strokeWidth={1.4} /></span>
                   <h3>{card.title}</h3>
                   <p>{card.text}</p>
                 </div>

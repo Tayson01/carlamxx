@@ -31,3 +31,4 @@ Open, waiting on the owner:
 - [x] „Mai mult decât o cameră”: variantă pe tot ecranul, derulată ca un film
 - [x] „Înainte de sosire”: redesign editorial cinematografic, cu index de capitole, fotografie în arcadă și panou ivorie
 - [x] „Înainte de sosire”: calibrare premium pentru telefon — titlu pe două rânduri, fotografie și text proporționate, fără depășire laterală
+- [x] „Înainte de sosire”: refacere completă, curată și premium, după respingerea variantei cinematografice
