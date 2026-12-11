@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { COPY } from "@/lib/content";
 import { PATHS, type Lang } from "@/lib/i18n";
 import { GALLERY, GALLERY_CATS, type GalleryCat, type GalleryPhoto } from "@/lib/gallery";
-import { PageIntro, PageLayout } from "@/components/haus/Layout";
+import { PageLayout } from "@/components/haus/Layout";
 import { BookingBand } from "@/components/haus/blocks";
 import { cn } from "@/lib/utils";
 
@@ -35,27 +35,55 @@ export function GalleryPage({ lang }: { lang: Lang }) {
 
   const list = useMemo(() => (cat ? GALLERY.filter((p) => p.cat === cat) : GALLERY), [cat]);
 
+  const covers = GALLERY_CATS.map((k) => ({ k, p: GALLERY.find((x) => x.cat === k && x.w > x.h) ?? GALLERY.find((x) => x.cat === k) })).filter((x): x is { k: GalleryCat; p: GalleryPhoto } => Boolean(x.p));
+  const lead = covers.find((x) => x.k === "house")?.p ?? covers[0]?.p;
+  const words = g.title.split(" ");
+
   return (
     <PageLayout lang={lang} page="gallery">
-      <PageIntro lang={lang} title={g.title} intro={g.intro} crumb={c.nav.gallery} />
-      <div className="sticky top-20 z-30 border-b bg-background/95 backdrop-blur">
-        <div className="container-page flex gap-2 overflow-x-auto py-4 [scrollbar-width:none]" role="toolbar" aria-label={c.nav.gallery}>
+      <section className="gx-hero">
+        {lead && <img src={lead.lg} alt="" aria-hidden width={lead.w} height={lead.h} className="gx-hero-bg photo-depth" data-speed="0.12" />}
+        <div className="gx-hero-shade" aria-hidden />
+        <div className="container-page gx-hero-inner">
+          <nav aria-label="Breadcrumb" className="gx-crumb">
+            <Link to={PATHS.home[lang]}>{c.nav.home}</Link><span aria-hidden>/</span><span aria-current="page">{c.nav.gallery}</span>
+          </nav>
+          <h1 className="gx-title">{words.map((w, i) => <span key={i} className="gx-w" style={{ "--w": i }}>{w} </span>)}</h1>
+          <p className="gx-intro">{g.intro}</p>
+          <dl className="gx-stats">
+            <div><dt>{g.photos}</dt><dd>{GALLERY.length}</dd></div>
+            <div><dt>{g.spaces}</dt><dd>{GALLERY_CATS.length}</dd></div>
+          </dl>
+        </div>
+        <ul className="container-page gx-covers">
+          {covers.map(({ k, p }, i) => (
+            <li key={k} style={{ "--i": i }}>
+              <button type="button" aria-pressed={cat === k} onClick={() => { choose(k); document.getElementById("gx-grid")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }} className="gx-cover">
+                <img src={p.sm} alt="" width={p.w} height={p.h} loading={i < 3 ? "eager" : "lazy"} decoding="async" />
+                <span className="gx-cover-n">0{i + 1}</span>
+                <span className="gx-cover-label"><span>{g.cats[k]}</span><small>{count(k)} {g.photos}</small></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <div className="gx-bar">
+        <div className="container-page flex gap-1.5 overflow-x-auto py-3 [scrollbar-width:none]" role="toolbar" aria-label={c.nav.gallery}>
           <Chip active={cat === null} onClick={() => choose(null)} label={g.all} n={GALLERY.length} />
           {GALLERY_CATS.map((k) => (
             <Chip key={k} active={cat === k} onClick={() => choose(k)} label={g.cats[k]} n={count(k)} />
           ))}
         </div>
       </div>
-      <section className="container-page py-12 sm:py-16">
-        <ul key={cat ?? "all"} className="gallery-editorial gallery-category-arrival columns-2 gap-3 sm:gap-6 md:columns-3 xl:columns-4">
+      <section id="gx-grid" className="container-page scroll-mt-40 py-10 sm:py-16">
+        <div className="gx-grid-head">
+          <h2>{cat ? g.cats[cat] : g.all}</h2>
+          <span>{list.length} {g.photos}</span>
+        </div>
+        <ul key={cat ?? "all"} className="gx-grid columns-2 gap-3 sm:gap-5 md:columns-3 xl:columns-4">
           {list.map((p, i) => (
-            <li key={p.id} className="reveal mb-3 break-inside-avoid sm:mb-4">
-              <button
-                type="button"
-                onClick={() => setOpen(i)}
-                className="group relative block w-full overflow-hidden rounded-lg bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                style={{ aspectRatio: `${p.w} / ${p.h}` }}
-              >
+            <li key={p.id} className="gx-item mb-3 break-inside-avoid sm:mb-5" style={{ "--i": Math.min(i, 12) }}>
+              <button type="button" onClick={() => setOpen(i)} className="gx-tile group" style={{ aspectRatio: `${p.w} / ${p.h}` }}>
                 <img
                   src={p.sm}
                   alt={`${g.cats[p.cat]} – ${c.pages.gallery.photo} ${i + 1}`}
@@ -63,10 +91,10 @@ export function GalleryPage({ lang }: { lang: Lang }) {
                   height={p.h}
                   loading={i < 8 ? "eager" : "lazy"}
                   decoding="async"
-                  className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-overlay/70 to-transparent px-3 pb-2.5 pt-8 text-left text-xs tracking-wide text-primary-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  {g.cats[p.cat]}
+                <span className="gx-tile-cap" aria-hidden>
+                  <span>{g.cats[p.cat]}</span>
+                  <span className="gx-tile-view"><ZoomIn className="size-3.5" />{String(i + 1).padStart(2, "0")}</span>
                 </span>
               </button>
             </li>
@@ -85,13 +113,10 @@ function Chip({ active, onClick, label, n }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={cn(
-        "gallery-chip inline-flex min-h-11 shrink-0 items-center gap-2 px-3 py-2 text-xs tracking-wide transition-colors",
-        active ? "border-primary bg-primary text-primary-foreground" : "border-foreground/15 bg-card hover:border-foreground/40",
-      )}
+      className="gx-chip"
     >
       {label}
-      <span className={cn("text-xs tabular-nums", active ? "opacity-80" : "text-muted-foreground")}>{n}</span>
+      <span className="gx-chip-n">{n}</span>
     </button>
   );
 }
@@ -147,7 +172,9 @@ function Lightbox({ lang, list, index, onIndex, onClose }: { lang: Lang; list: G
   if (!p || !portal) return null;
   return createPortal(
     <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${g.photo} ${index + 1} ${g.of} ${list.length}`} className="hospitality-site gallery-lightbox fixed inset-0 z-50 flex flex-col bg-overlay/95 text-primary-foreground animate-fade">
-      <div className="flex items-center justify-between px-4 py-3 sm:px-6">
+      <img key={`bg-${p.id}`} src={p.sm} alt="" aria-hidden className="gx-lb-bg" />
+      <div className="gx-lb-progress" aria-hidden><span style={{ width: `${((index + 1) / list.length) * 100}%` }} /></div>
+      <div className="relative flex items-center justify-between px-4 py-3 sm:px-6">
         <p className="text-sm tracking-wide">
           <span className="font-serif text-lg">{g.cats[p.cat]}</span>
           <span className="ml-3 tabular-nums opacity-70">{index + 1} / {list.length}</span>
@@ -176,7 +203,7 @@ function Lightbox({ lang, list, index, onIndex, onClose }: { lang: Lang; list: G
           <ChevronRight className="size-6" />
         </button>
       </div>
-      <div ref={thumbs} className="flex gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-6">
+      <div ref={thumbs} className="relative flex gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-6">
         {list.map((t, i) => (
           <button key={t.id} data-i={i} type="button" onClick={() => onIndex(i)} aria-label={`${g.photo} ${i + 1}`} aria-current={i === index ? "true" : undefined} className={cn("h-14 w-11 shrink-0 overflow-hidden rounded transition-opacity sm:h-16 sm:w-12", i === index ? "opacity-100 ring-2 ring-sand" : "opacity-45 hover:opacity-80")}>
             <img src={t.sm} alt="" loading="lazy" className="size-full object-cover" />

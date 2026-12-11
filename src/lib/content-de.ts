@@ -342,6 +342,9 @@ export const de = {
       teaserLabel: "Galerie",
       teaserTitle: "Schauen Sie sich um",
       teaserMore: "Alle Fotos ansehen",
+      photos: "Fotos",
+      spaces: "Bereiche",
+      view: "Ansehen",
     },
     distances: {
       title: "Entfernungen",

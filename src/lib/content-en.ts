@@ -342,6 +342,9 @@ export const en: Copy = {
       teaserLabel: "Gallery",
       teaserTitle: "Have a look around",
       teaserMore: "See all photos",
+      photos: "photos",
+      spaces: "spaces",
+      view: "View",
     },
     distances: {
       title: "Distances",
