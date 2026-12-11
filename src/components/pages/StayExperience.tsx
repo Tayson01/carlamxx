@@ -133,7 +133,7 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
   useEffect(() => {
     const deck = deckRef.current;
     if (!deck) return;
-    const mq = window.matchMedia("(max-width: 1023px)");
+    const mq = window.matchMedia("(min-width: 768px) and (max-width: 1023px)");
     let card: HTMLElement | null = null;
     let x0 = 0, y0 = 0, dx = 0, locked = false;
     const down = (e: PointerEvent) => {
@@ -204,7 +204,7 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
                 <span aria-hidden className="sg-icon"><Icon strokeWidth={1.4} /></span>
                 <div className="sg-copy">
                   <h3 id={`guide-title-${i}`}>{card.title}</h3>
-                  <div id={`guide-panel-${i}`} role="region" aria-labelledby={`guide-title-${i}`} className="sg-body" aria-hidden={!on}>
+                  <div id={`guide-panel-${i}`} role="region" aria-labelledby={`guide-title-${i}`} className="sg-body">
                     <p>{card.text}</p>
                   </div>
                 </div>

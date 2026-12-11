@@ -2169,3 +2169,20 @@
   .dx-row .dx-bar { left: .7rem; right: .7rem; bottom: .55rem; }
   .dx-row .nearby-index { margin-bottom: .45rem; }
 }
+
+/* Stay guide — phone edition: calm list of six topic cards, everything readable at once, no stack or swiping */
+@media (max-width: 767px) {
+  #reiseinfo .sg-deck { display: flex; flex-direction: column; gap: .6rem; height: auto; min-height: 0; perspective: none; margin-top: 1.5rem; }
+  #reiseinfo .sg-panel, #reiseinfo .sg-panel[data-pos] { position: relative; inset: auto; display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); grid-template-areas: "photo copy"; align-items: start; gap: .85rem; height: auto; min-height: 0; padding: .7rem; transform: none; opacity: 1; visibility: visible; filter: none; z-index: auto; border-radius: 1rem; border: 1px solid var(--border); background: var(--card); box-shadow: none; color: var(--foreground); overflow: hidden; pointer-events: auto; }
+  #reiseinfo .sg-photo { grid-area: photo; position: relative; inset: auto; width: 4.25rem; height: 4.25rem; border-radius: .7rem; overflow: hidden; }
+  #reiseinfo .sg-photo img { width: 100%; height: 100%; object-fit: cover; transform: none; }
+  #reiseinfo .sg-shade, #reiseinfo .sg-hit, #reiseinfo .sg-num, #reiseinfo .sg-nav, #reiseinfo .sg-dots { display: none; }
+  #reiseinfo .sg-icon { position: absolute; left: 3.35rem; top: 3.35rem; inset-inline-end: auto; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; padding: .3rem; border-radius: 50%; background: var(--forest); color: var(--gold); border: 2px solid var(--card); }
+  #reiseinfo .sg-icon svg { width: 100%; height: 100%; }
+  #reiseinfo .sg-copy { grid-area: copy; position: static; padding: .1rem 0 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; color: inherit; transform: none; }
+  #reiseinfo .sg-copy h3 { font-size: 1.15rem; line-height: 1.2; color: var(--forest); writing-mode: horizontal-tb; transform: none; white-space: normal; }
+  #reiseinfo .sg-body, #reiseinfo .sg-panel .sg-body { display: block; grid-template-rows: 1fr; max-height: none; opacity: 1; visibility: visible; margin-top: .3rem; overflow: visible; }
+  #reiseinfo .sg-body p { font-size: .8rem; line-height: 1.6; color: var(--muted-foreground); }
+  #reiseinfo .sg-foot { margin-top: 1.25rem; gap: .9rem; }
+}
+@media (max-width: 767px) { #reiseinfo .sg-panel, #reiseinfo .sg-panel[data-pos] { flex: none; } }
