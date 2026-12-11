@@ -185,9 +185,9 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
         <div className="sg-head">
           <div className="reveal">
             <p className="sg-eyebrow"><span aria-hidden />{g.label}</p>
-            <h2 className="sg-title mt-5">{titleA}{titleB && <> <em>{titleB}</em></>}</h2>
+            <h2 className="sg-title mt-5">{titleA?.split(" ").map((w, i) => <span key={i} className="sg-w" style={{ "--w": i }}>{w} </span>)}{titleB && <em>{titleB.split(" ").map((w, i) => <span key={i} className="sg-w" style={{ "--w": i + (titleA?.split(" ").length ?? 0) }}>{w} </span>)}</em>}</h2>
           </div>
-          <p className="sg-intro reveal">{g.intro}</p>
+          <p className="sg-intro">{g.intro}</p>
         </div>
 
         <div ref={deckRef} className="sg-deck reveal" role="group" aria-label={g.label}>
