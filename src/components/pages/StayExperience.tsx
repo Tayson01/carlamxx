@@ -111,7 +111,7 @@ export function StayExperience({ lang }: { lang: Lang }) {
 
 const GUIDE_ICONS = { bath: Bath, parking: Car, plane: Plane, family: Users, food: Utensils, receipt: ReceiptText };
 const isGuideKey = (k: string): k is keyof typeof GUIDE_ICONS => k in GUIDE_ICONS;
-const GUIDE_PHOTOS: Record<keyof typeof GUIDE_ICONS, string> = { bath: "bath-04", parking: "house-01", plane: "garden-07", family: "rooms-14", food: "kitchen-01", receipt: "lounge-13" };
+const GUIDE_PHOTOS: Record<keyof typeof GUIDE_ICONS, string> = { bath: "bath-14", parking: "house-01", plane: "garden-07", family: "rooms-14", food: "kitchen-01", receipt: "lounge-13" };
 
 /** Guest guide: a quiet editorial card with user-selected topics; all chapters stay in the prerendered HTML. */
 export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode }) {
@@ -181,7 +181,7 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
           </div>
           <div aria-hidden className="stay-guide-visual-shade" />
           <div className="stay-guide-visual-top">
-            <span>{g.label}</span>
+            <span>Carla Maria S Hause</span>
             <span className="stay-guide-counter"><b key={active}>0{active + 1}</b><i>/</i>0{n}</span>
           </div>
           <div className="stay-guide-progress" aria-hidden>{cards.map((card, i) => <span key={card.icon} data-done={i <= active ? "true" : "false"} />)}</div>
@@ -189,7 +189,7 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
 
         <div className="stay-guide-panels">
           <div className="stay-guide-panels-top">
-            <span className="stay-guide-kicker">{g.label} · 0{active + 1}/0{n}</span>
+            <span className="stay-guide-kicker">Booking.com · 0{active + 1}/0{n}</span>
             <div className="flex gap-2">
               <button type="button" className="stay-guide-arrow" aria-label={g.prev} onClick={() => select(active - 1)}><ArrowLeft className="size-4" /></button>
               <button type="button" className="stay-guide-arrow" aria-label={g.next} onClick={() => select(active + 1)}><ArrowRight className="size-4" /></button>
