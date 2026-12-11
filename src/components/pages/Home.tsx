@@ -5,7 +5,7 @@ import { BOOKING_REVIEW, PROPERTY } from "@/lib/site";
 import { photo } from "@/lib/gallery";
 import { MobileJump, SmartDock } from "./HomeMobile";
 import { PageLayout } from "@/components/haus/Layout";
-import { Amenities, BookingBand, ContactShowcase } from "@/components/haus/blocks";
+import { ContactShowcase } from "@/components/haus/blocks";
 import { BookingLink, btn, Photo } from "@/components/haus/ui";
 import { StayGuide, NearbyPlaces } from "./StayExperience";
 import { StayExperience } from "./StayExperience";
@@ -58,17 +58,8 @@ export function HomePage({ lang }: { lang: Lang }) {
 
         <StayExperience lang={lang} />
 
-        <StayGuide lang={lang}>
-          <div id="ausstattung" className="amen-block">
-            <div className="amen-head reveal">
-              <div><p className="eyebrow">{c.amenities.label}</p><h3 className="amen-title">{c.amenities.title.split(" ").slice(0, -2).join(" ")} <em>{c.amenities.title.split(" ").slice(-2).join(" ")}</em></h3></div>
-              <p className="amen-count" aria-hidden><b>{c.amenities.items.length}</b><span>{c.amenities.label}</span></p>
-            </div>
-            <Amenities lang={lang} />
-          </div>
-        </StayGuide>
+        <StayGuide lang={lang} />
         <NearbyPlaces lang={lang} />
-        <BookingBand lang={lang} />
         <FaqExplorer lang={lang} />
         <ContactShowcase lang={lang} />
         <SmartDock lang={lang} />

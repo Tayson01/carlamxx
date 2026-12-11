@@ -7,7 +7,7 @@ import { BOOKING_REVIEW } from "@/lib/site";
 import { BookingLink } from "@/components/haus/ui";
 import { cn } from "@/lib/utils";
 
-const JUMPS = [["erleben", "spaces"], ["ausstattung", "amenities"], ["reiseinfo", "guide"], ["umgebung", "area"], ["buchen", "booking"], ["fragen", "faq"], ["kontakt", "contact"]] as const;
+const JUMPS = [["erleben", "spaces"], ["reiseinfo", "guide"], ["umgebung", "area"], ["fragen", "faq"], ["kontakt", "contact"]] as const;
 
 /** Mobile-only sticky chips that follow the visitor's position; scrolling stays native. */
 export function MobileJump({ lang }: { lang: Lang }) {
