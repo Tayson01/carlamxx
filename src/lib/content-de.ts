@@ -317,7 +317,7 @@ export const de = {
       roomsText: "Unsere Zimmer wurden renoviert und sind hell und gepflegt eingerichtet. Welche Zimmerkategorien gerade frei sind, für wie viele Personen und zu welchem Preis, sehen Sie tagesaktuell auf Booking.com.",
       sharedTitle: "Gemeinsame Bereiche",
       sharedText: "In der Gemeinschaftsküche bereiten Sie Ihre Mahlzeiten selbst zu. Der gemeinsame Aufenthaltsraum bietet Platz zum Entspannen oder Arbeiten, und im Garten mit Terrasse genießen Sie die frische Luft der Alb.",
-      ideal: "Ideal für",
+      bathTitle: "Die Bäder", bathText: "Die Bäder werden gemeinsam genutzt – die Zimmer haben kein eigenes Bad. Die Fotos zeigen die echten Bäder des Hauses.", inRoom: "Im Zimmer", moreTitle: "Außerdem im Haus", prev: "Vorheriges Foto", next: "Nächstes Foto", ideal: "Ideal für",
       idealItems: ["Ausflüge und Wanderurlaub auf der Schwäbischen Alb", "Familienbesuche in Gammertingen und Umgebung", "Berufliche Aufenthalte und Übernachtungen auf der Durchreise"],
     },
     location: {

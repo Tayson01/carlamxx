@@ -6,7 +6,7 @@ import { BOOKING_REVIEW, BOOKING_URL, FULL_ADDRESS, MAP_EMBED_URL, MAPS_URL, OWN
 import { BookingLink, btn, Photo, SectionHead } from "./ui";
 import { photo } from "@/lib/gallery";
 
-const ICONS: Record<string, LucideIcon> = { wifi: Wifi, kitchen: Utensils, sofa: Sofa, garden: Trees, grill: Flame, bed: Bed, nosmoke: CigaretteOff, parking: Car, laundry: Shirt, plane: Plane };
+export const ICONS: Record<string, LucideIcon> = { wifi: Wifi, kitchen: Utensils, sofa: Sofa, garden: Trees, grill: Flame, bed: Bed, nosmoke: CigaretteOff, parking: Car, laundry: Shirt, plane: Plane };
 
 /** Amenities bento: every 5th item is a dark feature tile (4-col pattern 2+1+1 / 1+1+2 / 1×4). */
 export function Amenities({ lang }: { lang: Lang }) {

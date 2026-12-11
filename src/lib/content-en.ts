@@ -317,7 +317,7 @@ export const en: Copy = {
       roomsText: "Our rooms have been renovated and are bright and well kept. Which room types are available, for how many guests and at what price is shown live on Booking.com.",
       sharedTitle: "Shared spaces",
       sharedText: "Prepare your own meals in the shared kitchen. The shared lounge offers space to relax or work, and the garden with terrace lets you enjoy the fresh Alb air.",
-      ideal: "Ideal for",
+      bathTitle: "The bathrooms", bathText: "Bathrooms are shared – the rooms do not each have a private bathroom. The photos show the house's real bathrooms.", inRoom: "In the room", moreTitle: "Also in the house", prev: "Previous photo", next: "Next photo", ideal: "Ideal for",
       idealItems: ["Day trips and hiking holidays in the Swabian Alb", "Family visits in Gammertingen and the surrounding area", "Business stays and overnight stops when travelling through"],
     },
     location: {

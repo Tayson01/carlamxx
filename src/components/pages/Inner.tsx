@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { COPY } from "@/lib/content";
 import { PATHS, type Lang } from "@/lib/i18n";
@@ -5,52 +6,128 @@ import { IMG } from "@/lib/images";
 import { GALLERY, photo } from "@/lib/gallery";
 import { OWNER, PROPERTY, FULL_ADDRESS } from "@/lib/site";
 import { PageIntro, PageLayout } from "@/components/haus/Layout";
-import { Amenities, BookingBand, ContactDetails, HouseRules, MapEmbed } from "@/components/haus/blocks";
+import { BookingBand, ICONS, ContactDetails, HouseRules, MapEmbed } from "@/components/haus/blocks";
 import { FaqCenter } from "@/components/pages/FaqCenter";
-import { ArrowRight, Bath } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bath } from "lucide-react";
+import { useArrowKeys } from "@/components/pages/interaction";
 import { BookingLink, btn, Photo } from "@/components/haus/ui";
 
-const ROOM_SHOTS = ["rooms-06", "rooms-14", "rooms-19", "rooms-01", "rooms-10", "rooms-23"];
+const ROOM_PHOTOS = GALLERY.filter((g) => g.cat === "rooms");
+const BATH_SHOTS = ["bath-14", "bath-04", "bath-19"];
+const SHARED = [["kitchen", "kitchen-01"], ["sofa", "lounge-13"], ["garden", "garden-01"]] as const;
+const IN_ROOM = ["bed", "nosmoke", "wifi"];
 const Words = ({ text }: { text: string }) => <>{text.split(" ").map((w, i) => <span key={i} className="rx-w" style={{ "--w": i }}>{w} </span>)}</>;
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Real room photos, chosen by the visitor (buttons, thumbnails, arrow keys); no autoplay. */
+function RoomViewer({ lang }: { lang: Lang }) {
+  const c = COPY[lang]; const p = c.pages.rooms;
+  const [i, setI] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const total = ROOM_PHOTOS.length;
+  const step = (d: number) => setI((v) => (v + d + total) % total);
+  useArrowKeys(ref, step);
+  const cur = ROOM_PHOTOS[i];
+  return (
+    <div ref={ref} className="rx-viewer">
+      <div className="rx-stagephoto">
+        {cur && <img key={cur.id} src={cur.lg} srcSet={`${cur.sm} 640w, ${cur.lg} 1280w`} sizes="(min-width:1024px) 58vw, 100vw" alt={`${c.rooms.images[0]!.caption} ${pad(i + 1)}`} className="rx-stage-img" />}
+        <div className="rx-stage-bar">
+          <span className="rx-count" aria-live="polite"><b>{pad(i + 1)}</b> / {pad(total)}</span>
+          <span className="rx-progress" aria-hidden><span style={{ width: `${((i + 1) / total) * 100}%` }} /></span>
+          <button type="button" onClick={() => step(-1)} aria-label={p.prev} className="rx-arrow"><ArrowLeft className="size-4" /></button>
+          <button type="button" onClick={() => step(1)} aria-label={p.next} className="rx-arrow"><ArrowRight className="size-4" /></button>
+        </div>
+      </div>
+      <div className="rx-thumbs">
+        {ROOM_PHOTOS.map((g, n) => (
+          <button key={g.id} type="button" onClick={() => setI(n)} aria-pressed={n === i} aria-label={`${c.rooms.images[0]!.caption} ${pad(n + 1)}`} className="rx-thumb">
+            <img src={g.sm} alt="" loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function RoomsPage({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const p = c.pages.rooms;
-  const chapters = [["zimmer", c.nav.rooms], ["ausstattung", c.boutique.amenities], ["buchen", c.booking.title]] as const;
+  const items = c.amenities.items;
+  const byIcon = (k: string) => items.find((a) => a.icon === k);
+  const used = new Set<string>([...IN_ROOM, ...SHARED.map(([k]) => k)]);
+  const chapters = [["zimmer", c.nav.rooms], ["baeder", p.bathTitle], ["gemeinsam", p.sharedTitle], ["ausstattung", c.boutique.amenities], ["buchen", c.booking.label]] as const;
   return (
     <PageLayout lang={lang} page="rooms">
-      <PageIntro lang={lang} title={p.title} intro={p.intro} crumb={c.nav.rooms} img={photo("rooms-05")} facts={[[String(PROPERTY.rooms), c.introFacts.rooms], [String(GALLERY.filter((g) => g.cat === "rooms").length), c.introFacts.photos], [PROPERTY.checkInFrom, c.introFacts.checkIn]]} />
-      <nav aria-label={c.nav.menu} className="rx-chapters container-page">
-        {chapters.map(([id, label], i) => <a key={id} href={`#${id}`}><span>{String(i + 1).padStart(2, "0")}</span>{label}</a>)}
+      <PageIntro lang={lang} title={p.title} intro={p.intro} crumb={c.nav.rooms} img={photo("rooms-05")} facts={[[String(PROPERTY.rooms), c.introFacts.rooms], [String(ROOM_PHOTOS.length), c.introFacts.photos], [PROPERTY.checkInFrom, c.introFacts.checkIn]]} />
+      <nav aria-label={c.nav.menu} className="rx-chapters">
+        {chapters.map(([id, label], n) => <a key={id} href={`#${id}`}><span>{pad(n + 1)}</span>{label}</a>)}
       </nav>
-      <section id="zimmer" className="rx-stage editorial-section container-page scroll-mt-28">
-        <div className="rx-head">
-          <div><p className="ph-eyebrow">01 · {c.nav.rooms}</p><h2 className="ph-h2"><Words text={p.roomsTitle} /></h2></div>
-          <p className="rx-lead">{p.roomsText}</p>
+
+      <section id="zimmer" className="rx-stage rx-sec container-page">
+        <div className="rx-rooms">
+          <RoomViewer lang={lang} />
+          <div className="rx-copy">
+            <p className="ph-eyebrow">01 · {c.nav.rooms}</p>
+            <h2 className="ph-h2"><Words text={p.roomsTitle} /></h2>
+            <p className="rx-lead">{p.roomsText}</p>
+            <h3 className="rx-mini">{p.inRoom}</h3>
+            <ul className="rx-points">
+              {IN_ROOM.map((k) => { const a = byIcon(k); const Icon = ICONS[k] ?? Bath; return a && <li key={k}><span className="rx-ico"><Icon strokeWidth={1.5} aria-hidden /></span><div><b>{a.title}</b><p>{a.text}</p></div></li>; })}
+            </ul>
+            <div className="rx-cta"><BookingLink lang={lang}>{c.cta.availability}</BookingLink><Link to={PATHS.gallery[lang]} search={{ k: "rooms" }} className="editorial-link">{c.nav.gallery}<ArrowRight className="size-4" /></Link></div>
+          </div>
         </div>
-        <div className="rx-mosaic">
-          {ROOM_SHOTS.map((id, i) => <div key={id} className="rx-shot" style={{ "--w": i }}><Photo img={photo(id)} alt={i === 0 ? c.rooms.images[0]!.alt : ""} sizes="(min-width:1024px) 33vw, 50vw" />{i === 0 && <span className="ph-tag">{c.rooms.images[0]!.caption}</span>}</div>)}
-        </div>
-        <div className="rx-note">
-          <Bath className="size-5 shrink-0" aria-hidden /><p>{c.boutique.bathNote}</p>
-          <div className="rx-note-cta"><BookingLink lang={lang}>{c.cta.availability}</BookingLink><Link to={PATHS.gallery[lang]} search={{ k: "rooms" }} className="editorial-link">{c.nav.gallery}<ArrowRight className="size-4" /></Link></div>
+        <dl className="rx-facts">
+          {c.facts.map((f, n) => <div key={f.label} style={{ "--w": n }}><dd>{f.value}</dd><dt>{f.label}</dt></div>)}
+        </dl>
+      </section>
+
+      <section id="baeder" className="rx-stage rx-sec rx-bath">
+        <div className="container-page rx-bath-grid">
+          <div className="rx-bath-copy">
+            <p className="ph-eyebrow">02 · {p.bathTitle}</p>
+            <h2 className="ph-h2"><Words text={p.bathTitle} /></h2>
+            <p className="rx-bath-note"><Bath className="size-5 shrink-0" aria-hidden />{c.boutique.bathNote}</p>
+            <p className="rx-lead">{p.bathText}</p>
+            <Link to={PATHS.gallery[lang]} search={{ k: "bath" }} className="editorial-link">{c.nav.gallery}<ArrowRight className="size-4" /></Link>
+          </div>
+          <div className="rx-fan" aria-hidden>
+            {BATH_SHOTS.map((id, n) => <div key={id} className="rx-fan-card" style={{ "--w": n }}><Photo img={photo(id)} alt="" sizes="(min-width:1024px) 22vw, 45vw" /></div>)}
+          </div>
         </div>
       </section>
-      <section id="ausstattung" className="rx-stage editorial-section ph-band scroll-mt-28">
+
+      <section id="gemeinsam" className="rx-stage rx-sec container-page">
+        <div className="rx-head">
+          <div><p className="ph-eyebrow">03 · {p.sharedTitle}</p><h2 className="ph-h2"><Words text={p.sharedTitle} /></h2></div>
+          <p className="rx-lead">{p.sharedText}</p>
+        </div>
+        <ul className="rx-spaces">
+          {SHARED.map(([k, id], n) => { const a = byIcon(k); const Icon = ICONS[k] ?? Bath; return a && (
+            <li key={k} className="rx-space" style={{ "--w": n }}>
+              <Photo img={photo(id)} alt={a.title} sizes="(min-width:1024px) 33vw, 100vw" />
+              <div className="rx-space-body"><span className="rx-ico"><Icon strokeWidth={1.5} aria-hidden /></span><span className="rx-space-num">{pad(n + 1)}</span><h3>{a.title}</h3><p>{a.text}</p></div>
+            </li>
+          ); })}
+        </ul>
+      </section>
+
+      <section id="ausstattung" className="rx-stage rx-sec ph-band">
         <div className="container-page">
           <div className="rx-head">
-            <div><p className="ph-eyebrow">02 · {c.boutique.amenities}</p><h2 className="ph-h2"><Words text={c.amenities.title} /></h2></div>
-            <p className="rx-lead">{p.sharedText}</p>
+            <div><p className="ph-eyebrow">04 · {c.boutique.amenities}</p><h2 className="ph-h2"><Words text={p.moreTitle} /></h2></div>
+            <div><h3 className="rx-mini">{p.ideal}</h3><ul className="ph-ideal mt-3">{p.idealItems.map((t, n) => <li key={t}><span>{pad(n + 1)}</span>{t}</li>)}</ul></div>
           </div>
-          <div className="rx-shared">
-            <div className="ph-frame aspect-[4/5] rx-shared-a"><span className="ph-tag">{c.rooms.images[2]!.caption}</span><Photo img={IMG.kitchen} alt={c.rooms.images[2]!.alt} sizes="(min-width:1024px) 30vw, 50vw" /></div>
-            <div className="ph-frame aspect-[4/5] rx-shared-b"><span className="ph-tag">{c.rooms.images[1]!.caption}</span><Photo img={IMG.living} alt={c.rooms.images[1]!.alt} sizes="(min-width:1024px) 30vw, 50vw" /></div>
-            <div className="rx-ideal"><h3 className="eyebrow">{p.ideal}</h3><ul className="ph-ideal mt-4">{p.idealItems.map((i, n) => <li key={i}><span>{String(n + 1).padStart(2, "0")}</span>{i}</li>)}</ul></div>
-          </div>
-          <div className="mt-14"><Amenities lang={lang} /></div>
+          <ul className="rx-more">
+            {items.filter((a) => !used.has(a.icon)).map((a, n) => { const Icon = ICONS[a.icon] ?? Bath; return (
+              <li key={a.title} style={{ "--w": n }}><span className="rx-ico"><Icon strokeWidth={1.5} aria-hidden /></span><h3>{a.title}</h3><p>{a.text}</p></li>
+            ); })}
+          </ul>
         </div>
       </section>
-      <div id="buchen" className="scroll-mt-28"><BookingBand lang={lang} /></div>
+
+      <div id="buchen" className="rx-anchor"><BookingBand lang={lang} /></div>
     </PageLayout>
   );
 }
