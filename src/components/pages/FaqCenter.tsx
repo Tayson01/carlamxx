@@ -7,7 +7,7 @@ import { PROPERTY } from "@/lib/site";
 import { AvailabilityLink, BookingLink } from "@/components/haus/ui";
 import { CAT_OF, ICON, STEP, type Cat } from "./FaqExplorer";
 
-const LOCALE: Record<Lang, string> = { de: "de-DE", en: "en-GB", ro: "ro-RO" };
+const LOCALE: Record<Lang, string> = { de: "de-DE", en: "en-GB" };
 const norm = (s: string, lang: Lang) => s.toLocaleLowerCase(LOCALE[lang]).trim();
 
 /** Full FAQ page: quick facts, live search, category chips, two card columns, help band. */

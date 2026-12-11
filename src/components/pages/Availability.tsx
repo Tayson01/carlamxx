@@ -25,7 +25,7 @@ function freshRooms(q: LQ, force = false) { const k = qKey(q); let p = freshCach
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const add = (d: string, n: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return iso(x); };
 const nightsBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
-const locale = (l: Lang) => (l === "de" ? "de-DE" : l === "ro" ? "ro-RO" : "en-GB");
+const locale = (l: Lang) => (l === "de" ? "de-DE" : "en-GB");
 
 function monthDays(y: number, m: number) {
   const first = new Date(Date.UTC(y, m, 1));
@@ -79,7 +79,7 @@ export function AvailabilityPage({ lang, search }: { lang: Lang; search: AvailSe
   const go = (name = "") => {
     if (!inD || !outD || conflict) return;
     setRoom(name); setSheet(false);
-    const q = new URLSearchParams({ checkin: inD, checkout: outD, group_adults: String(guests), no_rooms: String(rooms), group_children: "0", selected_currency: "EUR", lang: lang === "de" ? "de" : lang === "ro" ? "ro" : "en-gb" });
+    const q = new URLSearchParams({ checkin: inD, checkout: outD, group_adults: String(guests), no_rooms: String(rooms), group_children: "0", selected_currency: "EUR", lang: lang === "de" ? "de" : "en-gb" });
     const url = `${BOOKING_HOTEL_URL}?${q}#availability`;
     const fast = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ms = fast ? 250 : 750;

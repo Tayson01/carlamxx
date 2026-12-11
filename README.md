@@ -27,7 +27,7 @@ npm run dev
 
 ## Firecrawl (scrape, crawl, extract, search)
 
-Interfața este la `/ro/firecrawl` (pagină neindexată). Toate apelurile trec prin server; cheia nu ajunge niciodată în browser.
+Interfața este la `/firecrawl` (DE) și `/en/firecrawl` (EN) (pagină neindexată). Toate apelurile trec prin server; cheia nu ajunge niciodată în browser.
 
 | Endpoint | Metodă | Corp / parametri |
 | --- | --- | --- |

@@ -3,5 +3,5 @@
 import { PATHS } from "./i18n";
 
 export function prerenderPaths(): string[] {
-  return Object.values(PATHS).flatMap((p) => [p.de, p.en, p.ro]);
+  return Object.values(PATHS).flatMap((p) => [p.de, p.en]);
 }

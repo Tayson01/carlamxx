@@ -16,7 +16,7 @@ export const en: Copy = {
         },
         {
             "title": "Cookies and advertising",
-            "text": "No additional analytics or advertising scripts are included on this website. No decorative cookie banner is used."
+            "text": "No additional analytics or advertising scripts are included on this website. A cookie banner is therefore not used."
         },
         {
             "title": "Google Maps",
@@ -103,7 +103,7 @@ export const en: Copy = {
     title: "The essentials.\nBefore you arrive.",
     intro: "Plan your stay with confidence: the important details from our Booking.com listing, all in one place.",
     cards: [
-      { icon: "bath", title: "Shared bathrooms", text: "Please keep this in mind when choosing your room: the property has shared bathrooms according to Booking.com, not a private bathroom for each room." },
+      { icon: "bath", title: "Shared bathrooms", text: "Please keep this in mind when choosing your room: according to Booking.com, the property has shared bathrooms rather than a private bathroom for each room." },
       { icon: "parking", title: "Parking at the house", text: "Free private parking is available. A reservation is required. Street parking is also available." },
       { icon: "plane", title: "Transfers & extras", text: "Airport transfers and laundry are available on request for an extra charge. Ski storage may also carry an extra charge." },
       { icon: "family", title: "Travelling as a family", text: "Children of all ages are welcome. Cots and extra beds are not available. Enter the number and ages of your children on Booking.com." },
@@ -205,7 +205,7 @@ export const en: Copy = {
   faq: {
     label: "FAQ",
     title: "Good to know",
-    more: "See all questions", cats: { all: "All", booking: "Booking", arrival: "Arrival", house: "In the house", travel: "Parking & travel", rules: "House rules" }, showMore: "Show more questions", showLess: "Show fewer", askA: "Got a question?", askB: "Here is the answer.", notFound: "Can’t find your answer?", notFoundText: "Message the hosts via Booking.com.",
+    more: "See all questions", cats: { all: "All", booking: "Booking", arrival: "Arrival", house: "In the house", travel: "Parking & travel", rules: "House rules" }, showMore: "Show more questions", showLess: "Show fewer questions", askA: "Got a question?", askB: "Here is the answer.", notFound: "Can’t find your answer?", notFoundText: "Message the hosts via Booking.com.",
     facts: "At a glance", factsUntil: "until", factsWifiText: "Throughout the house", search: "Search questions", searchPh: "e.g. parking, check-in, Wi-Fi", resultsOne: "{n} question found", resultsMany: "{n} questions found", noResults: "No matching question found.", noResultsText: "Try another word – or message the hosts via Booking.com.", clear: "Clear search",
     items: [
       {
@@ -317,14 +317,14 @@ export const en: Copy = {
       roomsText: "Our rooms have been renovated and are bright and well kept. Which room types are available, for how many guests and at what price is shown live on Booking.com.",
       sharedTitle: "Shared spaces",
       sharedText: "Prepare your own meals in the shared kitchen. The shared lounge offers space to relax or work, and the garden with terrace lets you enjoy the fresh Alb air.",
-      bathTitle: "The bathrooms", bathText: "Bathrooms are shared – the rooms do not each have a private bathroom. The photos show the house's real bathrooms.", inRoom: "In the room", moreTitle: "Also in the house", prev: "Previous photo", next: "Next photo", ideal: "Ideal for",
+      bathTitle: "The bathrooms", bathText: "Bathrooms are shared – the rooms do not each have a private bathroom. The photos show the house’s real bathrooms.", inRoom: "In the room", moreTitle: "Also in the house", prev: "Previous photo", next: "Next photo", ideal: "Ideal for",
       idealItems: ["Day trips and hiking holidays in the Swabian Alb", "Family visits in Gammertingen and the surrounding area", "Business stays and overnight stops when travelling through"],
     },
     location: {
       title: "Location & area",
       intro: "Our guesthouse is at Alte Steige 9 in Gammertingen – a small town in the Lauchert valley, in the middle of the Swabian Alb in Baden-Württemberg, Germany.",
       areaTitle: "The region",
-      areaText: "The Swabian Alb is known for its wide plateaus, juniper heaths, castles and caves. The Lauchert river runs through Gammertingen and invites you to walks, hikes and bike rides.",
+      areaText: "The Swabian Alb is known for its wide plateaus, juniper heaths, castles and caves. The Lauchert valley runs through Gammertingen and is ideal for walks, hikes and bike rides.",
       getting: "Getting here",
       gettingText: "The easiest way to arrive is by car. Simply enter our address in your navigation system or use Google Maps.",
     },
@@ -356,7 +356,7 @@ export const en: Copy = {
   },
   legal: {
     pending: "to be provided",
-    pendingNote: "This page will be completed with the operator's details before launch.",
+    pendingNote: "This page will be completed with the operator’s details before launch.",
   },
   footer: {
     tagline: "Guesthouse in Gammertingen on the Swabian Alb.",

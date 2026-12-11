@@ -3,7 +3,7 @@ import { PATHS, type Lang, type PageKey, INDEXED_PAGES } from "./i18n";
 import cover from "@/assets/gallery/house-01-lg.webp?url";
 import { abs, BOOKING_URL, PROPERTY, SITE_URL } from "./site";
 
-const OG_LOCALE: Record<Lang, string> = { de: "de_DE", en: "en_GB", ro: "ro_RO" };
+const OG_LOCALE: Record<Lang, string> = { de: "de_DE", en: "en_GB" };
 
 export function lodgingLd(lang: Lang) {
   const c = COPY[lang];
@@ -52,7 +52,7 @@ function breadcrumbLd(page: PageKey, lang: Lang) {
 export function pageHead(page: PageKey, lang: Lang) {
   const { title, description } = COPY[lang].seo[page];
   const url = abs(PATHS[page][lang]);
-  const indexed = lang !== "ro" && INDEXED_PAGES.includes(page);
+  const indexed = INDEXED_PAGES.includes(page);
   const ld: object[] =
     page === "home"
       ? [

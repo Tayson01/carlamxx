@@ -20,14 +20,6 @@ describe("languages", () => {
     expect(COPY.en.faq.items.length).toBe(COPY.de.faq.items.length);
     expect(COPY.en.amenities.items.map((a) => a.icon)).toEqual(COPY.de.amenities.items.map((a) => a.icon));
   });
-  it("temporary Romanian has its own pages and matches the existing property details", () => {
-    for (const k of PAGE_KEYS) {
-      expect(PATHS[k].ro.startsWith("/ro/")).toBe(true);
-      expect(langFromPath(PATHS[k].ro)).toBe("ro");
-    }
-    expect(COPY.ro.faq.items.length).toBe(COPY.de.faq.items.length);
-    expect(COPY.ro.amenities.items.map(a => a.icon)).toEqual(COPY.de.amenities.items.map(a => a.icon));
-  });
 });
 
 describe("SEO", () => {
@@ -57,14 +49,6 @@ describe("SEO", () => {
     expect(json).toContain('"LodgingBusiness"');
     expect(json).not.toContain("aggregateRating");
   });
-  it("Romanian review pages are noindex and not advertised as search alternates", () => {
-    for (const page of PAGE_KEYS) {
-      expect(pageHead(page, "ro").meta).toContainEqual({ name: "robots", content: "noindex, follow" });
-      expect(pageHead(page, "de").links.some(link => link.href.includes("/ro/"))).toBe(false);
-      expect(pageHead(page, "en").links.some(link => link.href.includes("/ro/"))).toBe(false);
-    }
-    expect(hreflangSitemapXML("https://example.com", INDEXED_PAGES.map(k => PATHS[k]))).not.toContain("/ro/");
-  });
 });
 
 describe("pages and sitemap", () => {
@@ -74,12 +58,12 @@ describe("pages and sitemap", () => {
     expect(GALLERY.every(p => p.sm.length > 0 && p.lg.length > 0)).toBe(true);
   });
   it("canonical URLs consistently use the actual published origin", () => {
-    for (const lang of ["de", "en", "ro"] as const)
+    for (const lang of ["de", "en"] as const)
       for (const page of PAGE_KEYS)
         expect(pageHead(page,lang).links).toContainEqual({rel:"canonical",href: new URL(PATHS[page][lang],SITE_URL).href});
   });
-  it("prerenders public languages and the temporary Romanian review pages", () => {
-    expect(prerenderPaths().length).toBe(PAGE_KEYS.length * 3);
+  it("prerenders every page in both languages", () => {
+    expect(prerenderPaths().length).toBe(PAGE_KEYS.length * 2);
   });
   it("sitemap lists indexed pages in both languages with hreflang alternates", () => {
     const xml = hreflangSitemapXML("https://example.com", INDEXED_PAGES.map((k) => PATHS[k]));

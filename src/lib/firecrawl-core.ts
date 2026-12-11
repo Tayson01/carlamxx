@@ -6,7 +6,7 @@
 export type FirecrawlAction = "scrape" | "crawl" | "crawl-status" | "extract" | "search";
 export const FIRECRAWL_ACTIONS: FirecrawlAction[] = ["scrape", "crawl", "crawl-status", "extract", "search"];
 export type FirecrawlKeys = { firecrawlKey?: string | undefined; lovableKey?: string | undefined };
-export type FirecrawlResult = { status: number; body: { success: boolean; data?: unknown; error?: string } };
+export type FirecrawlResult = { status: number; body: { success: boolean; data?: unknown; error?: string; code?: string } };
 
 /** fc-… keys go straight to Firecrawl; lovc_… connection keys go through the Lovable connector gateway. */
 export function firecrawlTarget(keys: FirecrawlKeys): { base: string; headers: Record<string, string> } | null {
@@ -30,36 +30,36 @@ function int(v: unknown, def: number, min: number, max: number): number {
   const n = Math.round(Number(v));
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def;
 }
-const bad = (error: string): FirecrawlResult => ({ status: 400, body: { success: false, error } });
+const bad = (code: string, error: string): FirecrawlResult => ({ status: 400, body: { success: false, code, error } });
 
 /** Validates the input for one action and returns the Firecrawl request, or an error. */
 export function buildRequest(action: string, input: unknown): { method: "GET" | "POST"; path: string; body?: unknown } | FirecrawlResult {
   const i = rec(input);
   switch (action) {
     case "scrape": {
-      const url = httpUrl(i["url"]); if (!url) return bad("Adresă URL invalidă.");
+      const url = httpUrl(i["url"]); if (!url) return bad("invalid_url", "Invalid URL.");
       return { method: "POST", path: "/scrape", body: { url, formats: ["markdown", "links"], onlyMainContent: i["onlyMainContent"] !== false } };
     }
     case "extract": {
-      const url = httpUrl(i["url"]); if (!url) return bad("Adresă URL invalidă.");
+      const url = httpUrl(i["url"]); if (!url) return bad("invalid_url", "Invalid URL.");
       const prompt = typeof i["prompt"] === "string" && i["prompt"].trim() ? i["prompt"].trim().slice(0, 2000) : "Extract the main content: title, summary, key facts, contact details and prices if present.";
       return { method: "POST", path: "/scrape", body: { url, formats: [{ type: "json", prompt }, "summary"], onlyMainContent: true } };
     }
     case "crawl": {
-      const url = httpUrl(i["url"]); if (!url) return bad("Adresă URL invalidă.");
+      const url = httpUrl(i["url"]); if (!url) return bad("invalid_url", "Invalid URL.");
       return { method: "POST", path: "/crawl", body: { url, limit: int(i["limit"], 10, 1, 50), scrapeOptions: { formats: ["markdown"], onlyMainContent: true } } };
     }
     case "crawl-status": {
       const id = typeof i["id"] === "string" ? i["id"] : "";
-      if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) return bad("ID de crawl invalid.");
+      if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) return bad("invalid_id", "Invalid crawl ID.");
       return { method: "GET", path: `/crawl/${id}` };
     }
     case "search": {
       const q = typeof i["query"] === "string" ? i["query"].trim() : "";
-      if (!q || q.length > 500) return bad("Introdu un termen de căutare (max. 500 caractere).");
+      if (!q || q.length > 500) return bad("invalid_query", "Enter a search term (max. 500 characters).");
       return { method: "POST", path: "/search", body: { query: q, limit: int(i["limit"], 5, 1, 20), scrapeOptions: i["withContent"] ? { formats: ["markdown"], onlyMainContent: true } : undefined } };
     }
-    default: return { status: 404, body: { success: false, error: "Acțiune necunoscută." } };
+    default: return { status: 404, body: { success: false, code: "unknown_action", error: "Unknown action." } };
   }
 }
 
@@ -68,22 +68,23 @@ export async function runFirecrawl(action: string, input: unknown, keys: Firecra
   const req = buildRequest(action, input);
   if ("status" in req) return req;
   const target = firecrawlTarget(keys);
-  if (!target) return { status: 503, body: { success: false, error: "FIRECRAWL_API_KEY nu este configurată pe server." } };
+  if (!target) return { status: 503, body: { success: false, code: "not_configured", error: "FIRECRAWL_API_KEY is not configured on the server." } };
   let res: Response;
   try {
     res = await fetch(target.base + req.path, { method: req.method, headers: target.headers, ...(req.body === undefined ? {} : { body: JSON.stringify(req.body) }) });
   } catch (e) {
     console.error("Firecrawl network error", e);
-    return { status: 502, body: { success: false, error: "Firecrawl nu a putut fi contactat." } };
+    return { status: 502, body: { success: false, code: "unreachable", error: "Firecrawl could not be reached." } };
   }
   const text = await res.text();
   let json: unknown = null;
   try { json = JSON.parse(text); } catch { /* non-JSON error page */ }
   if (!res.ok) {
     console.error(`Firecrawl ${action} failed [${res.status}]: ${text.slice(0, 500)}`);
-    const msg = typeof rec(json)["error"] === "string" ? String(rec(json)["error"]) : `Firecrawl a răspuns cu ${res.status}.`;
-    const friendly = res.status === 401 ? "Cheia Firecrawl este invalidă." : res.status === 402 ? "Credite Firecrawl insuficiente." : res.status === 429 ? "Prea multe cereri, încearcă din nou în câteva secunde." : msg;
-    return { status: res.status >= 500 ? 502 : res.status, body: { success: false, error: friendly } };
+    const msg = typeof rec(json)["error"] === "string" ? String(rec(json)["error"]) : `Firecrawl responded with ${res.status}.`;
+    const friendly = res.status === 401 ? "The Firecrawl key is invalid." : res.status === 402 ? "Not enough Firecrawl credits." : res.status === 429 ? "Too many requests, please try again in a few seconds." : msg;
+    const code = res.status === 401 ? "bad_key" : res.status === 402 ? "no_credits" : res.status === 429 ? "rate_limited" : "upstream";
+    return { status: res.status >= 500 ? 502 : res.status, body: { success: false, code, error: friendly } };
   }
   const j = rec(json);
   // crawl start returns { id }, crawl status returns { status, completed, total, data }
@@ -96,9 +97,9 @@ export async function runFirecrawl(action: string, input: unknown, keys: Firecra
 export async function handleFirecrawlHttp(request: Request, action: string, keys: FirecrawlKeys): Promise<Response> {
   let input: unknown = {};
   if (request.method === "GET") input = Object.fromEntries(new URL(request.url).searchParams);
-  else if (request.method === "POST") { try { input = await request.json(); } catch { input = null; } if (input === null) return json({ success: false, error: "Corp JSON invalid." }, 400); }
-  else return json({ success: false, error: "Metodă nepermisă." }, 405);
-  if (request.method === "GET" && action !== "crawl-status") return json({ success: false, error: "Folosește POST." }, 405);
+  else if (request.method === "POST") { try { input = await request.json(); } catch { input = null; } if (input === null) return json({ success: false, code: "bad_request", error: "Invalid JSON body." }, 400); }
+  else return json({ success: false, code: "bad_request", error: "Method not allowed." }, 405);
+  if (request.method === "GET" && action !== "crawl-status") return json({ success: false, code: "bad_request", error: "Use POST." }, 405);
   const r = await runFirecrawl(action, input, keys);
   return json(r.body, r.status);
 }

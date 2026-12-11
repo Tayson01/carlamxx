@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FirecrawlRouteImport } from './routes/firecrawl'
 import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as KontaktRouteImport } from './routes/kontakt'
@@ -24,21 +25,13 @@ import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnAvailabilityRouteImport } from './routes/en.availability'
 import { Route as EnContactRouteImport } from './routes/en.contact'
 import { Route as EnFaqRouteImport } from './routes/en.faq'
+import { Route as EnFirecrawlRouteImport } from './routes/en.firecrawl'
 import { Route as EnGalleryRouteImport } from './routes/en.gallery'
 import { Route as EnImprintRouteImport } from './routes/en.imprint'
 import { Route as EnLocationRouteImport } from './routes/en.location'
 import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
 import { Route as EnRoomsRouteImport } from './routes/en.rooms'
-import { Route as RoIndexRouteImport } from './routes/ro.index'
-import { Route as RoCamereRouteImport } from './routes/ro.camere'
-import { Route as RoConfidentialitateRouteImport } from './routes/ro.confidentialitate'
-import { Route as RoContactRouteImport } from './routes/ro.contact'
-import { Route as RoDisponibilitateRouteImport } from './routes/ro.disponibilitate'
-import { Route as RoFirecrawlRouteImport } from './routes/ro.firecrawl'
-import { Route as RoGalerieRouteImport } from './routes/ro.galerie'
-import { Route as RoInformatiiLegaleRouteImport } from './routes/ro.informatii-legale'
-import { Route as RoIntrebariRouteImport } from './routes/ro.intrebari'
-import { Route as RoLocatieRouteImport } from './routes/ro.locatie'
+import { Route as RoSplatRouteImport } from './routes/ro.$'
 import { Route as ApiFirecrawlActionRouteImport } from './routes/api/firecrawl.$action'
 
 const IndexRoute = IndexRouteImport.update({
@@ -54,6 +47,11 @@ const DatenschutzRoute = DatenschutzRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FirecrawlRoute = FirecrawlRouteImport.update({
+  id: '/firecrawl',
+  path: '/firecrawl',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalerieRoute = GalerieRouteImport.update({
@@ -116,6 +114,11 @@ const EnFaqRoute = EnFaqRouteImport.update({
   path: '/en/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnFirecrawlRoute = EnFirecrawlRouteImport.update({
+  id: '/en/firecrawl',
+  path: '/en/firecrawl',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnGalleryRoute = EnGalleryRouteImport.update({
   id: '/en/gallery',
   path: '/en/gallery',
@@ -141,54 +144,9 @@ const EnRoomsRoute = EnRoomsRouteImport.update({
   path: '/en/rooms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RoIndexRoute = RoIndexRouteImport.update({
-  id: '/ro/',
-  path: '/ro/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoCamereRoute = RoCamereRouteImport.update({
-  id: '/ro/camere',
-  path: '/ro/camere',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoConfidentialitateRoute = RoConfidentialitateRouteImport.update({
-  id: '/ro/confidentialitate',
-  path: '/ro/confidentialitate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoContactRoute = RoContactRouteImport.update({
-  id: '/ro/contact',
-  path: '/ro/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoDisponibilitateRoute = RoDisponibilitateRouteImport.update({
-  id: '/ro/disponibilitate',
-  path: '/ro/disponibilitate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoFirecrawlRoute = RoFirecrawlRouteImport.update({
-  id: '/ro/firecrawl',
-  path: '/ro/firecrawl',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoGalerieRoute = RoGalerieRouteImport.update({
-  id: '/ro/galerie',
-  path: '/ro/galerie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoInformatiiLegaleRoute = RoInformatiiLegaleRouteImport.update({
-  id: '/ro/informatii-legale',
-  path: '/ro/informatii-legale',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoIntrebariRoute = RoIntrebariRouteImport.update({
-  id: '/ro/intrebari',
-  path: '/ro/intrebari',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoLocatieRoute = RoLocatieRouteImport.update({
-  id: '/ro/locatie',
-  path: '/ro/locatie',
+const RoSplatRoute = RoSplatRouteImport.update({
+  id: '/ro/$',
+  path: '/ro/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiFirecrawlActionRoute = ApiFirecrawlActionRouteImport.update({
@@ -201,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
   '/faq': typeof FaqRoute
+  '/firecrawl': typeof FirecrawlRoute
   '/galerie': typeof GalerieRoute
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
@@ -212,28 +171,21 @@ export interface FileRoutesByFullPath {
   '/en/availability': typeof EnAvailabilityRoute
   '/en/contact': typeof EnContactRoute
   '/en/faq': typeof EnFaqRoute
+  '/en/firecrawl': typeof EnFirecrawlRoute
   '/en/gallery': typeof EnGalleryRoute
   '/en/imprint': typeof EnImprintRoute
   '/en/location': typeof EnLocationRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/rooms': typeof EnRoomsRoute
-  '/ro/camere': typeof RoCamereRoute
-  '/ro/confidentialitate': typeof RoConfidentialitateRoute
-  '/ro/contact': typeof RoContactRoute
-  '/ro/disponibilitate': typeof RoDisponibilitateRoute
-  '/ro/firecrawl': typeof RoFirecrawlRoute
-  '/ro/galerie': typeof RoGalerieRoute
-  '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
-  '/ro/intrebari': typeof RoIntrebariRoute
-  '/ro/locatie': typeof RoLocatieRoute
+  '/ro/$': typeof RoSplatRoute
   '/en/': typeof EnIndexRoute
-  '/ro/': typeof RoIndexRoute
   '/api/firecrawl/$action': typeof ApiFirecrawlActionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
   '/faq': typeof FaqRoute
+  '/firecrawl': typeof FirecrawlRoute
   '/galerie': typeof GalerieRoute
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
@@ -245,22 +197,14 @@ export interface FileRoutesByTo {
   '/en/availability': typeof EnAvailabilityRoute
   '/en/contact': typeof EnContactRoute
   '/en/faq': typeof EnFaqRoute
+  '/en/firecrawl': typeof EnFirecrawlRoute
   '/en/gallery': typeof EnGalleryRoute
   '/en/imprint': typeof EnImprintRoute
   '/en/location': typeof EnLocationRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/rooms': typeof EnRoomsRoute
-  '/ro/camere': typeof RoCamereRoute
-  '/ro/confidentialitate': typeof RoConfidentialitateRoute
-  '/ro/contact': typeof RoContactRoute
-  '/ro/disponibilitate': typeof RoDisponibilitateRoute
-  '/ro/firecrawl': typeof RoFirecrawlRoute
-  '/ro/galerie': typeof RoGalerieRoute
-  '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
-  '/ro/intrebari': typeof RoIntrebariRoute
-  '/ro/locatie': typeof RoLocatieRoute
+  '/ro/$': typeof RoSplatRoute
   '/en': typeof EnIndexRoute
-  '/ro': typeof RoIndexRoute
   '/api/firecrawl/$action': typeof ApiFirecrawlActionRoute
 }
 export interface FileRoutesById {
@@ -268,6 +212,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
   '/faq': typeof FaqRoute
+  '/firecrawl': typeof FirecrawlRoute
   '/galerie': typeof GalerieRoute
   '/impressum': typeof ImpressumRoute
   '/kontakt': typeof KontaktRoute
@@ -279,22 +224,14 @@ export interface FileRoutesById {
   '/en/availability': typeof EnAvailabilityRoute
   '/en/contact': typeof EnContactRoute
   '/en/faq': typeof EnFaqRoute
+  '/en/firecrawl': typeof EnFirecrawlRoute
   '/en/gallery': typeof EnGalleryRoute
   '/en/imprint': typeof EnImprintRoute
   '/en/location': typeof EnLocationRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/rooms': typeof EnRoomsRoute
-  '/ro/camere': typeof RoCamereRoute
-  '/ro/confidentialitate': typeof RoConfidentialitateRoute
-  '/ro/contact': typeof RoContactRoute
-  '/ro/disponibilitate': typeof RoDisponibilitateRoute
-  '/ro/firecrawl': typeof RoFirecrawlRoute
-  '/ro/galerie': typeof RoGalerieRoute
-  '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
-  '/ro/intrebari': typeof RoIntrebariRoute
-  '/ro/locatie': typeof RoLocatieRoute
+  '/ro/$': typeof RoSplatRoute
   '/en/': typeof EnIndexRoute
-  '/ro/': typeof RoIndexRoute
   '/api/firecrawl/$action': typeof ApiFirecrawlActionRoute
 }
 export interface FileRouteTypes {
@@ -303,6 +240,7 @@ export interface FileRouteTypes {
     | '/'
     | '/datenschutz'
     | '/faq'
+    | '/firecrawl'
     | '/galerie'
     | '/impressum'
     | '/kontakt'
@@ -314,28 +252,21 @@ export interface FileRouteTypes {
     | '/en/availability'
     | '/en/contact'
     | '/en/faq'
+    | '/en/firecrawl'
     | '/en/gallery'
     | '/en/imprint'
     | '/en/location'
     | '/en/privacy'
     | '/en/rooms'
-    | '/ro/camere'
-    | '/ro/confidentialitate'
-    | '/ro/contact'
-    | '/ro/disponibilitate'
-    | '/ro/firecrawl'
-    | '/ro/galerie'
-    | '/ro/informatii-legale'
-    | '/ro/intrebari'
-    | '/ro/locatie'
+    | '/ro/$'
     | '/en/'
-    | '/ro/'
     | '/api/firecrawl/$action'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/datenschutz'
     | '/faq'
+    | '/firecrawl'
     | '/galerie'
     | '/impressum'
     | '/kontakt'
@@ -347,28 +278,21 @@ export interface FileRouteTypes {
     | '/en/availability'
     | '/en/contact'
     | '/en/faq'
+    | '/en/firecrawl'
     | '/en/gallery'
     | '/en/imprint'
     | '/en/location'
     | '/en/privacy'
     | '/en/rooms'
-    | '/ro/camere'
-    | '/ro/confidentialitate'
-    | '/ro/contact'
-    | '/ro/disponibilitate'
-    | '/ro/firecrawl'
-    | '/ro/galerie'
-    | '/ro/informatii-legale'
-    | '/ro/intrebari'
-    | '/ro/locatie'
+    | '/ro/$'
     | '/en'
-    | '/ro'
     | '/api/firecrawl/$action'
   id:
     | '__root__'
     | '/'
     | '/datenschutz'
     | '/faq'
+    | '/firecrawl'
     | '/galerie'
     | '/impressum'
     | '/kontakt'
@@ -380,22 +304,14 @@ export interface FileRouteTypes {
     | '/en/availability'
     | '/en/contact'
     | '/en/faq'
+    | '/en/firecrawl'
     | '/en/gallery'
     | '/en/imprint'
     | '/en/location'
     | '/en/privacy'
     | '/en/rooms'
-    | '/ro/camere'
-    | '/ro/confidentialitate'
-    | '/ro/contact'
-    | '/ro/disponibilitate'
-    | '/ro/firecrawl'
-    | '/ro/galerie'
-    | '/ro/informatii-legale'
-    | '/ro/intrebari'
-    | '/ro/locatie'
+    | '/ro/$'
     | '/en/'
-    | '/ro/'
     | '/api/firecrawl/$action'
   fileRoutesById: FileRoutesById
 }
@@ -403,6 +319,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DatenschutzRoute: typeof DatenschutzRoute
   FaqRoute: typeof FaqRoute
+  FirecrawlRoute: typeof FirecrawlRoute
   GalerieRoute: typeof GalerieRoute
   ImpressumRoute: typeof ImpressumRoute
   KontaktRoute: typeof KontaktRoute
@@ -414,22 +331,14 @@ export interface RootRouteChildren {
   EnAvailabilityRoute: typeof EnAvailabilityRoute
   EnContactRoute: typeof EnContactRoute
   EnFaqRoute: typeof EnFaqRoute
+  EnFirecrawlRoute: typeof EnFirecrawlRoute
   EnGalleryRoute: typeof EnGalleryRoute
   EnImprintRoute: typeof EnImprintRoute
   EnLocationRoute: typeof EnLocationRoute
   EnPrivacyRoute: typeof EnPrivacyRoute
   EnRoomsRoute: typeof EnRoomsRoute
-  RoCamereRoute: typeof RoCamereRoute
-  RoConfidentialitateRoute: typeof RoConfidentialitateRoute
-  RoContactRoute: typeof RoContactRoute
-  RoDisponibilitateRoute: typeof RoDisponibilitateRoute
-  RoFirecrawlRoute: typeof RoFirecrawlRoute
-  RoGalerieRoute: typeof RoGalerieRoute
-  RoInformatiiLegaleRoute: typeof RoInformatiiLegaleRoute
-  RoIntrebariRoute: typeof RoIntrebariRoute
-  RoLocatieRoute: typeof RoLocatieRoute
+  RoSplatRoute: typeof RoSplatRoute
   EnIndexRoute: typeof EnIndexRoute
-  RoIndexRoute: typeof RoIndexRoute
   ApiFirecrawlActionRoute: typeof ApiFirecrawlActionRoute
 }
 
@@ -454,6 +363,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/firecrawl': {
+      id: '/firecrawl'
+      path: '/firecrawl'
+      fullPath: '/firecrawl'
+      preLoaderRoute: typeof FirecrawlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/galerie': {
@@ -540,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnFaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/firecrawl': {
+      id: '/en/firecrawl'
+      path: '/en/firecrawl'
+      fullPath: '/en/firecrawl'
+      preLoaderRoute: typeof EnFirecrawlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/gallery': {
       id: '/en/gallery'
       path: '/en/gallery'
@@ -575,74 +498,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnRoomsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ro/': {
-      id: '/ro/'
-      path: '/ro'
-      fullPath: '/ro/'
-      preLoaderRoute: typeof RoIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/camere': {
-      id: '/ro/camere'
-      path: '/ro/camere'
-      fullPath: '/ro/camere'
-      preLoaderRoute: typeof RoCamereRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/confidentialitate': {
-      id: '/ro/confidentialitate'
-      path: '/ro/confidentialitate'
-      fullPath: '/ro/confidentialitate'
-      preLoaderRoute: typeof RoConfidentialitateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/contact': {
-      id: '/ro/contact'
-      path: '/ro/contact'
-      fullPath: '/ro/contact'
-      preLoaderRoute: typeof RoContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/disponibilitate': {
-      id: '/ro/disponibilitate'
-      path: '/ro/disponibilitate'
-      fullPath: '/ro/disponibilitate'
-      preLoaderRoute: typeof RoDisponibilitateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/firecrawl': {
-      id: '/ro/firecrawl'
-      path: '/ro/firecrawl'
-      fullPath: '/ro/firecrawl'
-      preLoaderRoute: typeof RoFirecrawlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/galerie': {
-      id: '/ro/galerie'
-      path: '/ro/galerie'
-      fullPath: '/ro/galerie'
-      preLoaderRoute: typeof RoGalerieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/informatii-legale': {
-      id: '/ro/informatii-legale'
-      path: '/ro/informatii-legale'
-      fullPath: '/ro/informatii-legale'
-      preLoaderRoute: typeof RoInformatiiLegaleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/intrebari': {
-      id: '/ro/intrebari'
-      path: '/ro/intrebari'
-      fullPath: '/ro/intrebari'
-      preLoaderRoute: typeof RoIntrebariRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/locatie': {
-      id: '/ro/locatie'
-      path: '/ro/locatie'
-      fullPath: '/ro/locatie'
-      preLoaderRoute: typeof RoLocatieRouteImport
+    '/ro/$': {
+      id: '/ro/$'
+      path: '/ro/$'
+      fullPath: '/ro/$'
+      preLoaderRoute: typeof RoSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/firecrawl/$action': {
@@ -659,6 +519,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DatenschutzRoute: DatenschutzRoute,
   FaqRoute: FaqRoute,
+  FirecrawlRoute: FirecrawlRoute,
   GalerieRoute: GalerieRoute,
   ImpressumRoute: ImpressumRoute,
   KontaktRoute: KontaktRoute,
@@ -670,22 +531,14 @@ const rootRouteChildren: RootRouteChildren = {
   EnAvailabilityRoute: EnAvailabilityRoute,
   EnContactRoute: EnContactRoute,
   EnFaqRoute: EnFaqRoute,
+  EnFirecrawlRoute: EnFirecrawlRoute,
   EnGalleryRoute: EnGalleryRoute,
   EnImprintRoute: EnImprintRoute,
   EnLocationRoute: EnLocationRoute,
   EnPrivacyRoute: EnPrivacyRoute,
   EnRoomsRoute: EnRoomsRoute,
-  RoCamereRoute: RoCamereRoute,
-  RoConfidentialitateRoute: RoConfidentialitateRoute,
-  RoContactRoute: RoContactRoute,
-  RoDisponibilitateRoute: RoDisponibilitateRoute,
-  RoFirecrawlRoute: RoFirecrawlRoute,
-  RoGalerieRoute: RoGalerieRoute,
-  RoInformatiiLegaleRoute: RoInformatiiLegaleRoute,
-  RoIntrebariRoute: RoIntrebariRoute,
-  RoLocatieRoute: RoLocatieRoute,
+  RoSplatRoute: RoSplatRoute,
   EnIndexRoute: EnIndexRoute,
-  RoIndexRoute: RoIndexRoute,
   ApiFirecrawlActionRoute: ApiFirecrawlActionRoute,
 }
 export const routeTree = rootRouteImport

@@ -12,7 +12,7 @@ export function availabilitySearch(search: Record<string, unknown>): AvailSearch
   return out;
 }
 
-export const AVAIL_PATH: Record<Lang, "/verfuegbarkeit" | "/en/availability" | "/ro/disponibilitate"> = { de: "/verfuegbarkeit", en: "/en/availability", ro: "/ro/disponibilitate" };
+export const AVAIL_PATH: Record<Lang, "/verfuegbarkeit" | "/en/availability"> = { de: "/verfuegbarkeit", en: "/en/availability" };
 
 export function availabilityHead(lang: Lang) {
   const t = COPY[lang].avail;

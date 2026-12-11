@@ -22,7 +22,7 @@ export async function fetchLiveRooms(q: LiveQuery): Promise<LiveRooms> {
   const lk = serverEnv("LOVABLE_API_KEY"), fk = serverEnv("FIRECRAWL_API_KEY");
   const target = firecrawlTarget({ firecrawlKey: fk, lovableKey: lk });
   if (!target) return { rooms: [], available: false, fetchedAt: null, error: "not_configured" };
-  const lang = q.lang === "de" ? "de" : q.lang === "ro" ? "ro" : "en-gb";
+  const lang = q.lang === "de" ? "de" : "en-gb";
   const page = BOOKING_HOTEL_URL.replace(/\.html$/, `.${lang}.html`);
   const url = `${page}?${new URLSearchParams({ checkin: q.checkin, checkout: q.checkout, group_adults: String(q.adults), group_children: "0", no_rooms: String(q.rooms), selected_currency: "EUR" })}`;
   const headers = target.headers;
@@ -38,7 +38,7 @@ export async function fetchLiveRooms(q: LiveQuery): Promise<LiveRooms> {
   const r = await fetch(GW, {
     method: "POST",
     headers,
-    body: JSON.stringify({ url, waitFor: 0, location: { country: "DE", languages: [lang] }, formats: [{ type: "json", schema: SCHEMA, prompt: "List every room type row in the availability table for these dates, exactly as shown, in page language, in table order. For each: name; max adults (number of person icons); room size in m2 as number (0 if not shown); bed description; facility badges; roomsLeft = the number in the scarcity text like 'Only 2 left' / 'Au mai rămas 2' / 'Nur noch 2' (0 if no such text); notice = any highlighted hint such as how many units to select for the group (empty if none); and every rate option (policy name e.g. Economic/Flexible, cancellation text, payment text e.g. pay online, meals text e.g. breakfast included, empty when absent). Do not include prices. If the property shows no availability, set available false and rooms empty." }] }),
+    body: JSON.stringify({ url, waitFor: 0, location: { country: "DE", languages: [lang] }, formats: [{ type: "json", schema: SCHEMA, prompt: "List every room type row in the availability table for these dates, exactly as shown, in page language, in table order. For each: name; max adults (number of person icons); room size in m2 as number (0 if not shown); bed description; facility badges; roomsLeft = the number in the scarcity text like 'Only 2 left' / 'Nur noch 2' (0 if no such text); notice = any highlighted hint such as how many units to select for the group (empty if none); and every rate option (policy name e.g. Economic/Flexible, cancellation text, payment text e.g. pay online, meals text e.g. breakfast included, empty when absent). Do not include prices. If the property shows no availability, set available false and rooms empty." }] }),
   });
   if (!r.ok) { console.error("Live rooms failed", r.status, await r.text()); return { rooms: [], available: false, fetchedAt: null, error: "unavailable" }; }
   const j: unknown = await r.json();

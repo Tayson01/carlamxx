@@ -31,7 +31,7 @@ use the editor.
 
 - Property facts, Booking.com link, owner contact/legal data and SITE_URL live only in src/lib/site.ts; null owner fields are hidden or shown as "pending", so nothing is invented and a domain move is one line.
 - All visible text lives in src/lib/content.ts as a German object with an English object typed `Copy`, so a missing translation is a type error.
-- German pages sit at the root and English under /en/ (PATHS in src/lib/i18n.ts); each URL has its own small route file passing `lang`. Temporary Romanian review pages under /ro/ are prerendered but noindex and excluded from sitemap and public hreflang alternates, so they do not become a promoted search language.
+- German pages sit at the root and English under /en/ (PATHS in src/lib/i18n.ts); each URL has its own small route file passing `lang`. Only German and English exist; old /ro/* links 301 to / (src/routes/ro.$.tsx) because Romanian was removed at the owner's request.
 - Every page's head comes from pageHead() in src/lib/seo.ts (title, description, canonical, hreflang de-DE/en/x-default, OG, JSON-LD), so SEO stays uniform; tests in src/lib/site.test.ts guard lengths and alternates.
 - Sitemap is built from INDEXED_PAGES with hreflang alternates; legal pages stay noindex and out of the sitemap until the owner's data is filled in.
 - The action color and display font are semantic tokens in src/styles.css so the reference-inspired visual direction stays consistent across pages.
@@ -62,7 +62,7 @@ use the editor.
 - Homepage contact uses ContactShowcase (Speedline-style card grid: consent map card, Booking.com message and route cards, times, host languages); no phone/email shown until the owner provides them.
 - One continuous grid/glow backdrop on main; sections stay transparent and borderless so no seams appear between them.
 - BookingBand is a "stay pass" (pass-* classes: step timeline, dark ticket, photo stub); rule icons and allowed/not-allowed badges map by rule index (RULE_ICONS, RULE_OK), so keep rule order identical across languages and update RULE_OK when a rule changes.
-- Availability page (/verfuegbarkeit, /en/availability, /ro/disponibilitate) is noindex and outside PATHS; booked nights come only from Booking.com iCal feeds in BOOKING_ICAL_URLS (server fn), never invented; a night is booked only when every feed blocks it.
+- Availability page (/verfuegbarkeit, /en/availability) is noindex and outside PATHS; booked nights come only from Booking.com iCal feeds in BOOKING_ICAL_URLS (server fn), never invented; a night is booked only when every feed blocks it.
 - Availability rooms: live Firecrawl markdown parsed in booking-parse.ts (LLM fallback); quick read, then fresh.
 
 - Surroundings pair consent maps/sourced distances with finite HomeMotion reveals; never invent times.
