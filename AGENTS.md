@@ -47,7 +47,7 @@ use the editor.
 - Homepage FAQ uses FaqExplorer (category chips, two card columns, one open answer); categories map by item index (CAT_OF), so keep FAQ item order identical across languages.
 
 - Homepage keeps a curated, non-repeating journey: hero, about, spaces explorer, amenities, stay guide, surroundings, booking, FAQ, contact; photos repeat only in the gallery page, so the homepage never feels like a catalogue.
-- On mobile the homepage adds sticky jump chips and a smart booking dock (HomeMobile.tsx) that hides while scrolling down; section IDs used by the chips must stay stable.
+- On mobile the homepage shows only the smart booking dock (HomeMobile.tsx), which hides while scrolling down; there are no sticky jump chips.
 - HomeMotion wraps each page via PageLayout with one-shot Web Animations, mutation-aware gallery reveals and scroll-only desktop depth; keep SSR content visible, cancel for reduced motion, and never hijack scrolling.
 - Header uses transparent home overlay and scroll-triggered compact styling; the mobile menu remains mounted with inert/aria-hidden while closed, so transitions preserve keyboard access.
 - Hospitality motion uses CSS for finite cover zoom, page arrival and microinteractions, and existing Web Animations for staggered reveals; avoid new animation dependencies and preserve Booking.com/photo/map behaviour.

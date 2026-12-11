@@ -1,39 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Images, Star } from "lucide-react";
 import { COPY } from "@/lib/content";
 import { PATHS, type Lang } from "@/lib/i18n";
 import { BOOKING_REVIEW } from "@/lib/site";
 import { BookingLink } from "@/components/haus/ui";
-import { cn } from "@/lib/utils";
-
-const JUMPS = [["erleben", "spaces"], ["reiseinfo", "guide"], ["umgebung", "area"], ["fragen", "faq"], ["kontakt", "contact"]] as const;
-
-/** Mobile-only sticky chips that follow the visitor's position; scrolling stays native. */
-export function MobileJump({ lang }: { lang: Lang }) {
-  const q = COPY[lang].quick;
-  const [active, setActive] = useState<string>("");
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    for (const [id] of JUMPS) { const el = document.getElementById(id); if (el) io.observe(el); }
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    const chip = bar.current?.querySelector<HTMLElement>(`[data-jump="${active}"]`);
-    const row = bar.current;
-    if (chip && row) row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
-  }, [active]);
-  return (
-    <nav aria-label={q.label} className="mobile-jump lg:hidden">
-      <div ref={bar} className="mobile-jump-row container-page">
-        {JUMPS.map(([id, key]) => <a key={id} href={`#${id}`} data-jump={id} aria-current={active === id ? "true" : undefined} className={cn("mobile-jump-chip", active === id && "is-active")}>{q[key]}</a>)}
-      </div>
-    </nav>
-  );
-}
 
 /** Booking dock that tucks away while scrolling down and returns on pause or scroll up. */
 export function SmartDock({ lang }: { lang: Lang }) {

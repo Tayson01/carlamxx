@@ -3,7 +3,7 @@ import { COPY } from "@/lib/content";
 import { type Lang } from "@/lib/i18n";
 import { BOOKING_REVIEW, PROPERTY } from "@/lib/site";
 import { photo } from "@/lib/gallery";
-import { MobileJump, SmartDock } from "./HomeMobile";
+import { SmartDock } from "./HomeMobile";
 import { PageLayout } from "@/components/haus/Layout";
 import { ContactShowcase } from "@/components/haus/blocks";
 import { BookingLink, btn, Photo } from "@/components/haus/ui";
@@ -53,7 +53,6 @@ export function HomePage({ lang }: { lang: Lang }) {
             <BookingSearch lang={lang} />
           </div>
         </section>
-        <MobileJump lang={lang} />
         <AboutStage lang={lang} />
 
         <StayExperience lang={lang} />
