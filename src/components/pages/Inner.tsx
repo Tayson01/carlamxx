@@ -10,43 +10,59 @@ import { FaqCenter } from "@/components/pages/FaqCenter";
 import { ArrowRight, Bath } from "lucide-react";
 import { BookingLink, btn, Photo } from "@/components/haus/ui";
 
+const ROOM_SHOTS = ["rooms-06", "rooms-14", "rooms-19", "rooms-01", "rooms-10", "rooms-23"];
+const Words = ({ text }: { text: string }) => <>{text.split(" ").map((w, i) => <span key={i} className="rx-w" style={{ "--w": i }}>{w} </span>)}</>;
+
 export function RoomsPage({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const p = c.pages.rooms;
+  const chapters = [["zimmer", c.nav.rooms], ["ausstattung", c.boutique.amenities], ["buchen", c.booking.title]] as const;
   return (
     <PageLayout lang={lang} page="rooms">
       <PageIntro lang={lang} title={p.title} intro={p.intro} crumb={c.nav.rooms} img={photo("rooms-05")} facts={[[String(PROPERTY.rooms), c.introFacts.rooms], [String(GALLERY.filter((g) => g.cat === "rooms").length), c.introFacts.photos], [PROPERTY.checkInFrom, c.introFacts.checkIn]]} />
-      <section className="editorial-section container-page ph-split grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <div className="reveal-media ph-frame aspect-[4/3]"><span className="ph-tag">01 · {c.nav.rooms}</span><Photo img={IMG.room} alt={c.rooms.images[0]!.alt} eager /></div>
-        <div>
-          <p className="ph-eyebrow">01</p><h2 className="reveal ph-h2">{p.roomsTitle}</h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{p.roomsText}</p><p className="mt-6 flex items-start gap-3 border-t pt-5 text-sm font-medium"><Bath className="size-5 shrink-0 text-accent" />{c.boutique.bathNote}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <BookingLink lang={lang}>{c.cta.availability}</BookingLink><Link to={PATHS.gallery[lang]} search={{k:"rooms"}} className="editorial-link">{c.nav.gallery}<ArrowRight className="size-4" /></Link>
-          </div>
+      <nav aria-label={c.nav.menu} className="rx-chapters container-page">
+        {chapters.map(([id, label], i) => <a key={id} href={`#${id}`}><span>{String(i + 1).padStart(2, "0")}</span>{label}</a>)}
+      </nav>
+      <section id="zimmer" className="rx-stage editorial-section container-page scroll-mt-28">
+        <div className="rx-head">
+          <div><p className="ph-eyebrow">01 · {c.nav.rooms}</p><h2 className="ph-h2"><Words text={p.roomsTitle} /></h2></div>
+          <p className="rx-lead">{p.roomsText}</p>
+        </div>
+        <ul className="rx-types">
+          {c.avail.roomTypes.map((r, i) => (
+            <li key={r.name} className="rx-type" style={{ "--w": i }}>
+              <div className="rx-type-photo"><Photo img={photo(i === 0 ? "rooms-06" : "rooms-14")} alt={r.name} sizes="(min-width:1024px) 40vw, 100vw" /><span className="ph-tag">{r.occ}</span></div>
+              <div className="rx-type-body">
+                <span className="rx-type-num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{r.name}</h3>
+                <ul className="rx-facts">{r.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="rx-strip" aria-hidden>
+          {ROOM_SHOTS.map((id, i) => <div key={id} className="rx-shot" style={{ "--w": i }}><Photo img={photo(id)} alt="" sizes="(min-width:1024px) 16vw, 40vw" /></div>)}
+        </div>
+        <div className="rx-note">
+          <Bath className="size-5 shrink-0" aria-hidden /><p>{c.boutique.bathNote}</p>
+          <div className="rx-note-cta"><BookingLink lang={lang}>{c.cta.availability}</BookingLink><Link to={PATHS.gallery[lang]} search={{ k: "rooms" }} className="editorial-link">{c.nav.gallery}<ArrowRight className="size-4" /></Link></div>
         </div>
       </section>
-      <section className="editorial-section ph-band">
-        <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="lg:order-2 grid grid-cols-2 gap-4">
-            <div className="reveal lift ph-frame aspect-[3/4]"><Photo img={IMG.kitchen} alt={c.rooms.images[2]!.alt} sizes="(min-width:1024px) 25vw, 50vw" /></div>
-            <div className="reveal lift ph-frame aspect-[3/4] lg:mt-16"><Photo img={IMG.living} alt={c.rooms.images[1]!.alt} sizes="(min-width:1024px) 25vw, 50vw" /></div>
+      <section id="ausstattung" className="rx-stage editorial-section ph-band scroll-mt-28">
+        <div className="container-page">
+          <div className="rx-head">
+            <div><p className="ph-eyebrow">02 · {c.boutique.amenities}</p><h2 className="ph-h2"><Words text={c.amenities.title} /></h2></div>
+            <p className="rx-lead">{p.sharedText}</p>
           </div>
-          <div>
-            <p className="ph-eyebrow">02</p><h2 className="reveal ph-h2">{p.sharedTitle}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{p.sharedText}</p>
-            <h3 className="eyebrow mt-10">{p.ideal}</h3>
-            <ul className="ph-ideal mt-4">
-              {p.idealItems.map((i, n) => <li key={i}><span>{String(n + 1).padStart(2, "0")}</span>{i}</li>)}
-            </ul>
+          <div className="rx-shared">
+            <div className="ph-frame aspect-[4/5] rx-shared-a"><span className="ph-tag">{c.rooms.images[2]!.caption}</span><Photo img={IMG.kitchen} alt={c.rooms.images[2]!.alt} sizes="(min-width:1024px) 30vw, 50vw" /></div>
+            <div className="ph-frame aspect-[4/5] rx-shared-b"><span className="ph-tag">{c.rooms.images[1]!.caption}</span><Photo img={IMG.living} alt={c.rooms.images[1]!.alt} sizes="(min-width:1024px) 30vw, 50vw" /></div>
+            <div className="rx-ideal"><h3 className="eyebrow">{p.ideal}</h3><ul className="ph-ideal mt-4">{p.idealItems.map((i, n) => <li key={i}><span>{String(n + 1).padStart(2, "0")}</span>{i}</li>)}</ul></div>
           </div>
+          <div className="mt-14"><Amenities lang={lang} /></div>
         </div>
       </section>
-      <section className="editorial-section container-page">
-        <p className="ph-eyebrow">03</p><h2 className="reveal ph-h2">{c.amenities.title}</h2>
-        <div className="mt-10"><Amenities lang={lang} /></div>
-      </section>
-      <BookingBand lang={lang} />
+      <div id="buchen" className="scroll-mt-28"><BookingBand lang={lang} /></div>
     </PageLayout>
   );
 }

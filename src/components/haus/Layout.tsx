@@ -61,7 +61,7 @@ export function Header({ lang, page, overlay }: { lang: Lang; page: PageKey; ove
           <nav aria-label={c.nav.menu} className="header-nav hidden items-center gap-6 xl:flex">
             <Link to={PATHS.home[lang]} hash="unterkunft" activeOptions={{ includeHash: true }}>{c.boutique.house}</Link>
             <Link to={PATHS.rooms[lang]} activeProps={{ "aria-current": "page" }}>{c.nav.rooms}</Link>
-            <Link to={PATHS.rooms[lang]}>{c.boutique.amenities}</Link>
+            <Link to={PATHS.rooms[lang]} hash="ausstattung">{c.boutique.amenities}</Link>
             <Link to={PATHS.gallery[lang]} activeProps={{ "aria-current": "page" }}>{c.nav.gallery}</Link>
           </nav>
         </div>
@@ -77,7 +77,7 @@ export function Header({ lang, page, overlay }: { lang: Lang; page: PageKey; ove
         <div id="mobile-nav" inert={!open} aria-hidden={!open} data-open={open ? "true" : "false"} className="mobile-nav-panel bg-background xl:hidden">
           <div className="min-h-0 overflow-hidden">
           <nav className="container-page flex flex-col py-4">
-            <Link to={PATHS.home[lang]} hash="unterkunft" onClick={() => setOpen(false)} className="border-b py-4 font-serif text-2xl">{c.boutique.house}</Link><Link to={PATHS.rooms[lang]} onClick={() => setOpen(false)} className="border-b py-4 font-serif text-2xl">{c.boutique.amenities}</Link>
+            <Link to={PATHS.home[lang]} hash="unterkunft" onClick={() => setOpen(false)} className="border-b py-4 font-serif text-2xl">{c.boutique.house}</Link><Link to={PATHS.rooms[lang]} hash="ausstattung" onClick={() => setOpen(false)} className="border-b py-4 font-serif text-2xl">{c.boutique.amenities}</Link>
             {(["home", ...NAV] as const).map((k) => (
               <Link key={k} to={PATHS[k][lang]} onClick={() => setOpen(false)} className="border-b py-4 font-serif text-2xl last:border-0">
                 {c.nav[k]}

@@ -43,7 +43,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       entry.target.classList.add("is-in");
       marks.unobserve(entry.target);
     }), { threshold: .3 });
-    element.querySelectorAll(".about-title, .about-lead, .booking-stage, .stay-guide-stage, .nearby-story, .nearby-board, .nearby-heading").forEach(target => marks.observe(target));
+    element.querySelectorAll(".about-title, .about-lead, .booking-stage, .stay-guide-stage, .nearby-story, .nearby-board, .nearby-heading, .rx-stage").forEach(target => marks.observe(target));
     const mutations = new MutationObserver(observeContent);
     mutations.observe(element, { childList: true, subtree: true });
     const depth = [...element.querySelectorAll<HTMLElement>(".photo-depth")];
