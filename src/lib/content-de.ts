@@ -116,7 +116,7 @@ export const de = {
       { title: "Passendes Zimmer finden", text: "Vergleichen Sie verfügbare Optionen, Preise und Stornobedingungen direkt bei Booking.com." },
       { title: "Ankunft abstimmen", text: "Teilen Sie uns Ihre Ankunftszeit über die Nachrichtenfunktion von Booking.com mit." },
     ],
-    fromHouse: "vom Gästehaus", scaleLabel: "Entfernung vom Gästehaus auf einer gestauchten Skala", nearbyNote: "Entfernungen aus dem Booking.com-Eintrag. Die Messmethode ist nicht bestätigt; dies sind keine zugesicherten Straßenstrecken oder Gehzeiten.",
+    zones: ["Alle", "Unter 1 km", "1–10 km", "Über 10 km"], statNear: "nächster Ort", statCount: "Orte unter 1 km", statFar: "weitester Ort", fromHouse: "vom Gästehaus", scaleLabel: "Entfernung vom Gästehaus auf einer gestauchten Skala", nearbyNote: "Entfernungen aus dem Booking.com-Eintrag. Die Messmethode ist nicht bestätigt; dies sind keine zugesicherten Straßenstrecken oder Gehzeiten.",
     activities: "Wandern · Radfahren · Skifahren",
     photoNote: "Echte Einblicke. Echte Vorfreude.", prev: "Vorheriges Thema", next: "Nächstes Thema",
   },

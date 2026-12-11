@@ -239,37 +239,97 @@ const parseDistance = (text: string) => {
   return { value: m?.[1] ?? text, unit: m?.[2] ?? "", n: Number((m?.[1] ?? "0").replace(",", ".")) };
 };
 
-/** Distance explorer: user-selected place, one honest axis (compressed sqrt scale), no directions or travel times. */
+type Place = { name: string; value: string; unit: string; n: number; km: number };
+
+const placesOf = (lang: Lang): Place[] => COPY[lang].pages.distances.items
+  .map(([name, distance]) => { const d = parseDistance(distance); return { name, ...d, km: d.unit === "m" ? d.n / 1000 : d.n }; })
+  .toSorted((a, b) => a.km - b.km);
+
+const ZONES: ((km: number) => boolean)[] = [() => true, km => km < 1, km => km >= 1 && km <= 10, km => km > 10];
+
+/** Counts a number up to `target` on change; SSR and reduced motion show the final value. */
+function useCountUp(target: number) {
+  const [shown, setShown] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    const start = from.current;
+    from.current = target;
+    if (start === target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setShown(target); return; }
+    let raf = 0; const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 700), e = 1 - (1 - k) ** 3;
+      setShown(start + (target - start) * e);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return shown;
+}
+
+/** Contour lines evoking the Swabian Alb; decorative only. */
+function Contours() {
+  return (
+    <svg aria-hidden className="dx-contours" viewBox="0 0 400 400" preserveAspectRatio="none">
+      {[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M-20 ${80 + i * 52} C 80 ${40 + i * 50}, 160 ${140 + i * 46}, 250 ${90 + i * 52} S 380 ${60 + i * 54}, 430 ${110 + i * 50}`} style={{ "--nearby-i": i }} />)}
+    </svg>
+  );
+}
+
+/** Distance explorer: user-selected place and zone filter, one honest axis (compressed sqrt scale), no directions or travel times. */
 function DistanceExplorer({ lang }: { lang: Lang }) {
   const c = COPY[lang];
-  const places = c.pages.distances.items
-    .map(([name, distance]) => { const d = parseDistance(distance); return { name, ...d, km: d.unit === "m" ? d.n / 1000 : d.n }; })
-    .toSorted((a, b) => a.km - b.km);
+  const places = placesOf(lang);
   const max = Math.max(1, ...places.map(p => p.km));
   const pos = (km: number) => Math.sqrt(km / max);
   const [active, setActive] = useState(0);
+  const [zone, setZone] = useState(0);
+  const listRef = useRef<HTMLUListElement>(null);
+  const inZone = ZONES[zone] ?? (() => true);
+  const visible = places.map((p, i) => ({ p, i })).filter(({ p }) => inZone(p.km));
+  const step = (d: number) => {
+    const at = visible.findIndex(v => v.i === active);
+    const next = visible[(at + d + visible.length) % visible.length];
+    if (next) setActive(next.i);
+  };
+  useArrowKeys(listRef, step);
   const cur = places[active] ?? places[0];
+  const shown = useCountUp(cur?.n ?? 0);
   if (!cur) return null;
+  const decimals = cur.value.includes(",") || cur.value.includes(".") ? 1 : 0;
   const ticks = [1, 10, max];
+  const pickZone = (z: number) => {
+    setZone(z);
+    const first = places.findIndex(p => (ZONES[z] ?? (() => true))(p.km));
+    if (first >= 0 && !(ZONES[z] ?? (() => true))(cur.km)) setActive(first);
+  };
   return (
-    <div className="nearby-board reveal">
+    <div className="nearby-board reveal" data-glow onPointerMove={glowAt}>
       <span aria-hidden className="nearby-board-sheen" />
+      <Contours />
       <div className="nearby-board-title"><MapPin aria-hidden className="size-5" /><h3>{c.pages.distances.title}</h3><span aria-hidden>Schwäbische Alb</span></div>
       <div className="dx-readout" aria-live="polite">
-        <p key={active} className="dx-value"><span>{cur.value}</span><small>{cur.unit}</small></p>
-        <div className="dx-label"><p>{cur.name}</p><span>{c.stayGuide.fromHouse}</span></div>
+        <p key={active} className="dx-value"><span>{shown.toFixed(decimals).replace(".", cur.value.includes(",") ? "," : ".")}</span><small>{cur.unit}</small></p>
+        <div className="dx-label"><p key={active}>{cur.name}</p><span>{c.stayGuide.fromHouse}</span></div>
       </div>
       <div className="dx-scale" role="img" aria-label={c.stayGuide.scaleLabel} style={{ "--dx-pos": pos(cur.km) }}>
         <span className="dx-track" />
         <span className="dx-fill" />
         <span className="dx-home"><MapPin aria-hidden className="size-3.5" /></span>
-        {places.map((p, i) => <span key={p.name} className="dx-dot" data-on={i === active || undefined} style={{ "--dx-at": pos(p.km) }} />)}
+        {places.map((p, i) => <span key={p.name} className="dx-dot" data-on={i === active || undefined} data-dim={!inZone(p.km) || undefined} style={{ "--dx-at": pos(p.km) }} />)}
         <span className="dx-runner" />
         {ticks.map(t => <span key={t} className="dx-tick" style={{ "--dx-at": pos(t) }}>{t} km</span>)}
       </div>
-      <ul className="dx-list">
-        {places.map((p, i) => (
-          <li key={p.name} style={{ "--nearby-i": i }}>
+      <div className="dx-zones" role="group" aria-label={c.pages.distances.title}>
+        {c.stayGuide.zones.map((label, z) => (
+          <button key={label} type="button" aria-pressed={z === zone} onClick={() => pickZone(z)}>
+            {label}<span>{places.filter(p => (ZONES[z] ?? (() => true))(p.km)).length}</span>
+          </button>
+        ))}
+      </div>
+      <ul ref={listRef} className="dx-list" key={zone}>
+        {visible.map(({ p, i }, k) => (
+          <li key={p.name} style={{ "--nearby-i": k }}>
             <button type="button" className="dx-row" aria-pressed={i === active} onClick={() => setActive(i)}>
               <span aria-hidden className="nearby-index">{String(i + 1).padStart(2, "0")}</span>
               <span className="dx-name">{p.name}</span>
@@ -281,6 +341,24 @@ function DistanceExplorer({ lang }: { lang: Lang }) {
       </ul>
       <p className="nearby-note">{c.stayGuide.nearbyNote}</p>
     </div>
+  );
+}
+
+/** Three facts computed from the distance list only. */
+function NearbyStats({ lang }: { lang: Lang }) {
+  const g = COPY[lang].stayGuide;
+  const places = placesOf(lang);
+  const near = places[0], far = places.at(-1);
+  if (!near || !far) return null;
+  const stats: [string, string, string][] = [
+    [near.value + " " + near.unit, g.statNear, near.name],
+    [String(places.filter(p => p.km < 1).length), g.statCount, "≤ 1 km"],
+    [far.value + " " + far.unit, g.statFar, far.name],
+  ];
+  return (
+    <dl className="nearby-stats reveal">
+      {stats.map(([v, l, d], i) => <div key={l} style={{ "--nearby-i": i }}><dt>{l}</dt><dd><strong>{v}</strong><span>{d}</span></dd></div>)}
+    </dl>
   );
 }
 
@@ -297,6 +375,7 @@ export function NearbyPlaces({ lang }: { lang: Lang }) {
         </div>
         <p>{c.location.text}</p>
       </div>
+      <NearbyStats lang={lang} />
       <div className="nearby-grid">
         <div className="nearby-story reveal">
           <div className="nearby-map-top"><span><MapPin aria-hidden className="size-4" />{c.contact.mapTitle}</span><span>Schwäbische Alb</span></div>
