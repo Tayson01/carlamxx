@@ -1462,7 +1462,7 @@
 /* Phone hero: photo on top, copy anchored at the bottom with one clear label and full-width actions. */
 @media (max-width: 639px) {
   .hospitality-hero { margin: 0; min-height: 0; align-items: flex-end; }
-  .hospitality-hero > .hero-layout.hero-layout { padding-top: 9.5rem; }
+  .hospitality-hero > .hero-layout.hero-layout { padding-top: 7rem; padding-bottom: 5.5rem; }
   .hospitality-hero .hero-photo { object-position: 46% 62%; filter: saturate(.9) contrast(1.05) brightness(.92); }
   .hospitality-hero .hero-shade { background: linear-gradient(0deg, color-mix(in oklab, var(--overlay) 96%, transparent) 0%, color-mix(in oklab, var(--overlay) 82%, transparent) 38%, color-mix(in oklab, var(--overlay) 25%, transparent) 70%, color-mix(in oklab, var(--overlay) 55%, transparent) 100%); }
   .hospitality-hero > .hero-layout { align-content: end; padding-top: 6rem; padding-bottom: 8rem; }
