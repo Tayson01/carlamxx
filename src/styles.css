@@ -2484,3 +2484,49 @@
   .rx-fan { height: 17rem; }
   .rx-fan-card { width: 44%; }
 }
+
+/* ===== Booking stay pass — compact phone layout (all pages) ===== */
+@media (max-width: 767px) {
+  .booking-stage.editorial-section { padding-block: 3.25rem; }
+  .booking-stage .editorial-title { font-size: 2.25rem; line-height: 1.05; margin-top: .75rem; }
+  .pass-head { gap: 1rem; }
+  .pass-head-side p:first-child { font-size: .88rem; }
+  .booking-status { font-size: .72rem; }
+  .pass-steps-wrap { margin-top: 1.75rem; }
+  .pass-steps { display: flex; gap: .65rem; margin: .85rem -1rem 0; padding: 0 1rem .25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; scrollbar-width: none; }
+  .pass-steps::-webkit-scrollbar { display: none; }
+  .pass-steps::before { display: none; }
+  .pass-step { flex: 0 0 72%; scroll-snap-align: start; padding: 1rem 1rem 1.1rem; border-radius: 1.1rem; background: var(--card); border: 1px solid var(--border); box-shadow: 0 18px 34px -30px color-mix(in oklab, var(--forest) 60%, transparent); }
+  .pass-step-dot { position: static; width: 2.25rem; height: 2.25rem; margin-bottom: .7rem; box-shadow: none; }
+  .pass-step-num { top: .7rem; right: .9rem; font-size: 2.4rem; color: color-mix(in oklab, var(--gold) 55%, transparent); }
+  .pass-step > p.font-serif { font-size: 1.2rem; }
+  .pass-step > p:last-child { font-size: .8rem; margin-top: .3rem; }
+  .pass { margin-top: 1.5rem; border-radius: 1.4rem; }
+  .pass-main { padding: 1.15rem; }
+  .pass-main-top { padding-bottom: .85rem; }
+  .pass-main-top p { font-size: 1.3rem; }
+  .pass-main-top span { font-size: .55rem; }
+  .pass-route { margin-top: 1rem; gap: .6rem; padding: .9rem 1rem; border-radius: 1rem; background: color-mix(in oklab, var(--primary-foreground) 6%, transparent); }
+  .pass-time { font-size: 2.4rem; margin-top: .2rem; }
+  .pass-route-label { font-size: .55rem; letter-spacing: .14em; }
+  .pass-route-value { font-size: .68rem; margin-top: .25rem; }
+  .pass-route-line i { width: 1.9rem; height: 1.9rem; box-shadow: none; }
+  .pass-rules { grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .75rem; }
+  .pass-rule { grid-template-columns: minmax(0,1fr) auto; gap: .4rem; padding: .6rem .7rem; border-radius: .8rem; }
+  .pass-rule:first-child { grid-column: 1 / -1; }
+  .pass-rule-icon { display: none; }
+  .pass-rule dt { font-size: .6rem; }
+  .pass-rule dd { font-size: .78rem; }
+  .pass-rule-badge { width: 1.25rem; height: 1.25rem; }
+  .pass-note { margin-top: .75rem; padding: .7rem .8rem; gap: .5rem; }
+  .pass-note p { font-size: .7rem; line-height: 1.55; }
+  .pass-stub { min-height: 0; gap: 1rem; padding: 1.15rem; }
+  .pass-stub-top p:first-child { font-size: 1.25rem; }
+  .pass-stub-body .booking-score { gap: .75rem; }
+  .pass-stub-body .booking-score-dial { width: 3.6rem; height: 3.6rem; }
+  .pass-stub-body .booking-score-number { font-size: 1.15rem; }
+  .pass-stub-body .booking-score-caption { display: none; }
+  .pass-actions { grid-template-columns: 1fr; gap: .5rem; margin-top: 1rem; }
+  .pass-actions a { min-height: 2.9rem; }
+  .pass-barcode { display: none; }
+}
