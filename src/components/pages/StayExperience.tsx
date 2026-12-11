@@ -127,14 +127,50 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
     const panel = deckRef.current?.children[k];
     if (!(panel instanceof HTMLElement)) return;
     if (focus) panel.querySelector("button")?.focus({ preventScroll: true });
-    if (window.matchMedia("(max-width: 1023px)").matches) {
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.setTimeout(() => {
-        const r = panel.getBoundingClientRect();
-        if (r.top < 136 || r.bottom > window.innerHeight) window.scrollBy({ top: r.top - 140, behavior: calm ? "auto" : "smooth" });
-      }, calm ? 0 : 640);
-    }
   };
+  // Phone stack: drag the front card sideways to flip to the next/previous topic; vertical moves keep scrolling the page.
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck) return;
+    const mq = window.matchMedia("(max-width: 1023px)");
+    let card: HTMLElement | null = null;
+    let x0 = 0, y0 = 0, dx = 0, locked = false;
+    const down = (e: PointerEvent) => {
+      if (!mq.matches || !(e.target instanceof Element)) return;
+      card = e.target.closest<HTMLElement>('.sg-panel[data-on="true"]');
+      x0 = e.clientX; y0 = e.clientY; dx = 0; locked = false;
+    };
+    const move = (e: PointerEvent) => {
+      if (!card) return;
+      const mx = e.clientX - x0, my = e.clientY - y0;
+      if (!locked) {
+        if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { card = null; return; }
+        if (Math.abs(mx) < 8) return;
+        locked = true;
+        card.dataset["drag"] = "true";
+      }
+      dx = mx;
+      card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
+    };
+    const up = () => {
+      if (!card) return;
+      const el = card;
+      card = null;
+      el.style.transform = "";
+      delete el.dataset["drag"];
+      if (Math.abs(dx) > 64) setActive(a => (a + (dx < 0 ? 1 : -1) + n) % n);
+    };
+    deck.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      deck.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, [n]);
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     const to = e.key === "ArrowRight" || e.key === "ArrowDown" ? active + 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? active - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
     if (to === null) return;
@@ -156,9 +192,10 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
         <div ref={deckRef} className="sg-deck reveal" role="group" aria-label={g.label}>
           {cards.map((card, i) => {
             const on = i === active;
+            const d = (i - active + n) % n;
             const Icon = isGuideKey(card.icon) ? GUIDE_ICONS[card.icon] : Check;
             return (
-              <article key={card.icon} className="sg-panel" data-on={on ? "true" : "false"}>
+              <article key={card.icon} className="sg-panel" data-on={on ? "true" : "false"} data-pos={d === n - 1 ? "out" : d > 2 ? "hide" : "stack"} style={{ "--d": Math.min(d, 2) }}>
                 <div className="sg-photo"><Photo img={photo(isGuideKey(card.icon) ? GUIDE_PHOTOS[card.icon] : "house-01")} alt="" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
                 <span aria-hidden className="sg-shade" />
                 <button type="button" className="sg-hit" id={`guide-tab-${i}`} aria-expanded={on} aria-controls={`guide-panel-${i}`} aria-labelledby={`guide-title-${i}`} onClick={() => select(i)} onKeyDown={onKey} />
@@ -166,13 +203,24 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
                 <span aria-hidden className="sg-icon"><Icon strokeWidth={1.4} /></span>
                 <div className="sg-copy">
                   <h3 id={`guide-title-${i}`}>{card.title}</h3>
-                  <div id={`guide-panel-${i}`} role="region" aria-labelledby={`guide-title-${i}`} className="sg-body" hidden={!on}>
+                  <div id={`guide-panel-${i}`} role="region" aria-labelledby={`guide-title-${i}`} className="sg-body" aria-hidden={!on}>
                     <p>{card.text}</p>
                   </div>
                 </div>
               </article>
             );
           })}
+        </div>
+
+        <div className="sg-nav reveal">
+          <div className="sg-nav-icons">
+            {cards.map((card, i) => {
+              const Icon = isGuideKey(card.icon) ? GUIDE_ICONS[card.icon] : Check;
+              return <button key={card.icon} type="button" aria-label={card.title} aria-pressed={i === active} data-on={i === active ? "true" : "false"} onClick={() => select(i)}><Icon strokeWidth={1.5} /></button>;
+            })}
+          </div>
+          <span className="sg-nav-count" aria-live="polite"><b key={active}>0{active + 1}</b> / 0{n}</span>
+          <button type="button" className="sg-nav-next" aria-label={g.next} onClick={() => select(active + 1)}><ArrowRight /></button>
         </div>
 
         <div className="sg-foot reveal">
