@@ -59,7 +59,7 @@ export function GalleryPage({ lang }: { lang: Lang }) {
           {covers.map(({ k, p }, i) => (
             <li key={k} style={{ "--i": i }}>
               <button type="button" aria-pressed={cat === k} onClick={() => { choose(k); document.getElementById("gx-grid")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }} className="gx-cover">
-                <img src={p.sm} alt="" width={p.w} height={p.h} loading={i < 3 ? "eager" : "lazy"} decoding="async" />
+                <img src={p.sm} alt="" width={p.w} height={p.h} decoding="async" />
                 <span className="gx-cover-n">0{i + 1}</span>
                 <span className="gx-cover-label"><span>{g.cats[k]}</span><small>{count(k)} {g.photos}</small></span>
               </button>
