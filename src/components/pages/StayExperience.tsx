@@ -6,7 +6,8 @@ import { COPY } from "@/lib/content";
 import { PATHS, type Lang } from "@/lib/i18n";
 import { photo } from "@/lib/gallery";
 import { glowAt, useArrowKeys } from "./interaction";
-import { FULL_ADDRESS } from "@/lib/site";
+import { FULL_ADDRESS, PROPERTY } from "@/lib/site";
+import { MapEmbed } from "@/components/haus/blocks";
 import { BookingLink, Photo, btn } from "@/components/haus/ui";
 
 /** Homepage spaces: sibling of the "Das Gästehaus" bento (dark signature card, tilt tiles) with a revealing photo; user-selected, no timers. */
@@ -238,7 +239,7 @@ const parseDistance = (text: string) => {
   return { value: m?.[1] ?? text, unit: m?.[2] ?? "", n: Number((m?.[1] ?? "0").replace(",", ".")) };
 };
 
-/** Surroundings: an unframed photo essay and a compact distance directory; all distances remain sourced from translated content. */
+/** Surroundings: consent-gated map beside a hospitality distance guide; no invented travel times. */
 export function NearbyPlaces({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const all = c.pages.distances.items.map(([name, distance]) => ({ name, ...parseDistance(distance) }));
@@ -256,19 +257,16 @@ export function NearbyPlaces({ lang }: { lang: Lang }) {
       </div>
       <div className="nearby-grid">
         <div className="nearby-story reveal">
-          <figure className="nearby-photo">
-            <Photo img={photo("garden-01")} alt={c.garden.imgAlt} sizes="(min-width: 1024px) 55vw, 100vw" />
-            <figcaption><MapPin aria-hidden className="size-4" />Schwäbische Alb</figcaption>
-          </figure>
-          <div className="nearby-story-copy">
-            <div><h3>Gammertingen<span>.</span></h3><p>{FULL_ADDRESS}</p></div>
-            <Compass aria-hidden strokeWidth={1.1} />
+          <div className="nearby-map-top"><span><MapPin aria-hidden className="size-4" />{c.contact.mapTitle}</span><span>Schwäbische Alb</span></div>
+          <div className="nearby-map"><MapEmbed lang={lang} /></div>
+          <div className="nearby-stay-strip">
+            <div className="nearby-stay-photo"><Photo img={photo("garden-01")} alt={c.garden.imgAlt} sizes="120px" /></div>
+            <div><p className="nearby-property">{PROPERTY.name}</p><p className="nearby-property-address">{FULL_ADDRESS}</p><ul className="nearby-activities">{c.stayGuide.activities.split(" · ").map(tag => <li key={tag}>{tag}</li>)}</ul></div>
+            <Link to={PATHS.location[lang]} className={`${btn("outline", "sm")} nearby-location-icon`} aria-label={c.location.more} title={c.location.more}><ArrowUpRight aria-hidden className="size-4" /></Link>
           </div>
-          <ul className="nearby-activities">{c.stayGuide.activities.split(" · ").map(tag => <li key={tag}>{tag}</li>)}</ul>
-          <Link to={PATHS.location[lang]} className={`${btn("outline")} nearby-more`}>{c.location.more}<ArrowUpRight aria-hidden className="size-4" /></Link>
         </div>
         <div className="nearby-board reveal">
-          <div className="nearby-board-title"><MapPin aria-hidden className="size-5" /><h3>{c.pages.distances.title}</h3><span aria-hidden>Gammertingen</span></div>
+          <div className="nearby-board-title"><MapPin aria-hidden className="size-5" /><h3>{c.pages.distances.title}</h3><span aria-hidden>Schwäbische Alb</span></div>
           <dl className="nearby-near">
             {near.map(d => <div key={d.name} className="nearby-tile"><dd>{d.value}<small>{d.unit}</small></dd><dt>{d.name}</dt></div>)}
           </dl>

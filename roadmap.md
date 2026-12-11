@@ -34,3 +34,5 @@ Open, waiting on the owner:
 - [x] „Înainte de sosire”: refacere completă, curată și premium, după respingerea variantei cinematografice
 
 - [x] „Împrejurimi”: prezentare editorială aerisită, fotografie clară și distanțe compacte pe telefon.
+
+- [x] „Împrejurimi”: hartă cu acord și ghid de distanțe în stil SpeedLine, adaptat pensiunii.
