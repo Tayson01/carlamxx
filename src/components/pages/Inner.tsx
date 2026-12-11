@@ -28,20 +28,8 @@ export function RoomsPage({ lang }: { lang: Lang }) {
           <div><p className="ph-eyebrow">01 · {c.nav.rooms}</p><h2 className="ph-h2"><Words text={p.roomsTitle} /></h2></div>
           <p className="rx-lead">{p.roomsText}</p>
         </div>
-        <ul className="rx-types">
-          {c.avail.roomTypes.map((r, i) => (
-            <li key={r.name} className="rx-type" style={{ "--w": i }}>
-              <div className="rx-type-photo"><Photo img={photo(i === 0 ? "rooms-06" : "rooms-14")} alt={r.name} sizes="(min-width:1024px) 40vw, 100vw" /><span className="ph-tag">{r.occ}</span></div>
-              <div className="rx-type-body">
-                <span className="rx-type-num">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{r.name}</h3>
-                <ul className="rx-facts">{r.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="rx-strip" aria-hidden>
-          {ROOM_SHOTS.map((id, i) => <div key={id} className="rx-shot" style={{ "--w": i }}><Photo img={photo(id)} alt="" sizes="(min-width:1024px) 16vw, 40vw" /></div>)}
+        <div className="rx-mosaic">
+          {ROOM_SHOTS.map((id, i) => <div key={id} className="rx-shot" style={{ "--w": i }}><Photo img={photo(id)} alt={i === 0 ? c.rooms.images[0]!.alt : ""} sizes="(min-width:1024px) 33vw, 50vw" />{i === 0 && <span className="ph-tag">{c.rooms.images[0]!.caption}</span>}</div>)}
         </div>
         <div className="rx-note">
           <Bath className="size-5 shrink-0" aria-hidden /><p>{c.boutique.bathNote}</p>

@@ -2428,3 +2428,14 @@
   .rx-note { margin-top: 2rem; padding: 1.25rem; }
   .rx-shared-b { margin-top: 1.5rem; }
 }
+
+.rx-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+.rx-mosaic .rx-shot { position: relative; aspect-ratio: 3/4; transform: none; }
+.rx-mosaic .rx-shot:first-child { grid-column: 1 / -1; aspect-ratio: 4/3; }
+@media (min-width: 1024px) {
+  .rx-mosaic { grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: repeat(2, 16rem); gap: 1rem; }
+  .rx-mosaic .rx-shot, .rx-mosaic .rx-shot:first-child { aspect-ratio: auto; }
+  .rx-mosaic .rx-shot:first-child { grid-column: span 2; grid-row: span 2; }
+  .rx-mosaic .rx-shot:nth-child(n+6) { display: none; }
+}
+@media (max-width: 767px) { .rx-mosaic .rx-shot { flex: none; } }
