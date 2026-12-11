@@ -7,4 +7,4 @@
 - #erleben `si-*` editorial space index: one active space, CSS clip-path photo reveal and grid-rows accordion, no timers or rotation, off under reduced motion.
 - #reiseinfo `sg-*` stage: desktop photo accordion (≥1024px) and a phone/tablet postcard stack (same articles, --d/data-pos drive the stack, front card drags sideways via native pointer listeners, icon row + next button for taps/keyboard); every chapter text stays in the prerendered HTML, no timers, seals or cinematic overlays.
 - Amenities render as the `amen-*` bento (rooms page only; the homepage skips it to avoid repeating the spaces explorer); items at index 0 and 5 are the dark feature tiles, so keep item order identical across languages.
-- #umgebung `nearby-*`: distances come only from pages.distances.items; "m" values become stat tiles, others a bar list scaled to the largest value; no bearings, routes or walking times are implied.
+- #umgebung `nearby-*`/`dx-*`: distances come only from pages.distances.items, sorted by distance; one selected place drives a readout and a compressed sqrt scale (one axis only); no bearings, routes or walking times are implied.
