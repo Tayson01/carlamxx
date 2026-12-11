@@ -185,7 +185,7 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
         <div className="sg-head">
           <div className="reveal">
             <p className="sg-eyebrow"><span aria-hidden />{g.label}</p>
-            <h2 className="sg-title mt-5">{titleA?.split(" ").map((w, i) => <span key={i} className="sg-w" style={{ "--w": i }}>{w} </span>)}{titleB && <em>{titleB.split(" ").map((w, i) => <span key={i} className="sg-w" style={{ "--w": i + (titleA?.split(" ").length ?? 0) }}>{w} </span>)}</em>}</h2>
+            <h2 className="sg-title mt-5"><span className="sg-title-line">{titleA?.split(" ").map((w, i) => <span key={i} className="sg-w"><span style={{ "--w": i }}>{w}</span>{" "}</span>)}</span>{titleB && <em>{titleB.split(" ").map((w, i) => <span key={i} className="sg-w"><span style={{ "--w": i + (titleA?.split(" ").length ?? 0) }}>{w}</span>{" "}</span>)}</em>}</h2>
           </div>
           <p className="sg-intro">{g.intro}</p>
         </div>
@@ -203,7 +203,7 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
                 <span aria-hidden className="sg-num">0{i + 1}<i> / 0{n}</i></span>
                 <span aria-hidden className="sg-icon"><Icon strokeWidth={1.4} /></span>
                 <div className="sg-copy">
-                  <h3 id={`guide-title-${i}`}>{card.title}</h3>
+                  <h3 id={`guide-title-${i}`}>{card.title.split(" ").map((word, index) => <span className="sg-topic-word" key={index}><span style={{ "--w": index }}>{word}</span>{" "}</span>)}</h3>
                   <div id={`guide-panel-${i}`} role="region" aria-labelledby={`guide-title-${i}`} className="sg-body">
                     <p>{card.text}</p>
                   </div>

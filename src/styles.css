@@ -2235,20 +2235,47 @@
 }
 @media (max-width: 767px) { #reiseinfo .sg-photo { margin: 0; transform: none; translate: none; left: 0; } }
 
-/* Stay guide — text motion: word cascade, gold ink sweep, eyebrow draw, topic copy rising in when opened */
-.sg-w { display: inline-block; white-space: pre; }
-.sg-title em { position: relative; display: inline-block; background: linear-gradient(100deg, var(--accent) 0%, var(--accent) 40%, var(--gold) 50%, var(--accent) 60%, var(--accent) 100%); background-size: 250% 100%; background-position: 100% 0; background-clip: text; color: transparent; }
-.sg-title em::after { content: ""; position: absolute; left: 0; right: .3em; bottom: .02em; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); transform-origin: left; }
-@media (prefers-reduced-motion: no-preference) {
-  .stay-guide-stage.is-in .sg-w { animation: sg-word .9s calc(.1s + var(--w) * .08s) var(--motion-ease) backwards; }
-  .stay-guide-stage.is-in .sg-title em { animation: sg-ink 2.4s 1s var(--motion-ease) backwards; }
-  .stay-guide-stage.is-in .sg-title em::after { animation: nearby-draw 1.1s .9s var(--motion-ease) backwards; }
-  .stay-guide-stage.is-in .sg-eyebrow > span { animation: nearby-draw .9s var(--motion-ease) backwards; }
-  .stay-guide-stage.is-in .sg-intro { animation: sg-rise 1s .55s var(--motion-ease) backwards; }
-  .sg-panel[data-on="true"] .sg-copy h3 { animation: sg-rise .7s var(--motion-ease) backwards; }
-  .sg-panel[data-on="true"] .sg-body p { animation: sg-rise .8s .12s var(--motion-ease) backwards; }
-  .sg-panel[data-on="true"] .sg-icon { animation: sg-pop .7s .05s var(--motion-ease) backwards; }
+/* Stay guide: masked typography and finite chapter transitions, with visible SSR text. */
+#reiseinfo .sg-title { max-width: 16ch; font-weight: 500; font-size: 5.5rem; line-height: 1.02; letter-spacing: 0; }
+.sg-title-line { display: block; }
+.sg-w, .sg-topic-word { display: inline-block; max-width: 100%; margin-right: .18em; vertical-align: bottom; }
+.sg-w:last-child, .sg-topic-word:last-child { margin-right: 0; }
+.sg-w { overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.sg-w > span, .sg-topic-word > span { display: inline-block; }
+.sg-title em { position: relative; display: block; padding-top: .04em; color: var(--accent); font-weight: 400; }
+.sg-title em::after { content: ""; display: block; width: 4rem; height: 2px; margin-top: .22em; background: var(--accent); transform-origin: left; }
+#reiseinfo .sg-eyebrow { letter-spacing: 0; gap: .8rem; }
+#reiseinfo .sg-eyebrow > span { width: 2.5rem; background: var(--accent); transform-origin: left; }
+#reiseinfo .sg-intro { padding: .2rem 0 .2rem 1.4rem; border-left: 1px solid var(--border); font-size: .96rem; line-height: 1.85; }
+#reiseinfo .sg-panel[data-on="true"] h3 { letter-spacing: 0; line-height: 1.08; animation: none; }
+#reiseinfo .sg-panel[data-on="true"] .sg-copy { background: var(--card); border-color: var(--border); }
+#reiseinfo .sg-panel[data-on="true"] .sg-copy::before { content: ""; display: block; height: 2px; width: 2.25rem; margin-bottom: .85rem; background: var(--accent); transform-origin: left; }
+#reiseinfo .sg-body p { line-height: 1.8; }
+.sg-panel::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); border-radius: inherit; opacity: 0; pointer-events: none; }
+@media (min-width: 768px) and (max-width: 1023px) { #reiseinfo .sg-title { font-size: 4rem; } }
+@media (max-width: 767px) {
+  #reiseinfo .sg-title { max-width: 100%; font-size: 2.8rem; line-height: 1.05; }
+  #reiseinfo .sg-intro { padding-left: 1rem; font-size: .88rem; line-height: 1.75; }
+  #reiseinfo .sg-panel[data-on="true"] .sg-copy::before { width: 1.6rem; margin-bottom: .65rem; }
+  #reiseinfo .sg-copy h3 { letter-spacing: 0; line-height: 1.15; }
+  #reiseinfo .sg-title em::after { width: 2.75rem; margin-top: .3em; }
 }
+@media (max-width: 359px) { #reiseinfo .sg-title { font-size: 2.4rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sg-head.is-in .sg-w > span { animation: sg-typeset 1s calc(.08s + var(--w) * .09s) var(--motion-ease) backwards; }
+  .sg-head.is-in .sg-title em { animation: sg-gild 1.7s .6s ease-out backwards; }
+  .sg-head.is-in .sg-title em::after { animation: nearby-draw 1.1s .85s var(--motion-ease) backwards; }
+  .sg-head.is-in .sg-eyebrow > span { animation: nearby-draw .9s var(--motion-ease) backwards; }
+  .sg-head.is-in .sg-intro { animation: sg-rise .9s .35s var(--motion-ease) backwards; }
+  .sg-panel[data-on="true"] .sg-topic-word > span { animation: sg-typeset .8s calc(.16s + var(--w) * .055s) var(--motion-ease) backwards; }
+  #reiseinfo .sg-panel[data-on="true"] .sg-copy::before { animation: nearby-draw .8s .15s var(--motion-ease) backwards; }
+  .sg-panel[data-on="true"] .sg-body p { animation: sg-rise .8s .28s var(--motion-ease) backwards; }
+  .sg-panel[data-on="true"] .sg-icon { animation: sg-pop .7s .05s var(--motion-ease) backwards; }
+  .sg-panel[data-on="true"]::after { animation: sg-edge 1.4s ease-out both; }
+}
+@keyframes sg-typeset { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sg-gild { from { color: var(--primary); } to { color: var(--accent); } }
+@keyframes sg-edge { 0%, 100% { opacity: 0; } 35% { opacity: 1; } }
 @keyframes sg-word { from { opacity: 0; transform: translateY(.55em) rotate(2deg); filter: blur(6px); } }
 @keyframes sg-ink { from { background-position: 0% 0; } }
 @keyframes sg-rise { from { opacity: 0; transform: translateY(.6rem); filter: blur(4px); } }
