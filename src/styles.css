@@ -2134,3 +2134,38 @@
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .nearby-hero-photo img { animation: nearby-cover 6s var(--motion-ease) backwards; }
 }
+
+/* Surroundings — compact phone pass */
+@media (max-width: 767px) {
+  .nearby-hero-photo { height: 11rem; margin-bottom: 1.1rem; border-radius: 1.1rem; }
+  .nearby-heading h2 { font-size: 2.2rem; margin-top: .7rem; }
+  .nearby-heading > p { margin-top: .8rem; font-size: .86rem; line-height: 1.7; }
+  .nearby-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; overflow: visible; margin: 1.1rem 0 0; padding: 0; }
+  .nearby-stats > div, .nearby-stats > div + div { padding: .75rem .65rem; border-radius: .85rem; }
+  .nearby-stats > div::before { left: .65rem; width: 1.5rem; }
+  .nearby-stats dt { font-size: .5rem; letter-spacing: .1em; line-height: 1.35; min-height: 2em; }
+  .nearby-stats dd { margin-top: .35rem; gap: .15rem; }
+  .nearby-stats strong { font-size: 1.45rem; white-space: nowrap; }
+  .nearby-stats dd span { font-size: .64rem; line-height: 1.3; }
+  .nearby-grid { margin-top: 1.1rem; }
+  .nearby-map .map-frame { height: 24rem; }
+  .nearby-map .map-frame > div { gap: .75rem; padding-bottom: 3.6rem; }
+  .nearby-map .map-frame > div > p:first-of-type { font-size: 1.75rem; }
+  .nearby-stay-strip { padding: .6rem; }
+  .nearby-stay-photo { width: 3.5rem; height: 3.5rem; }
+  .nearby-property { font-size: 1.2rem; }
+  .nearby-board { padding: 1.25rem 1rem 1.25rem; margin-top: 1.1rem; }
+  .nearby-board-title h3 { font-size: 1.5rem; }
+  .dx-readout { padding-top: 1rem; }
+  .dx-value { font-size: 3.2rem; }
+  .dx-label p { font-size: 1.2rem; }
+  .dx-zones { margin: 1rem 0 .7rem; }
+  .dx-zones button { min-height: 2rem; padding: 0 .7rem; font-size: .7rem; }
+  .dx-list { margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; gap: .5rem; }
+  .dx-list li { flex-basis: 7.5rem; }
+  .dx-row { min-height: 7rem; padding: .7rem; gap: .35rem; border-radius: .85rem; }
+  .dx-row .dx-dist { font-size: 1.55rem; }
+  .dx-row .dx-name { font-size: .74rem; }
+  .dx-row .dx-bar { left: .7rem; right: .7rem; bottom: .55rem; }
+  .dx-row .nearby-index { margin-bottom: .45rem; }
+}
