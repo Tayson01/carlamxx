@@ -455,6 +455,23 @@
 .wordmark-sub { white-space: nowrap; }
 @media (max-width: 639px) { .wordmark-sub > span { display: none; } .wordmark-sub { font-size: .46rem; letter-spacing: .18em; } .header-grid { gap: .5rem; } }
 @media (min-width: 1280px) and (max-width: 1399px) { .header-grid .header-nav { gap: 1.1rem; } .header-grid .language-trigger > span.hidden { display: none; } }
+/* Equal desktop tracks keep the wordmark on the viewport centre, regardless of menu lengths. */
+@media (min-width: 1280px) {
+  .hospitality-header > .header-grid { max-width: 94rem; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 2rem; }
+  .header-grid > div { min-width: 0; }
+  .header-grid > .wordmark { justify-self: center; }
+  .header-grid > div:first-child { justify-content: flex-start; }
+  .header-grid > div:last-child { justify-content: flex-end; gap: 1.25rem; }
+  .header-grid .header-nav { flex-shrink: 0; }
+  .header-grid .header-nav a { white-space: nowrap; letter-spacing: 0; }
+}
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .hospitality-header > .header-grid { column-gap: 1.25rem; }
+  .header-grid > div:last-child { gap: .8rem; }
+  .header-grid .header-nav { gap: 1rem; }
+  .header-grid .language-trigger { padding-inline: .7rem; gap: .5rem; }
+  .header-grid .language-trigger > span.hidden { display: none; }
+}
 
 /* About: layered three-photo collage with rotating seal. */
 .about-collage { padding: 0 22% 14% 0; }
