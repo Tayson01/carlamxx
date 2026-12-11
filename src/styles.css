@@ -2095,3 +2095,29 @@
 }
 @media (max-width: 767px) { .dx-row[aria-pressed="true"] .dx-name { transform: none; } .dx-row .nearby-index { margin-bottom: .6rem; } }
 @media (max-width: 767px) { .dx-list { scroll-padding-inline: 1.25rem; } .nearby-stats { scroll-padding-inline: max(1.25rem, calc(50vw - 50%)); } }
+
+/* Surroundings — desktop panorama opening (phones keep the clean light heading) */
+.nearby-hero-photo { display: none; }
+@media (min-width: 768px) {
+  .nearby-hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 1.25rem; padding: 6.5rem 3.5rem 0; color: var(--forest-foreground); box-shadow: var(--shadow-soft); }
+  .nearby-hero-photo { display: block; position: absolute; inset: -8% 0; z-index: -2; }
+  .nearby-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .nearby-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, color-mix(in oklab, var(--forest) 92%, transparent) 0%, color-mix(in oklab, var(--forest) 70%, transparent) 45%, color-mix(in oklab, var(--forest) 25%, transparent) 100%); }
+  .nearby-hero .nearby-heading h2 { color: var(--forest-foreground); }
+  .nearby-hero .nearby-heading h2 em { color: var(--gold); }
+  .nearby-hero .nearby-heading > p { color: color-mix(in oklab, var(--forest-foreground) 82%, transparent); border-color: var(--gold); }
+  .nearby-hero .eyebrow { color: var(--gold); }
+  .nearby-hero .nearby-stats { margin: 4.5rem -3.5rem 0; border: 0; border-top: 1px solid color-mix(in oklab, var(--forest-foreground) 20%, transparent); background: color-mix(in oklab, var(--forest) 55%, transparent); backdrop-filter: blur(14px); }
+  .nearby-hero .nearby-stats > div { padding: 1.6rem 3.5rem; }
+  .nearby-hero .nearby-stats > div + div { border-left-color: color-mix(in oklab, var(--forest-foreground) 16%, transparent); }
+  .nearby-hero .nearby-stats > div::before { left: 3.5rem; }
+  .nearby-hero .nearby-stats dt, .nearby-hero .nearby-stats dd span { color: color-mix(in oklab, var(--forest-foreground) 70%, transparent); }
+  .nearby-hero .nearby-stats strong { color: var(--forest-foreground); }
+  .nearby-hero + .nearby-grid { margin-top: 3rem; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .nearby-hero { padding: 4rem 2rem 0; } .nearby-hero .nearby-stats { margin-inline: -2rem; } .nearby-hero .nearby-stats > div { padding: 1.3rem 2rem; } .nearby-hero .nearby-stats > div::before { left: 2rem; } }
+@media (min-width: 768px) {
+  .nearby-hero .eyebrow { background: color-mix(in oklab, var(--forest) 60%, transparent); border-color: color-mix(in oklab, var(--gold) 45%, transparent); backdrop-filter: blur(8px); }
+  .nearby-hero::before { background: linear-gradient(100deg, color-mix(in oklab, var(--forest) 92%, transparent) 0%, color-mix(in oklab, var(--forest) 74%, transparent) 50%, color-mix(in oklab, var(--forest) 62%, transparent) 100%), linear-gradient(0deg, color-mix(in oklab, var(--forest) 55%, transparent), transparent 60%); }
+  .nearby-hero .nearby-heading > p { text-shadow: 0 1px 12px color-mix(in oklab, var(--forest) 70%, transparent); }
+}
