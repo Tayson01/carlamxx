@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Images, Star } from "lucide-react";
+import { ArrowRight, Images, Star } from "lucide-react";
 import { COPY } from "@/lib/content";
 import { PATHS, type Lang } from "@/lib/i18n";
 import { BOOKING_REVIEW } from "@/lib/site";
@@ -23,10 +23,12 @@ export function SmartDock({ lang }: { lang: Lang }) {
     return () => { window.removeEventListener("scroll", onScroll); window.clearTimeout(timer); };
   }, []);
   return (
-    <nav aria-label={c.booking.label} data-hidden={hidden ? "true" : "false"} className="mobile-booking-dock smart-dock fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-40 grid grid-cols-[auto_auto_1fr] items-center gap-2 p-2 lg:hidden">
-      <Link to={PATHS.gallery[lang]} className="dock-icon grid size-12 place-items-center text-primary" aria-label={c.nav.gallery}><Images className="size-5" /></Link>
-      <span className="dock-score grid h-12 place-items-center px-3 text-xs font-semibold" aria-label={`${BOOKING_REVIEW.score} / 10 Booking.com`}><span className="flex items-center gap-1"><Star aria-hidden className="size-3.5 fill-current text-accent" />{new Intl.NumberFormat(lang, { minimumFractionDigits: 1 }).format(BOOKING_REVIEW.score)}</span></span>
-      <AvailabilityLink lang={lang} className="w-full">{c.cta.availability}<ArrowUpRight className="size-4" /></AvailabilityLink>
+    <nav aria-label={c.booking.label} data-hidden={hidden ? "true" : "false"} className="mobile-booking-dock smart-dock fixed z-40 lg:hidden">
+      <Link to={PATHS.gallery[lang]} className="dock-icon" aria-label={c.nav.gallery} title={c.nav.gallery}><Images aria-hidden strokeWidth={1.5} /><span className="dock-gallery-line" aria-hidden /></Link>
+      <AvailabilityLink lang={lang} className="dock-availability">
+        <span className="dock-copy"><span className="dock-label">{c.cta.availability}</span><span className="dock-meta"><span>Booking.com</span><span className="dock-meta-divider" aria-hidden /><span className="dock-score" aria-label={`${BOOKING_REVIEW.score} / 10 Booking.com`}><Star aria-hidden />{new Intl.NumberFormat(lang, { minimumFractionDigits: 1 }).format(BOOKING_REVIEW.score)}<span className="dock-score-total">/ 10</span></span></span></span>
+        <span className="dock-arrow" aria-hidden><ArrowRight /></span>
+      </AvailabilityLink>
     </nav>
   );
 }

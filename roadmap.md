@@ -42,3 +42,4 @@ Open, waiting on the owner:
 
 - [x] Revino la designul anterior al formularului de căutare, la cererea utilizatorului.
 - [x] Direcționează butoanele de disponibilitate către pagina internă potrivită limbii, păstrând rezervarea finală și mesajele pe Booking.com.
+- [x] Redesign bara mobilă de jos: disponibilitate în prim-plan, galerie și nota integrate compact, efecte discrete.
