@@ -2186,3 +2186,32 @@
   #reiseinfo .sg-foot { margin-top: 1.25rem; gap: .9rem; }
 }
 @media (max-width: 767px) { #reiseinfo .sg-panel, #reiseinfo .sg-panel[data-pos] { flex: none; } }
+
+/* Stay guide — phone edition v2: photo accordion cards, one open at a time (tap), text stays in the HTML */
+@media (max-width: 767px) {
+  #reiseinfo .sg-deck { gap: .75rem; }
+  #reiseinfo .sg-panel, #reiseinfo .sg-panel[data-pos] { display: block; padding: 0; border-radius: 1.35rem; border: 1px solid color-mix(in oklab, var(--forest) 10%, transparent); background: var(--card); box-shadow: 0 1px 0 color-mix(in oklab, var(--forest) 4%, transparent); transition: border-color .4s, box-shadow .5s var(--motion-ease); }
+  #reiseinfo .sg-panel[data-on="true"] { border-color: color-mix(in oklab, var(--gold) 70%, transparent); box-shadow: var(--shadow-soft); }
+  #reiseinfo .sg-photo { width: 100%; height: 5.5rem; border-radius: 0; transition: height .6s var(--motion-ease); }
+  #reiseinfo .sg-panel[data-on="true"] .sg-photo { height: 13rem; }
+  #reiseinfo .sg-photo img { transition: transform 1.2s var(--motion-ease); }
+  #reiseinfo .sg-panel[data-on="true"] .sg-photo img { transform: scale(1.04); }
+  #reiseinfo .sg-shade { display: block; position: absolute; inset: 0; bottom: auto; height: 13rem; pointer-events: none; background: linear-gradient(180deg, color-mix(in oklab, var(--forest) 45%, transparent), transparent 55%); opacity: 1; }
+  #reiseinfo .sg-hit { display: block; position: absolute; inset: 0; z-index: 3; width: 100%; background: none; border: 0; border-radius: inherit; cursor: pointer; }
+  #reiseinfo .sg-hit:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  #reiseinfo .sg-num { display: block; position: absolute; top: .8rem; left: .9rem; z-index: 2; padding: .3rem .6rem; border-radius: 999px; font-size: .6rem; letter-spacing: .14em; color: var(--forest-foreground); background: color-mix(in oklab, var(--forest) 55%, transparent); backdrop-filter: blur(8px); writing-mode: horizontal-tb; transform: none; }
+  #reiseinfo .sg-num i { font-style: normal; opacity: .6; }
+  #reiseinfo .sg-icon { left: auto; right: .9rem; top: .7rem; z-index: 2; width: 2.2rem; height: 2.2rem; padding: .5rem; background: var(--gold); color: var(--forest); border: 0; box-shadow: 0 6px 18px -8px color-mix(in oklab, var(--forest) 60%, transparent); transition: transform .5s var(--motion-ease); }
+  #reiseinfo .sg-panel[data-on="true"] .sg-icon { transform: rotate(-8deg) scale(1.08); }
+  #reiseinfo .sg-copy { position: relative; padding: .95rem 3rem 1rem 1.05rem; }
+  #reiseinfo .sg-copy::after { content: ""; position: absolute; right: 1.15rem; top: 1.2rem; width: .55rem; height: .55rem; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); rotate: 45deg; transition: rotate .45s var(--motion-ease); }
+  #reiseinfo .sg-panel[data-on="true"] .sg-copy::after { rotate: -135deg; top: 1.45rem; }
+  #reiseinfo .sg-copy h3 { font-size: 1.3rem; }
+  #reiseinfo .sg-body, #reiseinfo .sg-panel .sg-body { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; overflow: hidden; transition: grid-template-rows .55s var(--motion-ease), opacity .4s, margin-top .4s; }
+  #reiseinfo .sg-body > p { min-height: 0; font-size: .86rem; line-height: 1.7; }
+  #reiseinfo .sg-panel[data-on="true"] .sg-body { grid-template-rows: 1fr; opacity: 1; margin-top: .45rem; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  #reiseinfo .sg-photo, #reiseinfo .sg-photo img, #reiseinfo .sg-body, #reiseinfo .sg-icon, #reiseinfo .sg-copy::after { transition: none; }
+}
+@media (max-width: 767px) { #reiseinfo .sg-photo { margin: 0; transform: none; translate: none; left: 0; } }
