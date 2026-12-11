@@ -18,6 +18,7 @@ Open, waiting on the owner:
 
 - [x] Upgrade ghid de sejur (#reiseinfo) și bloc Facilități (bento)
 - [x] Upgrade secțiune împrejurimi (#umgebung)
+- [x] Împrejurimi: aspect complet diferit pe telefon față de calculator
 - [ ] Sincronizare calendar cu Booking.com: așteaptă linkul iCal din Extranet (de pus în BOOKING_ICAL_URLS din src/lib/site.ts)
 - [ ] Connect Firecrawl in this project (imported from GitHub) — waits on the owner; live Booking.com rooms stay empty until then
 - [x] Live Booking.com rooms and prices on availability page
